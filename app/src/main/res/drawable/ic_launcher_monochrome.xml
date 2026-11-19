@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Steam Wisps -->
+    <path
+        android:pathData="M49,33 C47.5,30 50.5,27 49,24.5"
+        android:strokeWidth="2.0"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M54,31.5 C52.5,28 55.5,25 54,22"
+        android:strokeWidth="2.2"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M59,33 C57.5,30 60.5,27 59,24.5"
+        android:strokeWidth="2.0"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+
+    <!-- Chef Toque Crown -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,35 C50,35 47.5,37 46,39.5 C42.5,37.5 38.5,40.5 39.5,44.5 C37.5,46.5 38,51 41.5,53 L66.5,53 C70,51 70.5,46.5 68.5,44.5 C69.5,40.5 65.5,37.5 62,39.5 C60.5,37 58,35 54,35 Z" />
+
+    <!-- Cloche Knob -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,54.5m-2.8,0a2.8,2.8 0 1,0 5.6,0a2.8,2.8 0 1,0 -5.6,0" />
+
+    <!-- Cloche Dome & Platter -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,71 C34,60.5 43,55.5 54,55.5 C65,55.5 74,60.5 74,71 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M29,73 L79,73 A1.8,1.8 0 0,1 80.5,75.5 L77,78 L31,78 L27.5,75.5 A1.8,1.8 0 0,1 29,73 Z" />
+</vector>

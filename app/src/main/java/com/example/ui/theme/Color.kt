@@ -18,6 +18,10 @@ val PolishOnTertiary = Color(0xFFFFFFFF)
 val PolishTertiaryContainer = Color(0xFFFFE082)
 val PolishOnTertiaryContainer = Color(0xFF2E1500)
 
+// Warm Culinary Gold / Amber accents (for dark overlays, hero cards, recipe cards)
+val PolishGoldAccent = Color(0xFFFFD54F)
+val PolishGoldSoft = Color(0xFFFFE082)
+
 // Surfaces & Backgrounds (Warm Organic Vanilla Cream)
 val PolishBackgroundLight = Color(0xFFFDFBF7)
 val PolishSurfaceLight = Color(0xFFFFFFFF)
@@ -40,3 +44,18 @@ val PolishPrimaryDark = Color(0xFFFF7043)
 val PolishPrimaryContainerDark = Color(0xFF5A1E0E)
 val PolishOnPrimaryDark = Color(0xFF3E0C00)
 
+// Theme-aware Nutrition Macro Palette
+val MacroProteinLight = Color(0xFF2E7D32)
+val MacroProteinBgLight = Color(0xFFE8F5E9)
+val MacroProteinDark = Color(0xFF81C784)
+val MacroProteinBgDark = Color(0xFF1A2E1E)
+
+val MacroCarbsLight = Color(0xFFE65100)
+val MacroCarbsBgLight = Color(0xFFFFF3E0)
+val MacroCarbsDark = Color(0xFFFFB74D)
+val MacroCarbsBgDark = Color(0xFF332110)
+
+val MacroFatLight = Color(0xFFC2185B)
+val MacroFatBgLight = Color(0xFFFCE4EC)
+val MacroFatDark = Color(0xFFF48FB1)
+val MacroFatBgDark = Color(0xFF331522)

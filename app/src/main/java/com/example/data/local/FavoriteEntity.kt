@@ -3,7 +3,7 @@ package com.example.data.local
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.example.data.model.IngredientItem
-import com.example.data.model.NutritionInfo
+import com.example.data.model.NutritionalBreakdown
 import com.example.data.model.Recipe
 
 /**
@@ -51,17 +51,17 @@ data class FavoriteEntity(
             else -> "Easy"
         }
 
-        val nutrition = if (calories > 0) {
-            NutritionInfo(
+        val nutrition = if (calories > 0 || proteinG > 0 || carbsG > 0 || fatG > 0) {
+            NutritionalBreakdown(
                 calories = calories,
                 proteinGrams = proteinG,
                 carbsGrams = carbsG,
                 fatGrams = fatG,
-                fiberGrams = if (fiberG > 0) fiberG else 4,
-                sodiumMg = if (sodiumMg > 0) sodiumMg else 580
+                fiberGrams = fiberG.takeIf { it > 0 },
+                sodiumMg = sodiumMg.takeIf { it > 0 }
             )
         } else {
-            NutritionInfo.estimate(strCategory, idMeal, ingredients.size)
+            null
         }
 
         return Recipe(
@@ -98,12 +98,12 @@ data class FavoriteEntity(
                 strSource = recipe.sourceUrl,
                 tagsCsv = recipe.tags.joinToString(","),
                 userNotes = notes.ifBlank { recipe.userNotes.orEmpty() },
-                calories = recipe.nutrition.calories,
-                proteinG = recipe.nutrition.proteinGrams,
-                carbsG = recipe.nutrition.carbsGrams,
-                fatG = recipe.nutrition.fatGrams,
-                fiberG = recipe.nutrition.fiberGrams,
-                sodiumMg = recipe.nutrition.sodiumMg,
+                calories = recipe.nutrition?.calories ?: 0,
+                proteinG = recipe.nutrition?.proteinGrams ?: 0,
+                carbsG = recipe.nutrition?.carbsGrams ?: 0,
+                fatG = recipe.nutrition?.fatGrams ?: 0,
+                fiberG = recipe.nutrition?.fiberGrams ?: 0,
+                sodiumMg = recipe.nutrition?.sodiumMg ?: 0,
                 favoritedAt = System.currentTimeMillis()
             )
         }

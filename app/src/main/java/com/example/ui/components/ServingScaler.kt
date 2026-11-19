@@ -48,9 +48,9 @@ fun ServingScaler(
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             Icon(
                 imageVector = Icons.Default.Restaurant,
@@ -62,26 +62,33 @@ fun ServingScaler(
             Text(
                 text = stringResource(R.string.servings_label),
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 4.dp)
             )
 
-            // Decrement Button
+            // Decrement Button (48.dp accessible touch target)
             val decreaseAction = { if (currentServings > 1) onServingsChange(currentServings - 1) }
             IconButton(
                 onClick = decreaseAction,
                 enabled = currentServings > 1,
                 modifier = Modifier
-                    .size(36.dp)
-                    .clip(CircleShape)
-                    .background(if (currentServings > 1) MaterialTheme.colorScheme.surface else Color.Transparent)
+                    .size(48.dp)
                     .tvFocusable("btn_decrease_servings", shape = CircleShape, onClick = decreaseAction)
             ) {
-                Icon(
-                    imageVector = Icons.Default.Remove,
-                    contentDescription = stringResource(R.string.decrease_portions_desc),
-                    tint = if (currentServings > 1) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline,
-                    modifier = Modifier.size(16.dp)
-                )
+                Surface(
+                    color = if (currentServings > 1) MaterialTheme.colorScheme.surface else Color.Transparent,
+                    shape = CircleShape,
+                    modifier = Modifier.size(34.dp)
+                ) {
+                    androidx.compose.foundation.layout.Box(contentAlignment = Alignment.Center) {
+                        Icon(
+                            imageVector = Icons.Default.Remove,
+                            contentDescription = stringResource(R.string.decrease_portions_desc),
+                            tint = if (currentServings > 1) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    }
+                }
             }
 
             AnimatedContent(
@@ -99,27 +106,35 @@ fun ServingScaler(
                     text = "$servings",
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.testTag("text_current_servings")
+                    modifier = Modifier
+                        .padding(horizontal = 4.dp)
+                        .testTag("text_current_servings")
                 )
             }
 
-            // Increment Button
+            // Increment Button (48.dp accessible touch target)
             val increaseAction = { if (currentServings < 16) onServingsChange(currentServings + 1) }
             IconButton(
                 onClick = increaseAction,
                 enabled = currentServings < 16,
                 modifier = Modifier
-                    .size(36.dp)
-                    .clip(CircleShape)
-                    .background(if (currentServings < 16) MaterialTheme.colorScheme.surface else Color.Transparent)
+                    .size(48.dp)
                     .tvFocusable("btn_increase_servings", shape = CircleShape, onClick = increaseAction)
             ) {
-                Icon(
-                    imageVector = Icons.Default.Add,
-                    contentDescription = stringResource(R.string.increase_portions_desc),
-                    tint = if (currentServings < 16) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline,
-                    modifier = Modifier.size(16.dp)
-                )
+                Surface(
+                    color = if (currentServings < 16) MaterialTheme.colorScheme.surface else Color.Transparent,
+                    shape = CircleShape,
+                    modifier = Modifier.size(34.dp)
+                ) {
+                    androidx.compose.foundation.layout.Box(contentAlignment = Alignment.Center) {
+                        Icon(
+                            imageVector = Icons.Default.Add,
+                            contentDescription = stringResource(R.string.increase_portions_desc),
+                            tint = if (currentServings < 16) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    }
+                }
             }
         }
     }

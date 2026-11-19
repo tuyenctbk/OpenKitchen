@@ -1,10 +1,13 @@
 package com.example.ui.components
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,7 +24,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.outlined.BookmarkBorder
@@ -39,12 +41,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -55,6 +57,8 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.example.R
 import com.example.data.model.Recipe
+import com.example.ui.theme.PolishGoldAccent
+import com.example.ui.theme.PolishHeroCardDark
 
 @Composable
 fun RecipeCard(
@@ -67,12 +71,24 @@ fun RecipeCard(
     cardHeight: Dp = 210.dp
 ) {
     var isFocused by remember { mutableStateOf(false) }
+    val interactionSource = remember { MutableInteractionSource() }
+    val isPressed by interactionSource.collectIsPressedAsState()
+    val pressScale by animateFloatAsState(
+        targetValue = if (isPressed) 0.97f else 1f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessMedium
+        ),
+        label = "recipeCardPressScale"
+    )
 
     Card(
         onClick = onClick,
+        interactionSource = interactionSource,
         modifier = modifier
             .width(cardWidth)
             .height(cardHeight)
+            .scale(pressScale)
             .tvFocusable(
                 tag = "recipe_card_${recipe.id}",
                 shape = RoundedCornerShape(20.dp),
@@ -86,11 +102,19 @@ fun RecipeCard(
             ),
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
+            containerColor = PolishHeroCardDark
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = if (isFocused) 12.dp else 2.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = if (isFocused) 12.dp else 3.dp)
     ) {
-        Box(modifier = Modifier.fillMaxSize()) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.linearGradient(
+                        colors = listOf(Color(0xFF331C12), PolishHeroCardDark)
+                    )
+                )
+        ) {
             // Recipe Image
             AsyncImage(
                 model = ImageRequest.Builder(LocalContext.current)
@@ -108,10 +132,10 @@ fun RecipeCard(
                     .fillMaxSize()
                     .background(
                         Brush.verticalGradient(
-                            0.0f to Color.Transparent,
-                            0.35f to Color(0x33000000),
-                            0.62f to Color(0xCC121212),
-                            1.0f to Color(0xFA121212)
+                            0.0f to Color(0x1A000000),
+                            0.35f to Color(0x38000000),
+                            0.62f to Color(0xCC160C08),
+                            1.0f to Color(0xFA140A06)
                         )
                     )
             )
@@ -150,56 +174,75 @@ fun RecipeCard(
                 }
             }
 
-            // Top Row: Category Chip & Bookmark (Professional Polish Glass/Pill Style)
+            // Top Row: Localized Category Chip & Accessible Bookmark Button
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(12.dp),
+                    .padding(start = 12.dp, top = 8.dp, end = 6.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Surface(
-                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.92f),
+                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.94f),
                     shape = RoundedCornerShape(10.dp)
                 ) {
                     Text(
-                        text = recipe.category.uppercase(),
+                        text = localizedCategoryName(recipe.category).uppercase(),
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        fontSize = 11.sp,
+                        fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                        letterSpacing = 0.5.sp,
+                        letterSpacing = 0.6.sp,
                         maxLines = 1,
-                        softWrap = false
+                        softWrap = false,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
 
                 if (onBookmarkToggle != null) {
-                    val bookmarkScale by androidx.compose.animation.core.animateFloatAsState(
-                        targetValue = if (isBookmarked) 1.25f else 1.0f,
-                        animationSpec = androidx.compose.animation.core.spring(
-                            dampingRatio = androidx.compose.animation.core.Spring.DampingRatioMediumBouncy,
-                            stiffness = androidx.compose.animation.core.Spring.StiffnessLow
+                    val bookmarkScale by animateFloatAsState(
+                        targetValue = if (isBookmarked) 1.18f else 1.0f,
+                        animationSpec = spring(
+                            dampingRatio = Spring.DampingRatioMediumBouncy,
+                            stiffness = Spring.StiffnessMediumLow
                         ),
                         label = "bookmarkScale"
                     )
-                    Surface(
-                        color = Color(0x991D1B20),
-                        shape = CircleShape,
-                        modifier = Modifier.size(34.dp)
+                    val bookmarkTint by animateColorAsState(
+                        targetValue = if (isBookmarked) PolishGoldAccent else Color.White,
+                        animationSpec = tween(200),
+                        label = "bookmarkTint"
+                    )
+                    val bookmarkBg by animateColorAsState(
+                        targetValue = if (isBookmarked) Color(0xCC2C160E) else Color(0x88140A06),
+                        animationSpec = tween(200),
+                        label = "bookmarkBg"
+                    )
+                    IconButton(
+                        onClick = onBookmarkToggle,
+                        modifier = Modifier
+                            .size(48.dp)
+                            .testTag("btn_card_bookmark_${recipe.id}")
                     ) {
-                        IconButton(
-                            onClick = onBookmarkToggle,
-                            modifier = Modifier.fillMaxSize()
+                        Surface(
+                            color = bookmarkBg,
+                            shape = CircleShape,
+                            modifier = Modifier.size(34.dp)
                         ) {
-                            Icon(
-                                imageVector = if (isBookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
-                                contentDescription = if (isBookmarked) stringResource(R.string.remove_bookmark_desc) else stringResource(R.string.add_to_cookbook_desc),
-                                tint = if (isBookmarked) MaterialTheme.colorScheme.primaryContainer else Color.White,
-                                modifier = Modifier
-                                    .size(18.dp)
-                                    .scale(bookmarkScale)
-                            )
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    imageVector = if (isBookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
+                                    contentDescription = if (isBookmarked) {
+                                        stringResource(R.string.remove_bookmark_desc)
+                                    } else {
+                                        stringResource(R.string.add_to_cookbook_desc)
+                                    },
+                                    tint = bookmarkTint,
+                                    modifier = Modifier
+                                        .size(18.dp)
+                                        .scale(bookmarkScale)
+                                )
+                            }
                         }
                     }
                 }
@@ -215,7 +258,8 @@ fun RecipeCard(
                     text = recipe.name,
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontWeight = FontWeight.Bold,
-                        fontSize = 16.sp
+                        fontSize = 16.sp,
+                        lineHeight = 21.sp
                     ),
                     color = Color.White,
                     maxLines = 2,
@@ -231,13 +275,13 @@ fun RecipeCard(
                     Icon(
                         imageVector = Icons.Default.Schedule,
                         contentDescription = stringResource(R.string.prep_time_desc),
-                        tint = Color(0xFFD0BCFF),
+                        tint = PolishGoldAccent,
                         modifier = Modifier.size(14.dp)
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
                         text = stringResource(R.string.prep_time_minutes_format, recipe.prepTimeMinutes),
-                        color = Color(0xFFE6E1E5),
+                        color = Color(0xFFF3ECE7),
                         fontSize = 12.sp,
                         maxLines = 1,
                         softWrap = false
@@ -245,7 +289,7 @@ fun RecipeCard(
 
                     Text(
                         text = " • ",
-                        color = Color(0xFFCAC4D0),
+                        color = Color(0xFFD7CCC8),
                         fontSize = 12.sp,
                         maxLines = 1,
                         softWrap = false
@@ -254,35 +298,37 @@ fun RecipeCard(
                     Icon(
                         imageVector = Icons.Default.BarChart,
                         contentDescription = stringResource(R.string.difficulty_desc),
-                        tint = Color(0xFFD0BCFF),
+                        tint = PolishGoldAccent,
                         modifier = Modifier.size(14.dp)
                     )
                     Spacer(modifier = Modifier.width(3.dp))
                     Text(
-                        text = recipe.difficulty,
-                        color = Color(0xFFE6E1E5),
+                        text = localizedDifficultyName(recipe.difficulty),
+                        color = Color(0xFFF3ECE7),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium,
                         maxLines = 1,
                         softWrap = false
                     )
 
-                    Text(
-                        text = " • ",
-                        color = Color(0xFFCAC4D0),
-                        fontSize = 12.sp,
-                        maxLines = 1,
-                        softWrap = false
-                    )
+                    if (recipe.area.isNotBlank()) {
+                        Text(
+                            text = " • ",
+                            color = Color(0xFFD7CCC8),
+                            fontSize = 12.sp,
+                            maxLines = 1,
+                            softWrap = false
+                        )
 
-                    Text(
-                        text = recipe.area,
-                        color = Color(0xFFCAC4D0),
-                        fontSize = 12.sp,
-                        maxLines = 1,
-                        softWrap = false,
-                        overflow = TextOverflow.Ellipsis
-                    )
+                        Text(
+                            text = localizedAreaName(recipe.area),
+                            color = Color(0xFFD7CCC8),
+                            fontSize = 12.sp,
+                            maxLines = 1,
+                            softWrap = false,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
                 }
             }
         }

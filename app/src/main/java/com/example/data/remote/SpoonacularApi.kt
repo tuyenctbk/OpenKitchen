@@ -1,5 +1,6 @@
 package com.example.data.remote
 
+import com.example.data.model.SpoonacularRecipeDto
 import com.example.data.model.SpoonacularSearchResponse
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
@@ -8,6 +9,7 @@ import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
 import retrofit2.http.GET
+import retrofit2.http.Path
 import retrofit2.http.Query
 import java.util.concurrent.TimeUnit
 
@@ -21,9 +23,17 @@ interface SpoonacularApi {
         @Query("maxReadyTime") maxReadyTime: Int? = null,
         @Query("number") number: Int = 20,
         @Query("addRecipeInformation") addRecipeInformation: Boolean = true,
+        @Query("addRecipeNutrition") addRecipeNutrition: Boolean = true,
         @Query("fillIngredients") fillIngredients: Boolean = true,
         @Query("apiKey") apiKey: String
     ): SpoonacularSearchResponse
+
+    @GET("recipes/{id}/information")
+    suspend fun getRecipeInformation(
+        @Path("id") id: Long,
+        @Query("includeNutrition") includeNutrition: Boolean = true,
+        @Query("apiKey") apiKey: String
+    ): SpoonacularRecipeDto
 
     companion object {
         private const val BASE_URL = "https://api.spoonacular.com/"

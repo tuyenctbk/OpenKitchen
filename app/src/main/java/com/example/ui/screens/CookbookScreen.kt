@@ -2,7 +2,6 @@ package com.example.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -31,7 +30,6 @@ import androidx.compose.material.icons.filled.BookmarkRemove
 import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -47,11 +45,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -59,6 +57,8 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.example.R
 import com.example.data.model.Recipe
+import com.example.ui.components.localizedAreaName
+import com.example.ui.components.localizedCategoryName
 import com.example.ui.components.tvFocusable
 
 @Composable
@@ -100,14 +100,15 @@ fun CookbookScreen(
                 Text(
                     text = stringResource(R.string.cookbook_empty_title),
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.onBackground
+                    color = MaterialTheme.colorScheme.onBackground,
+                    textAlign = TextAlign.Center
                 )
 
                 Text(
                     text = stringResource(R.string.cookbook_empty_desc),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                    textAlign = TextAlign.Center,
                     modifier = Modifier.padding(horizontal = 24.dp)
                 )
 
@@ -116,12 +117,12 @@ fun CookbookScreen(
                 Button(
                     onClick = onExploreClick,
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.primaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary
                     ),
                     shape = RoundedCornerShape(14.dp),
                     modifier = Modifier
-                        .defaultMinSize(minHeight = 44.dp)
+                        .defaultMinSize(minHeight = 48.dp)
                         .tvFocusable("btn_empty_explore", shape = RoundedCornerShape(14.dp), onClick = onExploreClick)
                 ) {
                     Icon(
@@ -132,7 +133,7 @@ fun CookbookScreen(
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = stringResource(R.string.btn_explore_recipes),
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Bold,
                         maxLines = 1,
                         softWrap = false
                     )
@@ -150,7 +151,7 @@ fun CookbookScreen(
             if (isWideScreen) {
                 LazyVerticalGrid(
                     columns = GridCells.Adaptive(minSize = 340.dp),
-                    contentPadding = PaddingValues(start = 24.dp, end = 24.dp, top = 20.dp, bottom = 96.dp),
+                    contentPadding = PaddingValues(start = 24.dp, end = 24.dp, top = 20.dp, bottom = 28.dp),
                     horizontalArrangement = Arrangement.spacedBy(16.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                     modifier = Modifier.fillMaxSize()
@@ -159,10 +160,7 @@ fun CookbookScreen(
                         Column {
                             Text(
                                 text = stringResource(R.string.cookbook_header_title),
-                                style = MaterialTheme.typography.headlineMedium.copy(
-                                    fontWeight = FontWeight.SemiBold,
-                                    letterSpacing = (-0.5).sp
-                                ),
+                                style = MaterialTheme.typography.headlineMedium,
                                 color = MaterialTheme.colorScheme.onBackground
                             )
                             Text(
@@ -178,24 +176,22 @@ fun CookbookScreen(
                             recipe = recipe,
                             onClick = { onRecipeClick(recipe) },
                             onStartCooking = { onStartCooking(recipe) },
-                            onRemove = { onRemoveRecipe(recipe) }
+                            onRemove = { onRemoveRecipe(recipe) },
+                            modifier = Modifier.animateItem()
                         )
                     }
                 }
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 96.dp),
+                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 28.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
                     item {
                         Column {
                             Text(
                                 text = stringResource(R.string.cookbook_header_title),
-                                style = MaterialTheme.typography.headlineSmall.copy(
-                                    fontWeight = FontWeight.SemiBold,
-                                    letterSpacing = (-0.5).sp
-                                ),
+                                style = MaterialTheme.typography.headlineMedium,
                                 color = MaterialTheme.colorScheme.onBackground
                             )
                             Text(
@@ -211,7 +207,8 @@ fun CookbookScreen(
                             recipe = recipe,
                             onClick = { onRecipeClick(recipe) },
                             onStartCooking = { onStartCooking(recipe) },
-                            onRemove = { onRemoveRecipe(recipe) }
+                            onRemove = { onRemoveRecipe(recipe) },
+                            modifier = Modifier.animateItem()
                         )
                     }
                 }
@@ -259,8 +256,9 @@ fun SavedRecipeCard(
                     contentDescription = recipe.name,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
-                        .size(80.dp)
+                        .size(82.dp)
                         .clip(RoundedCornerShape(14.dp))
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
                 )
 
                 Spacer(modifier = Modifier.width(14.dp))
@@ -268,11 +266,13 @@ fun SavedRecipeCard(
                 // Info
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = recipe.category.uppercase(),
+                        text = localizedCategoryName(recipe.category).uppercase(),
                         color = MaterialTheme.colorScheme.primary,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
-                        letterSpacing = 0.5.sp
+                        letterSpacing = 0.6.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
 
                     Text(
@@ -294,17 +294,25 @@ fun SavedRecipeCard(
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            text = stringResource(R.string.prep_time_and_area, recipe.prepTimeMinutes, recipe.area),
+                            text = if (recipe.area.isNotBlank()) {
+                                stringResource(R.string.prep_time_and_area, recipe.prepTimeMinutes, localizedAreaName(recipe.area))
+                            } else {
+                                stringResource(R.string.prep_time_minutes_format, recipe.prepTimeMinutes)
+                            },
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
                 }
 
-                // Delete button
+                // Delete button with accessible 48dp target
                 IconButton(
                     onClick = onRemove,
-                    modifier = Modifier.tvFocusable("btn_remove_saved_${recipe.id}", shape = CircleShape, onClick = onRemove)
+                    modifier = Modifier
+                        .size(48.dp)
+                        .tvFocusable("btn_remove_saved_${recipe.id}", shape = CircleShape, onClick = onRemove)
                 ) {
                     Icon(
                         imageVector = Icons.Default.BookmarkRemove,
@@ -357,7 +365,7 @@ fun SavedRecipeCard(
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier
-                        .defaultMinSize(minHeight = 36.dp)
+                        .defaultMinSize(minHeight = 48.dp)
                         .tvFocusable("btn_view_saved_${recipe.id}", shape = RoundedCornerShape(12.dp), onClick = onClick)
                 ) {
                     Text(
@@ -379,7 +387,7 @@ fun SavedRecipeCard(
                     ),
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier
-                        .defaultMinSize(minHeight = 36.dp)
+                        .defaultMinSize(minHeight = 48.dp)
                         .tvFocusable("btn_cook_saved_${recipe.id}", shape = RoundedCornerShape(12.dp), onClick = onStartCooking)
                 ) {
                     Icon(

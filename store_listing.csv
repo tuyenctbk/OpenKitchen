@@ -1,1114 +1,1382 @@
 "Language Code","Language Name","App Name","Short Description","Full Description"
-"en-US","English (US)","OpenKitchen: Recipe Cook Mode","Step-by-step cooking companion with offline cookbook, timers, and nutrition.","OpenKitchen is an intuitive culinary companion designed to make home cooking seamless, organized, and enjoyable across smartphones, tablets, and Android TV.
+"en-US","English (US)","OpenKitchen: Recipe Cook Mode","Step-by-step voice cook mode, timers, offline cookbook, unit swap & nutrition.","OpenKitchen is an intuitive culinary companion designed to make home cooking organized, accessible, and enjoyable across smartphones, tablets, and Android TV.
 
 Whether you are preparing a quick 15-minute weeknight dinner or mastering an artisan multi-course meal, OpenKitchen guides you through every step with clarity and precision.
 
-KEY FEATURES:
+Key Features:
 
 1. Guided Cook Mode
 - Distraction-free, full-screen step-by-step guidance.
-- Large, easy-to-read typography visible from across your kitchen counter.
-- Screen keep-awake toggle so your display stays active while your hands are busy.
+- Large, high-contrast typography visible from across your kitchen counter.
+- Screen keep-awake toggle so your display stays active while you cook.
 - Instant access to recipe ingredient checklists from any cooking step.
 
-2. Integrated Kitchen Timers
+2. Hands-Free Voice Guide (Text-to-Speech)
+- Listen to step-by-step instructions read aloud without touching your screen.
+- Auto-read toggle that speaks each new step automatically when navigating.
+- Adjustable playback speed and spoken kitchen timer completion alerts.
+
+3. Integrated Multi-Step Kitchen Timers
 - One-tap timers tailored to specific recipe steps (boiling, simmering, baking).
-- Custom timer controls with quick +1m and +5m adjustments.
+- Active timer dock visible across steps, with quick +1m and +5m adjustments.
 - Audio and notification alerts so you never overcook a dish.
 
-3. Dynamic Serving & Portion Scaler
-- Seamlessly scale ingredients up or down from 1 to 20 servings.
-- Automatic recalculation of exact ingredient amounts and measurements.
+4. Dynamic Serving Scaler & Unit Converter
+- Seamlessly scale ingredient quantities from 1 to 16 servings.
+- Switch instantly between Metric (g, ml, Celsius) and Imperial (oz, lb, cups, Fahrenheit) units.
 
-4. Offline Recipe Cookbook
+5. Smart Sous-Chef & Pantry Match
+- Built-in offline culinary assistant for ingredient substitutions, vegan or gluten-free adaptations, safe cooking temperatures, and flavor rescue.
+- Match recipes using ingredients you already have in your pantry.
+- Optionally connect your own Gemini API key (Bring Your Own Key) for custom culinary Q&A with automatic offline fallback.
+
+6. Offline Recipe Cookbook
 - Save your favorite recipes to your personal cookbook with one tap.
 - Access saved recipes anytime without an internet connection.
 - Add private recipe notes, secret tweaks, and custom oven temperatures.
 
-5. Comprehensive Nutritional Breakdown
+7. Comprehensive Nutritional Breakdown
 - View calories, macronutrient ratios (protein, carbohydrates, fat), dietary fiber, net carbs, and sodium.
-- Toggle between single serving estimates and full-dish totals.
+- Toggle between single-serving estimates and full-dish totals.
 
-6. Discover & Filter Culinary Collections
+8. Discover & Filter Culinary Collections
 - Explore curated categories: Breakfast, Quick Meals, Vegetarian, Vegan, Seafood, Pasta, and Desserts.
 - Filter by prep time (under 15, 25, 35, or 45 mins) and dietary preferences.
-- Search thousands of recipes by ingredient, dish title, or cuisine.
+- Search recipes by ingredient, dish title, or cuisine.
 
-7. Android TV & Large Screen Optimized
+9. Android TV & Large Screen Optimized
 - Full directional D-pad navigation support for television displays.
 - Responsive multi-pane layouts for tablets and foldables.
 
-8. Privacy-First Experience
-- No account registration required.
+10. Privacy-First Experience
+- No account registration or sign-in required.
 - No intrusive ads or tracking.
-- Your personal notes and saved recipes remain safely on your device.
+- Your personal notes, saved recipes, and optional API key remain safely on your device.
 
 Elevate your daily home cooking with OpenKitchen."
-"es-419","Spanish (Latin America)","OpenKitchen: Recetas y Cocina","Guía de cocina paso a paso con recetario offline, temporizadores y nutrición.","OpenKitchen es tu compañero culinario intuitivo diseñado para que cocinar en casa sea fácil, organizado y agradable en teléfonos, tabletas y Android TV.
+"es-419","Spanish (Latin America)","OpenKitchen: Recetas y Cocina","Guía con voz paso a paso, recetario offline, temporizadores, unidades y macros.","OpenKitchen es tu compañero culinario intuitivo diseñado para que cocinar en casa sea fácil, organizado y agradable en teléfonos, tabletas y Android TV.
 
 Desde cenas rápidas de 15 minutos hasta recetas elaboradas, OpenKitchen te guía paso a paso con claridad.
 
-CARACTERÍSTICAS PRINCIPALES:
+Características principales:
 
 1. Modo Cocina Guiado
 - Guía paso a paso a pantalla completa sin distracciones.
 - Tipografía clara y legible desde cualquier punto de la encimera.
 - Opción de mantener la pantalla encendida mientras cocinas.
-- Consulta rápida de ingredientes en cualquier momento.
+- Consulta rápida de la lista de ingredientes en cualquier paso.
 
-2. Temporizadores de Cocina Integrados
+2. Guía de Voz Manos Libres
+- Escucha las instrucciones leídas en voz alta sin tocar la pantalla.
+- Lectura automática al avanzar de paso, velocidad ajustable y alertas por voz.
+
+3. Temporizadores de Cocina Integrados
 - Temporizadores directos vinculados a cada paso de la receta.
-- Ajustes rápidos de +1m y +5m.
-- Alertas sonoras y notificaciones para no pasar de cocción ningún plato.
+- Barra de temporizadores activos y ajustes rápidos de +1m y +5m con alertas sonoras.
 
-3. Escalador Dinámico de Porciones
-- Ajusta porciones de 1 a 20 comensales al instante.
-- Recálculo automático de medidas e ingredientes.
+4. Escalador de Porciones y Conversor de Unidades
+- Ajusta porciones de 1 a 16 comensales con recálculo automático.
+- Cambia al instante entre sistema Métrico (g, ml, °C) e Imperial (oz, lb, tazas, °F).
 
-4. Recetario Personal sin Conexión
+5. Asistente Sous-Chef y Despensa
+- Herramienta offline integrada para sustituciones, adaptaciones veganas o sin gluten, temperaturas seguras y ajuste de sabores.
+- Encuentra recetas según los ingredientes de tu despensa.
+- Opcionalmente conecta tu propia clave API de Gemini (BYOK) con respaldo automático sin conexión.
+
+6. Recetario Personal sin Conexión
 - Guarda tus recetas favoritas para acceder sin conexión a internet.
 - Añade notas personales, trucos culinarios y temperaturas de horno.
 
-5. Información Nutricional Detallada
-- Calorías, proporción de proteínas, carbohidratos, grasas, fibra y sodio.
+7. Información Nutricional Detallada
+- Calorías, proteínas, carbohidratos, grasas, fibra, carbohidratos netos y sodio.
 - Visualización por porción o para el plato completo.
 
-6. Búsqueda y Filtros Inteligentes
+8. Búsqueda y Filtros Inteligentes
 - Categorías: Desayunos, Comidas Rápidas, Vegano, Vegetariano, Mariscos, Pasta y Postres.
-- Filtra por tiempo de preparación y preferencias dietéticas.
+- Filtra por tiempo de preparación (15, 25, 35 o 45 min) y preferencias dietéticas.
 
-7. Optimizado para Android TV y Tabletas
-- Navegación fluida con control remoto D-pad.
-- Diseño adaptativo para pantallas grandes.
+9. Optimizado para Android TV y Tabletas
+- Navegación fluida con control remoto D-pad y diseño adaptativo en pantallas grandes.
 
-8. Privacidad Garantizada
-- Sin necesidad de registro ni cuentas.
-- Sin anuncios invasivos. Tus notas se guardan en tu dispositivo.
+10. Privacidad Garantizada
+- Sin registro ni cuentas. Sin anuncios invasivos. Tus notas y datos se guardan en tu dispositivo.
 
 Disfruta cocinando en casa con OpenKitchen."
-"fr-FR","French","OpenKitchen: Recettes & Plats","Guide de cuisine pas à pas avec livre hors ligne, minuteurs et nutrition.","OpenKitchen est un compagnon culinaire complet conçu pour cuisiner à la maison avec plaisir et simplicité sur smartphones, tablettes et Android TV.
+"fr-FR","French","OpenKitchen: Recettes & Plats","Cuisine guidée par voix, livre hors ligne, minuteurs, unités et nutrition.","OpenKitchen est un compagnon culinaire complet conçu pour cuisiner à la maison avec plaisir et simplicité sur smartphones, tablettes et Android TV.
 
-FONCTIONNALITÉS CLÉS :
+Fonctionnalités clés :
 
 1. Mode Cuisine Guidé
 - Navigation pas à pas en plein écran sans distraction.
 - Grande typographie lisible depuis votre plan de travail.
-- Écran toujours allumé pour garder les mains libres.
-- Liste des ingrédients accessible à chaque étape.
+- Écran toujours allumé et liste des ingrédients accessible à chaque étape.
 
-2. Minuteurs Intégrés
+2. Guide Vocal Mains Libres
+- Lecture vocale des étapes pour cuisiner sans toucher l'écran.
+- Lecture automatique entre étapes, vitesse réglable et alertes de fin de minuteur.
+
+3. Minuteurs Multi-Étapes Intégrés
 - Minuteur en un clic adapté à chaque étape de cuisson.
-- Ajustements rapides (+1 min / +5 min).
-- Alertes sonores précises.
+- Barre de minuteurs actifs et ajustements rapides (+1 min / +5 min) avec alertes.
 
-3. Ajustement Automatique des Portions
-- Ajustez les portions de 1 à 20 personnes.
-- Recalcul immédiat des quantités d'ingrédients.
+4. Portions & Convertisseur d'Unités
+- Ajustez les portions de 1 à 16 personnes avec recalcul immédiat.
+- Basculez entre système Métrique (g, ml, °C) et Impérial (oz, lb, tasses, °F).
 
-4. Livre de Recettes Hors Ligne
+5. Sous-Chef Intelligent & Garde-Manger
+- Aide culinaire hors ligne intégrée : substitutions, adaptations véganes ou sans gluten, températures de cuisson et rattrapage des saveurs.
+- Trouvez des recettes avec les ingrédients de votre garde-manger.
+- Connectez en option votre propre clé API Gemini (BYOK) avec repli hors ligne automatique.
+
+6. Livre de Recettes Hors Ligne
 - Enregistrez vos plats favoris pour un accès sans connexion.
 - Ajoutez des notes et astuces de cuisson personnalisées.
 
-5. Analyse Nutritionnelle Complète
-- Suivi des calories, protéines, glucides, lipides et fibres.
+7. Analyse Nutritionnelle Complète
+- Suivi des calories, protéines, glucides, lipides, fibres, glucides nets et sodium.
 - Vue par portion ou pour l'ensemble du plat.
 
-6. Recherche & Filtres Avancés
+8. Recherche & Filtres Avancés
 - Explorez par catégorie : Végétarien, Végétalien, Pâtes, Desserts, Repas Rapides.
-- Filtres par temps de préparation (≤ 15, 25, 35, 45 min).
+- Filtres par temps de préparation (15, 25, 35 ou 45 min).
 
-7. Adapté à Android TV & Tablettes
-- Navigation fluide à la télécommande et interface grand écran.
+9. Adapté à Android TV & Tablettes
+- Navigation fluide à la télécommande et interface multi-volets sur grand écran.
 
-8. Respect de la Vie Privée
-- Aucun compte obligatoire. Données conservées sur l'appareil.
+10. Respect de la Vie Privée
+- Aucun compte requis, aucune publicité. Données conservées localement sur l'appareil.
 
 Cuisinez sereinement avec OpenKitchen."
-"de-DE","German","OpenKitchen: Rezepte & Kochen","Schritt-für-Schritt Kochassistent mit Offline-Kochbuch, Timern und Nährwerten.","OpenKitchen ist dein übersichtlicher kulinarischer Begleiter für entspanntes Kochen zu Hause auf Smartphones, Tablets und Android TV.
+"de-DE","German","OpenKitchen: Rezepte & Kochen","Kochmodus mit Sprachausgabe, Offline-Kochbuch, Timern, Einheiten & Nährwerten.","OpenKitchen ist dein übersichtlicher kulinarischer Begleiter für entspanntes Kochen zu Hause auf Smartphones, Tablets und Android TV.
 
-HAUPTMERKMALE:
+Hauptmerkmale:
 
 1. Geführter Kochmodus
 - Übersichtliche Schritt-für-Schritt-Anleitung im Vollbildmodus.
-- Große, gut lesbare Schrift für den Küchenalltag.
-- Bildschirm bleibt aktiv, während du kochst.
+- Große, gut lesbare Schrift für den Küchenalltag und Bildschirm-Wachhaltefunktion.
 - Schnellzugriff auf die Zutatenliste bei jedem Schritt.
 
-2. Integrierte Küchentimer
-- 1-Klick-Timer direkt für einzelne Kochschritte.
-- Schnellanpassung um +1 Min. und +5 Min.
-- Zuverlässige Benachrichtigungen für punktgenaues Garen.
+2. Freihändige Sprachführung
+- Vorlesefunktion für Kochschritte ohne Berührung des Bildschirms.
+- Automatisches Vorlesen beim Schrittwechsel, wählbares Sprechtempo und Timer-Sprachansagen.
 
-3. Portionen Flexibel Skalieren
-- Portionsgröße von 1 bis 20 Personen anpassen.
-- Automatische Neuberechnung aller Mengenangaben.
+3. Integrierte Küchentimer
+- 1-Klick-Timer für einzelne Kochschritte sowie Übersicht aktiver Timer.
+- Schnellanpassung um +1 Min. und +5 Min. mit Benachrichtigungen.
 
-4. Offline-Kochbuch & Eigene Notizen
+4. Portionen & Einheitenumrechner
+- Portionsgröße flexibel von 1 bis 16 Personen skalieren.
+- Direkter Wechsel zwischen Metrisch (g, ml, °C) und Imperial (oz, lb, cups, °F).
+
+5. Smarter Sous-Chef & Vorratscheck
+- Integrierte Offline-Küchenhilfe für Zutatentausch, vegane oder glutenfreie Anpassungen, Kerntemperaturen und Geschmackskorrektur.
+- Passende Rezepte anhand vorhandener Vorräte finden.
+- Optional eigener Gemini-API-Schlüssel (BYOK) mit automatischem Offline-Fallback.
+
+6. Offline-Kochbuch & Eigene Notizen
 - Lieblingsrezepte dauerhaft ohne Internetzugang speichern.
 - Eigene Zubereitungstipps und Ofenzeiten notieren.
 
-5. Nährwertanalyse & Makros
-- Übersicht zu Kalorien, Eiweiß, Kohlenhydraten, Fett und Ballaststoffen.
+7. Nährwertanalyse & Makros
+- Übersicht zu Kalorien, Eiweiß, Kohlenhydraten, Fett, Ballaststoffen und Natrium.
 - Umschaltbar zwischen Einzelportion und Gesamtrezept.
 
-6. Entdecken & Filtern
+8. Entdecken & Filtern
 - Kategorien: Schnelle Gerichte, Vegetarisch, Vegan, Pasta, Fisch, Desserts.
-- Filter nach Zubereitungszeit (≤ 15, 25, 35, 45 Min.).
+- Filter nach Zubereitungszeit (15, 25, 35 oder 45 Min.).
 
-7. Optimiert für Android TV & Tablets
-- Volle Unterstützung für TV-Fernbedienung (D-Pad).
-- Übersichtliches Mehrspalten-Layout auf Tablets.
+9. Optimiert für Android TV & Tablets
+- Volle Unterstützung für TV-Fernbedienung (D-Pad) und Mehrspalten-Layout.
 
-8. Datenschutzfreundlich
-- Keine Registrierung erforderlich. Keine störende Werbung.
+10. Datenschutzfreundlich
+- Keine Anmeldung nötig. Keine Werbung. Alle Daten bleiben lokal auf deinem Gerät.
 
 Koche mit Freude und Präzision mit OpenKitchen."
-"it-IT","Italian","OpenKitchen: Ricette e Cucina","Guida culinaria passo passo con ricettario offline, timer e valori nutrizionali.","OpenKitchen è il tuo assistente culinario personale per cucinare piatti deliziosi su smartphone, tablet e Android TV.
+"it-IT","Italian","OpenKitchen: Ricette e Cucina","Guida vocale passo passo, ricettario offline, timer, unità e nutrizione.","OpenKitchen è il tuo assistente culinario personale per cucinare piatti deliziosi su smartphone, tablet e Android TV.
 
-CARATTERISTICHE PRINCIPALI:
+Caratteristiche principali:
 
 1. Modalità Cottura Guidata
-- Istruzioni passo passo a schermo intero senza distrazioni.
-- Testi grandi e chiari visibili dal piano di lavoro.
-- Schermo sempre attivo durante la preparazione.
-- Controllo rapido degli ingredienti in ogni momento.
+- Istruzioni passo passo a schermo intero con testi grandi e chiari.
+- Schermo sempre attivo durante la preparazione e lista ingredienti immediata.
 
-2. Timer da Cucina Integrati
-- Timer dedicati per ogni passaggio della ricetta.
-- Aggiunta rapida di +1m e +5m.
-- Notifiche precise per cotture perfette.
+2. Guida Vocale a Mani Libere
+- Sintesi vocale per ascoltare i passaggi senza toccare lo schermo.
+- Lettura automatica al cambio di passaggio, velocità regolabile e avvisi vocali dei timer.
 
-3. Scalatore di Porzioni Intelligente
-- Modifica le porzioni da 1 a 20 persone.
-- Ricalcolo automatico di dosi e quantità.
+3. Timer da Cucina Integrati
+- Timer dedicati per ogni passaggio con barra dei timer attivi.
+- Aggiunta rapida di +1m e +5m con notifiche sonore precise.
 
-4. Ricettario Offline e Note Personali
+4. Scalatore di Porzioni e Unità di Misura
+- Modifica le porzioni da 1 a 16 persone con ricalcolo automatico.
+- Converti all'istante tra unità Metriche (g, ml, °C) e Imperiali (oz, lb, tazze, °F).
+
+5. Sous-Chef e Dispensa Intelligente
+- Assistente offline integrato per sostituzioni, varianti vegane o senza glutine, temperature sicure e correzione dei sapori.
+- Trova ricette compatibili con gli ingredienti in dispensa.
+- Collega opzionalmente la tua chiave API Gemini (BYOK) con fallback offline automatico.
+
+6. Ricettario Offline e Note Personali
 - Salva le ricette preferite per consultarle senza connessione.
 - Aggiungi note, varianti e tempi di cottura personalizzati.
 
-5. Valori Nutrizionali Dettagliati
-- Monitora calorie, proteine, carboidrati, grassi e fibre.
+7. Valori Nutrizionali Dettagliati
+- Monitora calorie, proteine, carboidrati, grassi, fibre e sodio.
 - Calcolo per singola porzione o piatto intero.
 
-6. Categorie e Ricerca Intelligente
+8. Categorie e Ricerca Intelligente
 - Primi piatti, pasta, piatti veloci, vegetariani, vegani e dolci.
-- Filtra per tempo di preparazione (≤ 15, 25, 35, 45 min).
+- Filtra per tempo di preparazione (15, 25, 35 o 45 min).
 
-7. Ottimizzato per Android TV e Tablet
-- Supporto completo al telecomando D-pad su TV.
-- Layout responsive per schermi ampi.
+9. Ottimizzato per Android TV e Tablet
+- Supporto completo al telecomando D-pad e layout responsive per grandi schermi.
 
-8. Massima Privacy
-- Nessun account richiesto. I tuoi dati restano sul dispositivo.
+10. Massima Privacy
+- Nessun account richiesto, nessuna pubblicità. I tuoi dati restano sul dispositivo.
 
 Cucina al meglio con OpenKitchen."
-"pt-BR","Portuguese (Brazil)","OpenKitchen: Receitas & Chef","Guia passo a passo com livro de receitas offline, timers e dados nutricionais.","OpenKitchen é o seu guia culinário completo para preparar refeições deliciosas no celular, tablet e Android TV.
+"pt-BR","Portuguese (Brazil)","OpenKitchen: Receitas & Chef","Guia por voz passo a passo, livro offline, timers, unidades e nutrição.","OpenKitchen é o seu guia culinário completo para preparar refeições deliciosas no celular, tablet e Android TV.
 
-DESTAQUES DO APLICATIVO:
+Destaques do aplicativo:
 
 1. Modo Cozinha Passo a Passo
-- Instruções detalhadas em tela cheia sem distrações.
-- Textos grandes e legíveis para acompanhar na bancada.
-- Função de manter a tela ligada enquanto cozinha.
-- Acesso rápido à lista de ingredientes a qualquer momento.
+- Instruções detalhadas em tela cheia com texto grande e legível.
+- Tela sempre ligada e acesso rápido à lista de ingredientes.
 
-2. Temporizadores Integrados
-- Inicie o timer do passo com um toque.
-- Ajustes rápidos de +1 min e +5 min com alertas sonoros.
+2. Guia de Voz Mãos Livres
+- Leitura em voz alta dos passos de preparo sem precisar tocar na tela.
+- Leitura automática entre etapas, velocidade ajustável e avisos sonoros de timer.
 
-3. Ajuste Dinâmico de Porções
-- Ajuste de 1 a 20 porções com recálculo automático de medidas.
+3. Temporizadores Integrados
+- Inicie o timer do passo com um toque e acompanhe timers ativos na tela.
+- Ajustes rápidos de +1 min e +5 min com alertas em segundo plano.
 
-4. Livro de Receitas Offline
+4. Ajuste de Porções e Conversor de Unidades
+- Ajuste de 1 a 16 porções com recálculo automático de medidas.
+- Alterne facilmente entre Métrico (g, ml, °C) e Imperial (oz, lb, xícaras, °F).
+
+5. Sous-Chef Inteligente e Despensa
+- Assistente offline integrado para substituições, adaptações veganas ou sem glúten, temperaturas seguras e ajuste de sabor.
+- Encontre receitas com os ingredientes da sua despensa.
+- Conecte opcionalmente sua própria chave de API Gemini (BYOK) com fallback offline automático.
+
+6. Livro de Receitas Offline
 - Salve receitas para acessar sem internet.
 - Anote ajustes pessoais e segredos de preparo.
 
-5. Informações Nutricionais
-- Acompanhe calorias, proteínas, carboidratos, gorduras e fibras.
+7. Informações Nutricionais
+- Acompanhe calorias, proteínas, carboidratos, gorduras, fibras e sódio.
 - Visualização por porção individual ou prato completo.
 
-6. Busca e Filtros Práticos
+8. Busca e Filtros Práticos
 - Categorias: Refeições Rápidas, Vegetariano, Vegano, Massas, Sobremesas.
-- Filtre por tempo de preparo (≤ 15, 25, 35, 45 min).
+- Filtre por tempo de preparo (15, 25, 35 ou 45 min).
 
-7. Otimizado para Android TV
-- Navegação completa por controle remoto D-pad.
+9. Otimizado para Android TV e Tablets
+- Navegação completa por controle remoto D-pad e layout adaptativo.
 
-8. Privacidade Total
-- Sem necessidade de cadastro. Seus dados ficam no seu aparelho.
+10. Privacidade Total
+- Sem cadastro e sem anúncios. Suas notas e dados ficam no seu aparelho.
 
 Cozinhe com praticidade usando o OpenKitchen."
-"ja-JP","Japanese","OpenKitchen: レシピと調理タイマー","オフライン保存、調理タイマー、栄養計算に対応した手順付きレシピガイド。","OpenKitchenは、スマートフォン、タブレット、Android TVで快適に料理を楽しめるスマートレシピパートナーです。
+"ja-JP","Japanese","OpenKitchen: レシピと調理タイマー","音声ガイド、調理タイマー、単位換算、オフライン保存、栄養分析付きレシピ。","OpenKitchenは、スマートフォン、タブレット、Android TVで快適に料理を楽しめるスマートレシピパートナーです。
 
 主な機能：
 
 1. ガイド付きクックモード
-- 画面いっぱいに分かりやすく表示されるステップ別ガイド。
-- キッチンで離れた場所からでも見やすい大型フォント。
-- 調理中に画面が消えないスリープ防止機能。
-- 調理中いつでも材料一覧を瞬時に確認可能。
+- 画面いっぱいに表示される見やすいステップ別ガイド。
+- 調理中に画面が消えないスリープ防止機能と材料リストの即時確認。
 
-2. 連動キッチンタイマー
-- レシピの手順に合わせたワンタップタイマー。
-- +1分、+5分のクイック延長とアラーム通知機能。
+2. ハンズフリー音声ガイド
+- 手が濡れていても画面に触れずに手順を音声で読み上げ。
+- ステップ移動時の自動読み上げ、読み上げ速度調整、タイマー完了の音声通知に対応。
 
-3. 分量・人数自動計算
-- 1人分から20人分まで人数に合わせた材料の自動再計算。
+3. 連動キッチンタイマー
+- レシピの手順に合わせたワンタップタイマーと進行中タイマー表示。
+- +1分、+5分のクイック延長と通知アラーム機能。
 
-4. オフラインレシピ帳
-- お気に入りレシピを保存して、通信環境のない場所でも閲覧可能。
+4. 分量計算と単位換算
+- 1人分から16人分まで材料を自動再計算。
+- メートル法（g・ml・℃）とヤード・ポンド法（oz・lb・cup・℉）をワンタップで切り替え。
+
+5. スマートスーシェフ＆冷蔵庫レシピ検索
+- オフラインで使える食材の代用提案、ヴィーガン・グルテンフリー変換、適正加熱温度、味付け調整ガイドを内蔵。
+- 手持ちの食材から作れるレシピを検索。
+- 自身のGemini APIキー（BYOK）を設定でき、未設定時やオフライン時は自動で内蔵エンジンに切り替わります。
+
+6. オフラインレシピ帳
+- お気に入りレシピを保存してオフラインでいつでも閲覧。
 - 独自の味付けやオーブン温度のメモ機能。
 
-5. 詳細な栄養バランス表示
-- カロリー、タンパク質、炭水化物、脂質、食物繊維の確認。
-- 1人前および料理全体の栄養価切り替え。
+7. 詳細な栄養バランス表示
+- カロリー、タンパク質、炭水化物、脂質、食物繊維、糖質、ナトリウムを確認。
+- 1人前および料理全体の切り替え表示。
 
-6. カテゴリ・時間別フィルター
+8. カテゴリ・時間別フィルター
 - 朝食、時短料理、ベジタリアン、パスタ、魚介料理、デザート。
 - 調理時間別（15分、25分、35分、45分以内）の絞り込み。
 
-7. Android TV・大画面対応
-- リモコンの方向キー（D-pad）で直感的に操作可能。
+9. Android TV・大画面対応
+- リモコンの方向キー（D-pad）操作やタブレット向けマルチペイン表示に対応。
 
-8. 安心のプライバシー設計
-- アカウント登録不要。データはお使いの端末内に安全に保管されます。
+10. 安心のプライバシー設計
+- アカウント登録不要・広告なし。データはお使いの端末内に安全に保管されます。
 
 日々の料理をもっと楽しく、スムーズに。"
-"zh-CN","Chinese (Simplified)","OpenKitchen: 食谱与烹饪助手","步骤式烹饪指南，支持离线收藏、厨房计时器与营养成分分析。","OpenKitchen 是一款专为手机、平板与 Android TV 设计的智能烹饪食谱助手，让厨房料理变得轻松高效。
+"zh-CN","Chinese (Simplified)","OpenKitchen: 食谱与烹饪助手","语音分步烹饪、厨房计时器、单位换算、离线食谱库与营养分析。","OpenKitchen 是一款专为手机、平板与 Android TV 设计的烹饪食谱助手，让厨房料理变得清晰高效。
 
 主要功能：
 
 1. 沉浸式烹饪模式
-- 清晰全屏的逐步操作引导，减少干扰。
-- 专为厨房操作设计的大字体，易于阅读。
-- 屏幕常亮保持功能，避免湿手解锁屏幕。
-- 随时查看食材清单与用量。
+- 清晰全屏的逐步操作引导，大字体适合厨房台面阅读。
+- 屏幕常亮保持功能，随时一键查看食材清单。
 
-2. 内置智能厨房计时器
-- 一键启动与步骤对应的计时器。
-- 支持 +1分钟、+5分钟快捷调整与闹钟提醒。
+2. 免提语音烹饪播报
+- 语音朗读每一步烹饪指南，双手忙碌时无需触碰屏幕。
+- 支持翻步自动朗读、语速调节及计时结束语音提醒。
 
-3. 份量智能换算
-- 支持 1 至 20 人份量自由切换，食材用量自动精确换算。
+3. 多步骤联动计时器
+- 一键启动对应步骤的倒计时，底部悬浮栏实时显示多个计时器。
+- 支持 +1分钟、+5分钟快捷延长与后台闹钟通知。
 
-4. 离线食谱收藏夹
+4. 份量换算与单位转换
+- 支持 1 至 16 人份量调节，食材用量自动精确换算。
+- 一键在公制（克、毫升、摄氏度）与英制（盎司、磅、杯、华氏度）之间切换。
+
+5. 智能副厨与冰箱食材匹配
+- 内置离线烹饪助手，提供食材替换、纯素/无麸质改造、安全烹饪温度及调味补救建议。
+- 输入手头现有食材即可匹配可行食谱。
+- 支持绑定个人 Gemini API 密钥（BYOK）以获取定制问答，并具备自动离线回退机制。
+
+6. 离线食谱收藏夹
 - 一键收藏喜爱食谱，无网络环境下随时查看。
-- 支持记录个人私房笔记、火候与烤箱心得。
+- 支持记录个人私房笔记与火候心得。
 
-5. 全面营养数据分析
-- 详细展示卡路里、蛋白质、碳水化合物、脂肪及膳食纤维。
-- 支持单份与整道菜营养总量切换查看。
+7. 全面营养数据分析
+- 展示卡路里、蛋白质、碳水化合物、脂肪、膳食纤维、净碳水及钠含量。
+- 支持单份与整道菜总量切换查看。
 
-6. 分类与智能筛选
-- 涵盖早餐、快手菜、素食、海鲜、意面、甜点等精选分类。
-- 支持按烹饪时间（≤15、25、35、45分钟）精准筛选。
+8. 分类与时间筛选
+- 涵盖早餐、快手菜、素食、海鲜、意面、甜点等分类。
+- 支持按时间（15、25、35、45分钟以内）精准筛选。
 
-7. Android TV 电视端大屏适配
-- 完整支持电视遥控器十字方向键操控。
+9. Android TV 与大屏适配
+- 支持电视遥控器方向键操作与平板分栏布局。
 
-8. 隐私安全
-- 无需注册账号，个人笔记与收藏均存储于本地设备。
+10. 隐私安全
+- 无需注册账号，无广告追踪，所有笔记与设置均本地存储于设备。
 
 开启您的美味烹饪之旅。"
-"zh-TW","Chinese (Traditional)","OpenKitchen: 食譜與烹飪助手","步驟式烹飪導引，支援離線食譜、廚房計時器與完整營養分析。","OpenKitchen 是一款專為智慧型手機、平板與 Android TV 打造的料理助手，讓下廚變得井然有序且充滿樂趣。
+"zh-TW","Chinese (Traditional)","OpenKitchen: 食譜與烹飪助手","語音分步烹飪、廚房計時器、單位換算、離線食譜庫與營養分析。","OpenKitchen 是一款專為智慧型手機、平板與 Android TV 打造的料理助手，讓下廚變得井然有序且充滿樂趣。
 
 主要特色：
 
 1. 逐步引導烹飪模式
-- 全螢幕步驟指引，專注料理過程。
-- 大字體排版設計，料理台上清晰易讀。
-- 烹飪時保持螢幕常亮，無需頻繁觸碰螢幕。
-- 隨時快速檢視食材清單。
+- 全螢幕步驟指引搭配大字體排版，料理台上清晰易讀。
+- 烹飪時保持螢幕常亮，隨時快速檢視食材清單。
 
-2. 步驟連動廚房計時器
-- 依據烹調步驟一鍵啟動倒數計時。
-- 提供 +1分、+5分快速微調與提醒通知。
+2. 免持語音烹飪導讀
+- 語音朗讀烹飪步驟，雙手忙碌時不需觸碰螢幕。
+- 支援切換步驟自動朗讀、語速調整及計時結束語音提醒。
 
-3. 份量智慧換算
-- 支援 1 至 20 人份份量調整，精準自動計算食材用量。
+3. 多步驟廚房計時器
+- 依據烹調步驟一鍵啟動倒數計時，多組計時器列即時掌握進度。
+- 提供 +1分、+5分快速調整與提醒通知。
 
-4. 離線個人食譜庫
+4. 份量換算與公英制轉換
+- 支援 1 至 16 人份調整，精準自動計算食材用量。
+- 一鍵切換公制（公克、毫升、攝氏）與英制（盎司、磅、量杯、華氏）。
+
+5. 智慧二廚與現有食材配對
+- 內建離線料理助理，提供食材替代方案、全素/無麩質調整、安全熟度溫度與調味補救。
+- 輸入冰箱現有食材立即配對推薦食譜。
+- 可選用個人 Gemini API 金鑰（BYOK）進行進階問答，並自動具備離線備援。
+
+6. 離線個人食譜庫
 - 收藏喜愛料理，無網路狀態下依然隨時可用。
 - 自由記錄個人調味筆記與烘烤秘訣。
 
-5. 完整營養成分標示
-- 提供熱量、蛋白質、碳水化合物、脂肪與膳食纖維分析。
+7. 完整營養成分標示
+- 提供熱量、蛋白質、碳水化合物、脂肪、膳食纖維、淨碳水與鈉含量分析。
 - 可切換每份攝取量或全份料理總量。
 
-6. 多元分類與時間篩選
-- 快速料理、早餐、蔬食、海鮮、義大利麵與甜點。
-- 依據備料與烹飪時間（≤15、25、35、45分鐘）精準搜尋。
+8. 多元分類與時間篩選
+- 快速料理、早餐、蔬食、海鮮、義大利麵與甜點分類。
+- 依據時間（15、25、35、45分鐘以內）精準搜尋。
 
-7. 支援 Android TV 大螢幕
-- 遙控器方向鍵流暢導覽，大螢幕看食譜更舒適。
+9. 支援 Android TV 與大螢幕
+- 遙控器方向鍵流暢導覽與平板雙欄介面。
 
-8. 重視個人隱私
-- 免註冊帳號，所有筆記與收藏均保存在本機裝置。
+10. 重視個人隱私
+- 免註冊帳號、無廣告追蹤，所有筆記與設定均保存在本機裝置。
 
 讓 OpenKitchen 成為您廚房裡的得力助手。"
-"ko-KR","Korean","OpenKitchen: 요리 가이드 & 타이머","오프라인 레시피 저장, 요리 타이머, 영양 분석을 지원하는 단계별 요리 가이드.","OpenKitchen은 스마트폰, 태블릿, Android TV에서 집밥과 다양한 요리를 손쉽게 만들 수 있도록 돕는 스마트 요리 파트너입니다.
+"ko-KR","Korean","OpenKitchen: 요리 가이드 & 타이머","음성 안내, 요리 타이머, 단위 변환, 오프라인 레시피와 영양 분석.","OpenKitchen은 스마트폰, 태블릿, Android TV에서 집밥과 다양한 요리를 손쉽게 만들 수 있도록 돕는 스마트 요리 파트너입니다.
 
 주요 기능:
 
 1. 단계별 스마트 쿡 모드
-- 한눈에 들어오는 전체 화면 단계별 조리 가이드.
-- 조리대에서도 보기 편한 대형 글꼴 지원.
-- 요리 중 화면이 꺼지지 않는 화면 켜짐 유지 기능.
-- 조리 중 언제든 필요한 재료 목록 즉시 확인.
+- 조리대에서도 잘 보이는 큰 글꼴과 전체 화면 단계별 안내.
+- 화면 켜짐 유지 기능 및 조리 중 언제든 재료 목록 즉시 확인.
 
-2. 조리 단계 연동 타이머
-- 레시피 단계별 맞춤 원터치 타이머.
-- +1분, +5분 빠른 시간 조절 및 조리 완료 알림.
+2. 핸즈프리 음성 요리 가이드
+- 화면을 만지지 않아도 조리 단계를 음성으로 읽어주는 TTS 기능.
+- 단계 이동 시 자동 읽기, 말하기 속도 조절 및 타이머 완료 음성 알림 지원.
 
-3. 인분 수 자동 계산기
-- 1인분부터 20인분까지 원하는 인원수에 맞춰 재료 용량 자동 계산.
+3. 조리 단계 연동 멀티 타이머
+- 레시피 단계별 원터치 타이머와 진행 중인 타이머 표시줄.
+- +1분, +5분 빠른 시간 조절 및 알림 기능.
 
-4. 오프라인 나만의 요리책
+4. 인분 계산 및 단위 변환기
+- 1인분부터 16인분까지 재료 용량 자동 계산.
+- 미터법(g, ml, °C)과 야드파운드법(oz, lb, cup, °F) 즉시 전환.
+
+5. 스마트 수셰프 & 냉장고 재료 매칭
+- 오프라인에서 바로 쓰는 재료 대체, 비건/글루텐프리 변경, 안전 조리 온도, 간 맞추기 팁 내장.
+- 보유한 재료로 만들 수 있는 레시피 검색.
+- 개인 Gemini API 키(BYOK) 연결을 선택할 수 있으며 오프라인 자동 전환을 지원합니다.
+
+6. 오프라인 나만의 요리책
 - 인터넷 연결 없이도 저장된 레시피를 언제든 확인.
-- 나만의 팁, 간 맞추기 노하우, 오븐 온도 메모 저장.
+- 나만의 팁과 오븐 온도 메모 저장.
 
-5. 상세한 영양 정보 분석
-- 칼로리, 단백질, 탄수화물, 지방, 식이섬유 및 나트륨 함량 제공.
-- 1인분 기준 및 요리 전체 총량 보기 지원.
+7. 상세한 영양 정보 분석
+- 칼로리, 단백질, 탄수화물, 지방, 식이섬유, 순탄수화물 및 나트륨 함량 제공.
+- 1인분 기준 및 전체 요리 총량 보기 지원.
 
-6. 카테고리 및 조리 시간 필터
-- 아침식사, 초간단 요리, 채식, 파스타, 해산물, 디저트 등 분류.
+8. 카테고리 및 조리 시간 필터
+- 아침식사, 초간단 요리, 채식, 파스타, 해산물, 디저트 분류.
 - 조리 시간별(15분, 25분, 35분, 45분 이하) 맞춤 검색.
 
-7. Android TV 대화면 완벽 지원
-- TV 리모컨 방향키(D-pad)로 편리한 조작 지원.
+9. Android TV 및 대화면 완벽 지원
+- TV 리모컨 방향키(D-pad) 조작 및 태블릿 분할 화면 레이아웃.
 
-8. 안전한 개인정보 보호
-- 계정 가입 불필요. 모든 메모와 데이터는 기기에 안전하게 저장됩니다.
+10. 안전한 개인정보 보호
+- 계정 가입 불필요, 광고 없음. 모든 데이터는 기기에 안전하게 저장됩니다.
 
 OpenKitchen과 함께 매일의 요리를 더욱 즐겁게 만들어 보세요."
-"hi-IN","Hindi","OpenKitchen: रेसिपी और कुकिंग","कदम-दर-कदम कुकिंग गाइड, ऑफलाइन रेसिपी बुक, टाइमर और पोषण जानकारी।","OpenKitchen एक स्मार्ट कुकिंग गाइड ऐप है जो स्मार्टफोन, टैबलेट और Android TV पर घर पर खाना पकाने को आसान और व्यवस्थित बनाता है।
+"hi-IN","Hindi","OpenKitchen: रेसिपी और कुकिंग","वॉइस गाइड, ऑफलाइन रेसिपी बुक, टाइमर, यूनिट कन्वर्टर और पोषण।","OpenKitchen एक स्मार्ट कुकिंग गाइड ऐप है जो स्मार्टफोन, टैबलेट और Android TV पर खाना पकाने को आसान और व्यवस्थित बनाता है।
 
 मुख्य विशेषताएं:
 
 1. कुक मोड (कदम-दर-कदम गाइड)
-- बिना किसी रुकावट के पूरी स्क्रीन पर आसान स्टेप्स।
-- बड़े और स्पष्ट अक्षर ताकि किचन काउंटर से आसानी से पढ़ा जा सके।
-- खाना बनाते समय स्क्रीन चालू रखने की सुविधा।
-- किसी भी स्टेप पर तुरंत सामग्री सूची देखने की सुविधा।
+- बिना रुकावट पूरी स्क्रीन पर बड़े और स्पष्ट अक्षरों में आसान स्टेप्स।
+- खाना बनाते समय स्क्रीन चालू रखने और सामग्री सूची देखने की सुविधा।
 
-2. इंटीग्रेटेड किचन टाइमर
-- रेसिपी स्टेप के अनुसार एक-टैप टाइमर।
-- +1 मिनट और +5 मिनट त्वरित समय समायोजन।
+2. हैंड्स-फ्री वॉइस गाइड
+- स्क्रीन छुए बिना हर कुकिंग स्टेप को आवाज़ में सुनें।
+- अगले स्टेप पर ऑटो-रीड, बोलने की गति नियंत्रण और टाइमर अलर्ट वॉइस सूचना।
 
-3. सर्विंग्स कैलकुलेटर
-- 1 से 20 लोगों के अनुसार सामग्री की मात्रा का स्वतः पुनः परिकलन।
+3. इंटीग्रेटेड किचन टाइमर
+- रेसिपी स्टेप के अनुसार एक-टैप टाइमर और सक्रिय टाइमर बार।
+- +1 मिनट और +5 मिनट त्वरित समायोजन व साउंड अलर्ट।
 
-4. ऑफलाइन रेसिपी संग्रह
+4. सर्विंग्स कैलकुलेटर और यूनिट कन्वर्टर
+- 1 से 16 लोगों के अनुसार सामग्री की मात्रा का स्वतः परिकलन।
+- मीट्रिक (g, ml, °C) और इंपीरियल (oz, lb, cups, °F) के बीच तुरंत बदलें।
+
+5. स्मार्ट सू-शेफ और पेंट्री मैच
+- सामग्री विकल्प, वीगन या ग्लूटेन-फ्री बदलाव, सुरक्षित तापमान और स्वाद सुधार के लिए ऑफलाइन सहायक।
+- घर में उपलब्ध सामग्री से बनने वाली रेसिपी खोजें।
+- वैकल्पिक रूप से अपनी Gemini API कुंजी (BYOK) जोड़ें, जिसमें ऑटोमैटिक ऑफलाइन फ़ॉलबैक भी शामिल है।
+
+6. ऑफलाइन रेसिपी संग्रह
 - अपनी पसंदीदा रेसिपी सेव करें और बिना इंटरनेट कभी भी देखें।
-- अपनी निजी कुकिंग नोट्स और टिप्स जोड़ें।
+- अपने निजी कुकिंग नोट्स और टिप्स जोड़ें।
 
-5. संपूर्ण पोषण विश्लेषण
-- कैलोरी, प्रोटीन, कार्ब्स, फैट और फाइबर की सटीक जानकारी।
+7. संपूर्ण पोषण विश्लेषण
+- कैलोरी, प्रोटीन, कार्ब्स, फैट, फाइबर और सोडियम की जानकारी।
+- प्रति सर्विंग या पूरे व्यंजन का कुल विवरण देखें।
 
-6. आसान फ़िल्टर और श्रेणियां
+8. आसान फ़िल्टर और श्रेणियां
 - नाश्ता, त्वरित भोजन, शाकाहारी, पास्ता और मिठाइयाँ।
 - समय के अनुसार फ़िल्टर (15, 25, 35, 45 मिनट के भीतर)।
 
-7. Android TV पर उपयोग के अनुकूल
-- रिमोट कंट्रोल के साथ टीवी पर बड़ी स्क्रीन में देखें।
+9. Android TV और टैबलेट अनुकूलित
+- रिमोट कंट्रोल D-pad सपोर्ट और बड़ी स्क्रीन के लिए बेहतर लेआउट।
 
-8. गोपनीयता सुरक्षा
-- बिना अकाउंट लॉगिन के सुरक्षित उपयोग।
+10. गोपनीयता सुरक्षा
+- बिना अकाउंट लॉगिन और बिना विज्ञापन के उपयोग। डेटा आपके डिवाइस पर ही सुरक्षित रहता है।
 
 OpenKitchen के साथ हर दिन स्वादिष्ट भोजन बनाएं।"
-"ar","Arabic","OpenKitchen: وصفات وطبخ","دليل طبخ خطوة بخطوة مع كتاب وصفات بدون إنترنت ومؤقتات ومعلومات غذائية.","تطبيق OpenKitchen هو رفيقك المطبخي الذكي المصمم لجعل الطهي المنزلي ممتعاً ومنظماً على الهواتف والأجهزة اللوحية وتلفزيون Android TV.
+"ar","Arabic","OpenKitchen: وصفات وطبخ","دليل طبخ صوتي، كتاب وصفات بدون إنترنت، مؤقتات، تحويل وحدات وتغذية.","تطبيق OpenKitchen هو رفيقك المطبخي الذكي المصمم لجعل الطهي المنزلي ممتعاً ومنظماً على الهواتف والأجهزة اللوحية وتلفزيون Android TV.
 
 الميزات الرئيسية:
 
 1. وضع الطهي الإرشادي
-- إرشادات تفصيلية خطوة بخطوة في شاشة كاملة وبدون تشتيت.
-- نصوص واضحة وخط كبير لتسهيل القراءة أثناء إعداد الطعام.
-- خيار إبقاء الشاشة قيد التشغيل أثناء الطهي.
-- استعراض فوري لقائمة المكونات من أي خطوة.
+- إرشادات خطوة بخطوة في شاشة كاملة وبخط كبير وواضح.
+- إبقاء الشاشة قيد التشغيل أثناء الطهي وعرض قائمة المكونات فوراً.
 
-2. مؤقتات مطبخ مدمجة
-- بدء المؤقت بلمسة واحدة لكل خطوة تحضير.
+2. الدليل الصوتي بدون استخدام اليدين
+- استمع لقراءة خطوات التحضير بصوت واضح دون لمس الشاشة.
+- قراءة تلقائية عند الانتقال بين الخطوات، سرعة قابلة للتعديل، وتنبيهات صوتية للمؤقت.
+
+3. مؤقتات مطبخ مدمجة ومتعددة
+- بدء المؤقت بلمسة واحدة لكل خطوة مع شريط متابعة للمؤقتات النشطة.
 - زيادة سريعة (+1 دقيقة / +5 دقائق) وتنبيهات صوتية دقيقة.
 
-3. تعديل الحصص التلقائي
-- ضبط عدد الحصص من 1 إلى 20 شخصاً مع إعادة حساب الكميات تلقائياً.
+4. تعديل الحصص وتحويل الوحدات
+- ضبط الحصص من 1 إلى 16 شخصاً مع إعادة حساب الكميات تلقائياً.
+- التبديل الفوري بين النظام المتري (غ، مل، مئوية) والإمبراطوري (أونصة، رطل، أكواب، فهرنهايت).
 
-4. كتاب وصفات يعمل بدون إنترنت
+5. المساعد الذكي ومطابقة المخزون
+- مساعد مطبخ مدمج بدون إنترنت لبدائل المكونات، التعديلات النباتية أو الخالية من الغلوتين، درجات الطهي الآمنة وتعديل النكهات.
+- ابحث عن وصفات باستخدام المكونات المتوفرة لديك.
+- يمكنك اختيارياً ربط مفتاح Gemini API الخاص بك (BYOK) مع رجوع تلقائي للوضع غير المتصل.
+
+6. كتاب وصفات يعمل بدون إنترنت
 - احفظ وصفاتك المفضلة لتصفحها في أي وقت دون اتصال.
-- أضف ملاحظاتك الشخصية ودرجات حرارة الفرن الخاصة بك.
+- أضف ملاحظاتك الشخصية ودرجات حرارة الفرن.
 
-5. تحليل غذائي شامل
-- تتبع السعرات الحرارية والبروتين والكربوهيدرات والدهون والألياف.
+7. تحليل غذائي شامل
+- السعرات الحرارية، البروتين، الكربوهيدرات، الدهون، الألياف، صافي الكربوهيدرات والصوديوم.
 - عرض القيم لكل حصة فردية أو للطبق بالكامل.
 
-6. تصنيفات وفلاتر ذكية
-- فئات متنوعة: وجبات سريعة، إفطار، نباتي، مأكولات بحرية، معكرونة، وحلويات.
-- تصفية حسب وقت التحضير (أقل من 15، 25، 35، 45 دقيقة).
+8. تصنيفات وفلاتر ذكية
+- وجبات سريعة، إفطار، نباتي، مأكولات بحرية، معكرونة، وحلويات.
+- تصفية حسب وقت التحضير (15، 25، 35 أو 45 دقيقة).
 
-7. متوافق مع Android TV
-- تحكم كامل بواسطة جهاز التحكم عن بُعد (D-pad).
+9. متوافق مع Android TV والأجهزة اللوحية
+- تحكم كامل بجهاز التحكم عن بُعد وتصميم متكيف للشاشات الكبيرة.
 
-8. حماية الخصوصية
-- لا يتطلب إنشاء حساب. بياناتك وملاحظاتك محفوظة على جهازك.
+10. حماية الخصوصية
+- لا يتطلب تسجيل حساب وبدون إعلانات. جميع بياناتك محفوظة على جهازك.
 
 استمتع بتجربة طهي استثنائية مع OpenKitchen."
-"ru-RU","Russian","OpenKitchen: Рецепты и Таймер","Пошаговый кулинарный гид с офлайн-книгой рецептов, таймерами и КБЖУ.","OpenKitchen — это удобный кулинарный помощник для приготовления вкусных домашних блюд на смартфонах, планшетах и Android TV.
+"ru-RU","Russian","OpenKitchen: Рецепты и Таймер","Голосовой гид, офлайн-книга, таймеры, конвертер единиц и КБЖУ.","OpenKitchen — это удобный кулинарный помощник для приготовления домашних блюд на смартфонах, планшетах и Android TV.
 
-ОСНОВНЫЕ ВОЗМОЖНОСТИ:
+Основные возможности:
 
 1. Пошаговый Режим Готовки
-- Наглядные инструкции шаг за шагом на весь экран.
-- Крупный и четкий шрифт, удобный для чтения на кухне.
-- Функция поддержания экрана включенным во время готовки.
-- Быстрый доступ к списку ингредиентов на любом этапе.
+- Наглядные инструкции шаг за шагом на весь экран с крупным шрифтом.
+- Поддержание экрана включенным и быстрый доступ к списку ингредиентов.
 
-2. Встроенные Кухонные Таймеры
-- Запуск таймера в один клик для каждого шага рецепта.
-- Быстрое добавление +1 мин и +5 мин с аудиоуведомлениями.
+2. Голосовой Помощник (Озвучка шагов)
+- Прослушивание инструкций вслух без прикосновения к экрану.
+- Авточтение при переходе к шагу, настройка скорости речи и голосовые оповещения таймера.
 
-3. Умный Пересчет Порций
-- Изменение числа порций от 1 до 20 с автоматическим пересчетом ингредиентов.
+3. Встроенные Кухонные Таймеры
+- Запуск таймера в один клик для каждого шага и панель активных таймеров.
+- Быстрое добавление +1 мин и +5 мин со звуковыми уведомлениями.
 
-4. Офлайн Кулинарная Книга
-- Сохраняйте любимые рецепты и открывайте их без подключения к интернету.
-- Добавляйте личные заметки, секреты приправ и настройки духовки.
+4. Порции и Конвертер Единиц
+- Пересчет ингредиентов от 1 до 16 порций.
+- Мгновенное переключение между метрической (г, мл, °C) и имперской (унции, фунты, чашки, °F) системами.
 
-5. Подробная Пищевая Ценность (КБЖУ)
-- Калории, белки, жиры, углеводы и клетчатка.
+5. Умный Су-Шеф и Подбор по Продуктам
+- Встроенный офлайн-помощник: замена ингредиентов, веган/безглютен адаптация, безопасные температуры и баланс вкуса.
+- Поиск рецептов из продуктов, которые уже есть на кухне.
+- Поддержка собственного ключа Gemini API (BYOK) с автоматическим переходом на офлайн-логику.
+
+6. Офлайн Кулинарная Книга
+- Сохраняйте любимые рецепты и открывайте их без интернета.
+- Добавляйте личные заметки и настройки духовки.
+
+7. Подробная Пищевая Ценность (КБЖУ)
+- Калории, белки, жиры, углеводы, клетчатка, чистые углеводы и натрий.
 - Расчет на одну порцию или на все блюдо целиком.
 
-6. Поиск и Фильтрация
+8. Поиск и Фильтрация
 - Категории: Быстрые блюда, Завтраки, Вегетарианское, Паста, Морепродукты, Десерты.
-- Фильтры по времени приготовления (≤ 15, 25, 35, 45 мин).
+- Фильтры по времени (15, 25, 35 или 45 мин).
 
-7. Оптимизация для Android TV и Планшетов
-- Удобное управление с пульта (D-pad).
+9. Оптимизация для Android TV и Планшетов
+- Удобное управление с пульта (D-pad) и адаптивный интерфейс.
 
-8. Конфиденциальность
-- Без регистрации аккаунта. Данные хранятся на вашем устройстве.
+10. Конфиденциальность
+- Без регистрации и рекламы. Ваши заметки и ключ хранятся только на устройстве.
 
 Готовьте с удовольствием вместе с OpenKitchen."
-"tr-TR","Turkish","OpenKitchen: Tarifler & Pişir","Çevrimdışı tarif kitabı, pişirme zamanlayıcıları ve besin değerleri rehberi.","OpenKitchen, akıllı telefon, tablet ve Android TV'de evde yemek yapmayı kolay ve keyifli hale getiren akıllı mutfak rehberinizdir.
+"tr-TR","Turkish","OpenKitchen: Tarifler & Pişir","Sesli rehber, çevrimdışı tarifler, zamanlayıcı, birim dönüştürücü.","OpenKitchen, akıllı telefon, tablet ve Android TV'de evde yemek yapmayı kolaylaştıran mutfak rehberinizdir.
 
-ÖNE ÇIKAN ÖZELLİKLER:
+Öne Çıkan Özellikler:
 
 1. Adım Adım Pişirme Modu
-- Dikkatinizi dağıtmayan tam ekran adım adım anlatım.
-- Mutfak tezgahından rahatça okunan büyük yazı tipi.
-- Yemek yaparken ekranın açık kalmasını sağlayan mod.
-- Her adımda malzeme listesine hızlı erişim.
+- Dikkati dağıtmayan tam ekran anlatım ve uzaktan okunabilir büyük yazı tipi.
+- Ekranı açık tutma modu ve her adımda malzeme listesine hızlı erişim.
 
-2. Entegre Mutfak Zamanlayıcıları
-- Tarif adımlarına özel tek dokunuşla başlayan zamanlayıcılar.
-- +1 dk ve +5 dk hızlı süre ekleme ve sesli uyarılar.
+2. Eller Serbest Sesli Rehber
+- Ekrana dokunmadan yemek adımlarını sesli dinleyin.
+- Adım geçişlerinde otomatik okuma, hız ayarı ve sesli zamanlayıcı uyarıları.
 
-3. Porsiyon Ölçekleyici
-- 1'den 20 porsiyona kadar malzeme miktarlarını otomatik yeniden hesaplama.
+3. Entegre Mutfak Zamanlayıcıları
+- Her tarif adımına özel tek dokunuşlu zamanlayıcılar ve aktif zamanlayıcı çubuğu.
+- +1 dk ve +5 dk hızlı süre ekleme ile sesli bildirimler.
 
-4. Çevrimdışı Tarif Kitabı
+4. Porsiyon Ölçekleyici ve Birim Dönüştürücü
+- 1'den 16 porsiyona kadar malzeme miktarlarını otomatik hesaplama.
+- Metrik (g, ml, °C) ve Emperyal (oz, lb, cup, °F) birimler arasında anında geçiş.
+
+5. Akıllı Yardımcı Şef ve Kiler Eşleştirme
+- Malzeme değişimleri, vegan veya glütensiz uyarlamalar, güvenli pişirme sıcaklıkları ve lezzet kurtarma için çevrimdışı destek.
+- Elinizdeki malzemelerle yapabileceğiniz tarifleri keşfedin.
+- İsteğe bağlı kendi Gemini API anahtarınızla (BYOK) otomatik çevrimdışı yedeklemeli akıllı yanıtlar.
+
+6. Çevrimdışı Tarif Kitabı
 - İnternet olmadan da favori tariflerinize anında erişin.
-- Kendi özel pişirme notlarınızı ve püf noktalarınızı kaydedin.
+- Kişisel pişirme notlarınızı kaydedin.
 
-5. Ayrıntılı Besin Değerleri
-- Kalori, protein, karbonhidrat, yağ ve lif analizi.
+7. Ayrıntılı Besin Değerleri
+- Kalori, protein, karbonhidrat, yağ, lif, net karbonhidrat ve sodyum analizi.
 - Porsiyon başına veya tüm yemek için görüntüleme.
 
-6. Akıllı Kategoriler ve Filtreler
+8. Akıllı Kategoriler ve Filtreler
 - Kahvaltı, Pratik Yemekler, Vejetaryen, Vegan, Makarna, Tatlılar.
-- Hazırlık süresine göre filtreleme (≤ 15, 25, 35, 45 dk).
+- Hazırlık süresine göre filtreleme (15, 25, 35, 45 dk).
 
-7. Android TV Desteği
-- TV kumandası yön tuşlarıyla kolay gezinme.
+9. Android TV ve Tablet Desteği
+- TV kumandası yön tuşlarıyla kolay gezinme ve geniş ekran düzeni.
 
-8. Gizlilik Önceliği
-- Hesap açma zorunluluğu yok. Tüm veriler cihazınızda kalır.
+10. Gizlilik Önceliği
+- Hesap açma gerekmez, reklam yoktur. Verileriniz cihazınızda kalır.
 
 OpenKitchen ile mutfakta harikalar yaratın."
-"nl-NL","Dutch","OpenKitchen: Recepten & Koken","Stap-voor-stap kookgids met offline kookboek, timers en voedingswaarden.","OpenKitchen is jouw overzichtelijke culinaire hulp voor ontspannen koken op smartphones, tablets en Android TV.
+"nl-NL","Dutch","OpenKitchen: Recepten & Koken","Spraakgids, offline kookboek, kooktimers, eenheden en voedingswaarden.","OpenKitchen is jouw overzichtelijke culinaire hulp voor ontspannen koken op smartphones, tablets en Android TV.
 
-BELANGRIJKSTE FUNCTIES:
+Belangrijkste Functies:
 
 1. Begeleide Kookmodus
-- Duidelijke stap-voor-stap instructies op volledig scherm.
-- Grote, goed leesbare letters voor in de keuken.
-- Scherm blijft aan tijdens het koken.
-- Direct ingrediëntenoverzicht bij elke stap.
+- Duidelijke stap-voor-stap instructies op volledig scherm met grote letters.
+- Scherm blijft aan tijdens het koken en direct zicht op de ingrediëntenlijst.
 
-2. Geïntegreerde Kooktimers
-- 1-klik timers voor koken, bakken en sudderen.
+2. Handsfree Spraakgids
+- Laat kookstappen voorlezen zonder je scherm aan te raken.
+- Automatisch voorlezen bij elke nieuwe stap, instelbaar tempo en gesproken timerwaarschuwingen.
+
+3. Geïntegreerde Kooktimers
+- 1-klik timers per stap en een actieve timerbalk tijdens het koken.
 - Snelle aanpassingen (+1 min en +5 min) met meldingen.
 
-3. Porties Automatisch Aanpassen
-- Wijzig porties van 1 tot 20 personen met directe herberekening.
+4. Porties & Eenhedenomzetter
+- Wijzig porties van 1 tot 16 personen met directe herberekening.
+- Schakel direct tussen Metrisch (g, ml, °C) en Imperiaal (oz, lb, cups, °F).
 
-4. Offline Kookboek & Notities
+5. Slimme Sous-Chef & Voorraadkast
+- Ingebouwde offline hulp voor ingrediëntvervangers, vegan of glutenvrije aanpassingen, kerntemperaturen en smaakcorrectie.
+- Vind recepten op basis van ingrediënten in huis.
+- Koppel optioneel je eigen Gemini API-sleutel (BYOK) met automatische offline fallback.
+
+6. Offline Kookboek & Notities
 - Bewaar favoriete recepten zonder internetverbinding.
 - Voeg persoonlijke baktips en oventemperaturen toe.
 
-5. Voedingswaarden & Macro's
-- Inzicht in calorieën, eiwitten, koolhydraten, vetten en vezels.
+7. Voedingswaarden & Macro's
+- Inzicht in calorieën, eiwitten, koolhydraten, vetten, vezels en natrium.
+- Schakel tussen één portie en het hele gerecht.
 
-6. Categorieën & Filters
+8. Categorieën & Filters
 - Snelle maaltijden, ontbijt, vegetarisch, veganistisch, pasta en desserts.
-- Filteren op bereidingstijd (≤ 15, 25, 35, 45 min).
+- Filteren op bereidingstijd (15, 25, 35 of 45 min).
 
-7. Geoptimaliseerd voor Android TV
-- Volledige navigatie met de afstandsbediening.
+9. Geoptimaliseerd voor Android TV & Tablets
+- Volledige navigatie met de afstandsbediening en adaptieve indeling.
 
-8. Privacy
-- Geen account vereist. Gegevens blijven lokaal op je toestel.
+10. Privacy
+- Geen account nodig en geen advertenties. Gegevens blijven lokaal op je toestel.
 
 Kook met gemak met OpenKitchen."
-"pl-PL","Polish","OpenKitchen: Przepisy i Gotuj","Przewodnik kulinarny krok po kroku z książką offline, minutnikami i makro.","OpenKitchen to intuicyjny asystent kulinarny ułatwiający gotowanie w domu na smartfonach, tabletach i Android TV.
+"pl-PL","Polish","OpenKitchen: Przepisy i Gotuj","Głosowy tryb gotowania, przepisy offline, minutniki, jednostki i makro.","OpenKitchen to intuicyjny asystent kulinarny ułatwiający gotowanie w domu na smartfonach, tabletach i Android TV.
 
-KLUCZOWE FUNKCJE:
+Kluczowe funkcje:
 
 1. Tryb Gotowania Krok po Kroku
-- Przejrzyste instrukcje pełnoekranowe bez rozpraszaczy.
-- Duża, czytelna czcionka widoczna z kuchennego blatu.
-- Blokada wygaszania ekranu podczas gotowania.
-- Szybki podgląd składników na każdym etapie.
+- Przejrzyste instrukcje pełnoekranowe z dużą, czytelną czcionką.
+- Blokada wygaszania ekranu i szybki podgląd składników na każdym etapie.
 
-2. Wbudowane Minutniki
-- Minutnik uruchamiany jednym kliknięciem dla danego kroku.
+2. Przewodnik Głosowy Bez Użycia Rąk
+- Odsłuchuj kolejne kroki przepisu bez dotykania ekranu.
+- Automatyczne czytanie przy zmianie etapu, regulacja tempa oraz głosowe powiadomienia minutnika.
+
+3. Wbudowane Minutniki
+- Minutnik uruchamiany jednym kliknięciem i pasek aktywnych minutników.
 - Szybkie dodawanie +1 min i +5 min z powiadomieniami dźwiękowymi.
 
-3. Przelicznik Porcji
-- Dostosuj liczbę porcji od 1 do 20 z automatycznym przeliczeniem składników.
+4. Przelicznik Porcji i Jednostek
+- Dostosuj liczbę porcji od 1 do 16 z automatycznym przeliczeniem składników.
+- Natychmiastowe przełączanie między systemem metrycznym (g, ml, °C) a imperialnym (oz, lb, szklanki, °F).
 
-4. Książka Kucharska Offline
+5. Inteligentny Sous-Chef i Spiżarnia
+- Wbudowane narzędzie offline do zamienników składników, wersji wegańskich lub bezglutenowych, bezpiecznych temperatur i poprawy smaku.
+- Szukaj przepisów według produktów posiadanych w domu.
+- Opcjonalne podłączenie własnego klucza API Gemini (BYOK) z automatycznym trybem offline.
+
+6. Książka Kucharska Offline
 - Zapisuj ulubione dania i korzystaj z nich bez dostępu do sieci.
 - Dodawaj własne notatki i wskazówki kulinarne.
 
-5. Wartości Odżywcze i Kalorie
-- Kalorie, białko, węglowodany, tłuszcze i błonnik.
+7. Wartości Odżywcze i Kalorie
+- Kalorie, białko, węglowodany, tłuszcze, błonnik, węglowodany netto i sód.
+- Widok na jedną porcję lub całe danie.
 
-6. Kategorie i Filtrowanie
+8. Kategorie i Filtrowanie
 - Śniadania, szybkie obiady, dania wegetariańskie, makarony, desery.
-- Filtry czasu przygotowania (≤ 15, 25, 35, 45 min).
+- Filtry czasu przygotowania (15, 25, 35, 45 min).
 
-7. Obsługa Android TV i Tabletów
-- Wygodna nawigacja pilotem telewizyjnym.
+9. Obsługa Android TV i Tabletów
+- Wygodna nawigacja pilotem telewizyjnym i układ wielokolumnowy.
 
-8. Ochrona Prywatności
-- Bez konieczności logowania. Notatki zapisywane są w urządzeniu.
+10. Ochrona Prywatności
+- Bez logowania i reklam. Twoje notatki oraz klucz API pozostają na urządzeniu.
 
 Gotuj z przyjemnością dzięki OpenKitchen."
-"id","Indonesian","OpenKitchen: Resep & Memasak","Panduan masak langkah demi langkah dengan resep offline, timer, dan info gizi.","OpenKitchen adalah panduan memasak pintar yang dirancang untuk memudahkan memasak di rumah melalui ponsel, tablet, dan Android TV.
+"id","Indonesian","OpenKitchen: Resep & Memasak","Panduan suara langkah demi langkah, resep offline, timer, unit & gizi.","OpenKitchen adalah panduan memasak pintar yang dirancang untuk memudahkan memasak di rumah melalui ponsel, tablet, dan Android TV.
 
-FITUR UTAMA:
+Fitur Utama:
 
 1. Mode Memasak Terpandu
-- Petunjuk langkah demi langkah layar penuh tanpa gangguan.
-- Teks besar yang mudah dibaca dari meja dapur.
-- Layar tetap menyala saat memasak.
-- Akses cepat ke daftar bahan kapan saja.
+- Petunjuk langkah demi langkah layar penuh dengan teks besar yang jelas.
+- Layar tetap menyala saat memasak dan akses cepat ke daftar bahan kapan saja.
 
-2. Pengatur Waktu Dapur Terintegrasi
-- Timer satu ketukan sesuai langkah resep.
+2. Panduan Suara Bebas Genggam
+- Dengarkan instruksi memasak dibacakan dengan lantang tanpa menyentuh layar.
+- Putar otomatis saat berpindah langkah, kecepatan bicara dapat diatur, serta pengingat timer bersuara.
+
+3. Pengatur Waktu Dapur Terintegrasi
+- Timer satu ketukan sesuai langkah resep dengan bilah timer aktif.
 - Penambahan cepat +1m dan +5m dengan notifikasi alarm.
 
-3. Pengubah Porsi Otomatis
-- Sesuaikan porsi dari 1 hingga 20 orang secara akurat.
+4. Pengubah Porsi & Konverter Satuan
+- Sesuaikan porsi dari 1 hingga 16 orang secara akurat.
+- Beralih cepat antara satuan Metrik (g, ml, °C) dan Imperial (oz, lb, cup, °F).
 
-4. Buku Resep Offline
+5. Asisten Sous-Chef & Bahan Dapur
+- Asisten offline bawaan untuk penggantian bahan, adaptasi vegan atau bebas gluten, suhu matang aman, dan koreksi rasa.
+- Temukan resep dari bahan yang sudah tersedia di dapur Anda.
+- Opsional hubungkan kunci API Gemini Anda sendiri (BYOK) dengan cadangan offline otomatis.
+
+6. Buku Resep Offline
 - Simpan resep favorit tanpa perlu koneksi internet.
 - Catat tips dan bumbu rahasia pribadi Anda.
 
-5. Informasi Nilai Gizi Lengkap
-- Pantau kalori, protein, karbohidrat, lemak, dan serat.
+7. Informasi Nilai Gizi Lengkap
+- Pantau kalori, protein, karbohidrat, lemak, serat, dan natrium.
+- Tampilan per porsi atau keseluruhan hidangan.
 
-6. Kategori & Filter Cerdas
+8. Kategori & Filter Cerdas
 - Sarapan, Masakan Cepat, Vegetarian, Pasta, Makanan Laut, dan Dessert.
-- Filter berdasarkan waktu masak (≤ 15, 25, 35, 45 menit).
+- Filter berdasarkan waktu masak (15, 25, 35, 45 menit).
 
-7. Mendukung Android TV
-- Navigasi lancar menggunakan remote TV.
+9. Mendukung Android TV & Tablet
+- Navigasi lancar menggunakan remote TV dan tata letak adaptif layar lebar.
 
-8. Privasi Aman
-- Tanpa perlu daftar akun. Data tersimpan di perangkat Anda.
+10. Privasi Aman
+- Tanpa daftar akun dan tanpa iklan. Data tersimpan di perangkat Anda.
 
 Masak lebih mudah dengan OpenKitchen."
-"vi","Vietnamese","OpenKitchen: Công thức nấu ăn","Hướng dẫn nấu ăn từng bước với sổ tay offline, hẹn giờ và dinh dưỡng chi tiết.","OpenKitchen là ứng dụng hỗ trợ nấu ăn thông minh, giúp việc chuẩn bị bữa cơm gia đình trở nên dễ dàng và tiện lợi trên điện thoại, máy tính bảng và Android TV.
+"vi","Vietnamese","OpenKitchen: Công thức nấu ăn","Hướng dẫn nấu ăn bằng giọng nói, sổ tay offline, hẹn giờ & dinh dưỡng.","OpenKitchen là ứng dụng hỗ trợ nấu ăn thông minh, giúp việc chuẩn bị bữa cơm gia đình trở nên dễ dàng trên điện thoại, máy tính bảng và Android TV.
 
-TÍNH NĂNG NỔI BẬT:
+Tính năng nổi bật:
 
 1. Chế độ Nấu ăn Từng bước
-- Hướng dẫn chi tiết toàn màn hình rõ ràng.
-- Phông chữ lớn, dễ dàng quan sát khi đang đứng bếp.
-- Giữ màn hình luôn sáng trong suốt quá trình nấu.
-- Kiểm tra danh sách nguyên liệu mọi lúc.
+- Hướng dẫn chi tiết toàn màn hình với phông chữ lớn dễ quan sát.
+- Giữ màn hình luôn sáng và kiểm tra danh sách nguyên liệu mọi lúc.
 
-2. Đồng hồ Hẹn giờ Nhà bếp
-- Bật hẹn giờ một chạm cho từng bước chế biến.
+2. Hướng dẫn Bằng Giọng nói Rảnh tay
+- Nghe đọc từng bước chế biến mà không cần chạm vào màn hình.
+- Tự động đọc khi chuyển bước, tùy chỉnh tốc độ đọc và thông báo hết giờ bằng giọng nói.
+
+3. Đồng hồ Hẹn giờ Nhà bếp Đa bước
+- Bật hẹn giờ một chạm cho từng bước và theo dõi thanh hẹn giờ đang chạy.
 - Tùy chỉnh nhanh +1 phút và +5 phút cùng chuông báo.
 
-3. Tự động Tính toán Khẩu phần
-- Điều chỉnh khẩu phần từ 1 đến 20 người với lượng nguyên liệu tự động quy đổi.
+4. Tính toán Khẩu phần & Chuyển đổi Đơn vị
+- Điều chỉnh khẩu phần từ 1 đến 16 người với lượng nguyên liệu tự động quy đổi.
+- Chuyển đổi nhanh giữa hệ Mét (g, ml, °C) và hệ Anh (oz, lb, cốc, °F).
 
-4. Sổ tay Công thức Offline
+5. Trợ lý Bếp & Tìm theo Nguyên liệu Sẵn có
+- Hỗ trợ ngoại tuyến giúp thay thế nguyên liệu, chuyển đổi món chay hoặc không gluten, tra nhiệt độ chín an toàn và cân chỉnh gia vị.
+- Gợi ý món ăn từ những nguyên liệu có sẵn trong tủ lạnh.
+- Tùy chọn kết nối khóa API Gemini cá nhân (BYOK) với cơ chế tự động chuyển về ngoại tuyến.
+
+6. Sổ tay Công thức Offline
 - Lưu món yêu thích để mở xem mọi lúc không cần mạng.
 - Ghi chú bí quyết nêm nếm và nhiệt độ lò nướng riêng.
 
-5. Bảng Dinh dưỡng Chi tiết
-- Theo dõi lượng calo, chất đạm, tinh bột, chất béo và chất xơ.
+7. Bảng Dinh dưỡng Chi tiết
+- Theo dõi lượng calo, chất đạm, tinh bột, chất béo, chất xơ và natri.
+- Xem theo từng khẩu phần hoặc cả món ăn.
 
-6. Tìm kiếm & Bộ lọc Thông minh
+8. Tìm kiếm & Bộ lọc Thông minh
 - Danh mục: Bữa sáng, Món nhanh, Món chay, Mì Ý, Hải sản, Tráng miệng.
-- Lọc theo thời gian nấu (≤ 15, 25, 35, 45 phút).
+- Lọc theo thời gian nấu (15, 25, 35, 45 phút).
 
-7. Tối ưu cho Android TV
-- Điều khiển mượt mà bằng remote TV.
+9. Tối ưu cho Android TV & Máy tính bảng
+- Điều khiển mượt mà bằng remote TV và giao diện màn hình lớn.
 
-8. Bảo mật Riêng tư
-- Không cần tạo tài khoản. Dữ liệu lưu an toàn trên máy.
+10. Bảo mật Riêng tư
+- Không cần tạo tài khoản, không quảng cáo. Dữ liệu lưu an toàn trên thiết bị.
 
 Nấu ăn ngon mỗi ngày cùng OpenKitchen."
-"th","Thai","OpenKitchen: คู่มือสูตรอาหาร","คู่มือทำอาหารทีละขั้นตอน พร้อมสมุดสูตรออฟไลน์ ตัวจับเวลา และข้อมูลโภชนาการ","OpenKitchen คือผู้ช่วยทำอาหารประจำบ้านที่ออกแบบมาเพื่อการทำอาหารที่ง่ายและสะดวกสบายบนสมาร์ทโฟน แท็บเล็ต และ Android TV
+"th","Thai","OpenKitchen: คู่มือสูตรอาหาร","คู่มือทำอาหารด้วยเสียง สูตรออฟไลน์ ตัวจับเวลา แปลงหน่วย และโภชนาการ","OpenKitchen คือผู้ช่วยทำอาหารประจำบ้านที่ออกแบบมาเพื่อการทำอาหารที่ง่ายและสะดวกสบายบนสมาร์ทโฟน แท็บเล็ต และ Android TV
 
 คุณสมบัติเด่น:
 
-1. โหมดทำอาหารพร้อมคำแนะนำทีละขั้นตอน
-- หน้าจอคำแนะนำแบบเต็มหน้าจอ ไม่รบกวนสายตา
-- ตัวหนังสือขนาดใหญ่ อ่านง่ายจากเคาน์เตอร์ครัว
-- ฟังก์ชันเปิดหน้าจอค้างไว้ขณะทำอาหาร
-- ตรวจสอบรายการวัตถุดิบได้ตลอดเวลา
+1. โหมดทำอาหารทีละขั้นตอน
+- หน้าจอคำแนะนำแบบเต็มหน้าจอ ตัวหนังสือขนาดใหญ่ อ่านง่ายจากเคาน์เตอร์ครัว
+- ฟังก์ชันเปิดหน้าจอค้างไว้และดูรายการวัตถุดิบได้ตลอดเวลา
 
-2. ตัวจับเวลาในตัว
-- เริ่มจับเวลาได้ในสัมผัสเดียวตามขั้นตอนสูตร
+2. ระบบอ่านออกเสียงแบบแฮนด์ฟรี
+- ฟังคำแนะนำทีละขั้นตอนโดยไม่ต้องสัมผัสหน้าจอระหว่างมือเปียก
+- อ่านอัตโนมัติเมื่อเปลี่ยนขั้นตอน ปรับความเร็วเสียง และแจ้งเตือนตัวจับเวลาด้วยเสียง
+
+3. ตัวจับเวลาหลายขั้นตอนในตัว
+- เริ่มจับเวลาในสัมผัสเดียวตามขั้นตอน พร้อมแถบแสดงเวลาที่กำลังนับถอยหลัง
 - ปรับเวลาด่วน +1 นาที และ +5 นาที พร้อมเสียงแจ้งเตือน
 
-3. คำนวณสัดส่วนวัตถุดิบอัตโนมัติ
-- ปรับจำนวนเสิร์ฟได้ตั้งแต่ 1 ถึง 20 คน คำนวณปริมาณให้อัตโนมัติ
+4. คำนวณสัดส่วนและแปลงหน่วยวัด
+- ปรับจำนวนเสิร์ฟได้ตั้งแต่ 1 ถึง 16 คน คำนวณปริมาณอัตโนมัติ
+- สลับหน่วยเมตริก (g, ml, °C) และอิมพีเรียล (oz, lb, ถ้วย, °F) ได้ทันที
 
-4. สมุดสูตรอาหารออฟไลน์
+5. ผู้ช่วยเชฟและจับคู่วัตถุดิบในครัว
+- ผู้ช่วยออฟไลน์ในตัวสำหรับเปลี่ยนวัตถุดิบ ปรับสูตรวีแกนหรือไร้กลูเตน อุณหภูมิปรุงสุกปลอดภัย และแก้รสชาติ
+- ค้นหาสูตรอาหารจากวัตถุดิบที่มีอยู่ในตู้เย็น
+- รองรับการเชื่อมต่อ Gemini API Key ของคุณเอง (BYOK) พร้อมระบบสำรองออฟไลน์อัตโนมัติ
+
+6. สมุดสูตรอาหารออฟไลน์
 - บันทึกสูตรโปรดไว้เปิดดูได้ทุกเมื่อโดยไม่ต้องใช้อินเทอร์เน็ต
 - เพิ่มบันทึกและเคล็ดลับความอร่อยส่วนตัว
 
-5. ข้อมูลโภชนาการครบถ้วน
-- แสดงแคลอรี่ โปรตีน คาร์โบไฮเดรต ไขมัน และใยอาหาร
+7. ข้อมูลโภชนาการครบถ้วน
+- แสดงแคลอรี่ โปรตีน คาร์โบไฮเดรต ไขมัน ใยอาหาร และโซเดียม
+- เลือกดูต่อหนึ่งเสิร์ฟหรือทั้งจานได้
 
-6. ค้นหาและตัวกรองอัจฉริยะ
+8. ค้นหาและตัวกรองอัจฉริยะ
 - หมวดหมู่: อาหารเช้า, เมนูด่วน, มังสวิรัติ, พาสต้า, อาหารทะเล, ของหวาน
-- กรองตามเวลาปรุง (≤ 15, 25, 35, 45 นาที)
+- กรองตามเวลาปรุง (15, 25, 35, 45 นาที)
 
-7. รองรับ Android TV
-- ใช้งานง่ายด้วยรีโมทคอนโทรลบนจอทีวีขนาดใหญ่
+9. รองรับ Android TV และแท็บเล็ต
+- ใช้งานง่ายด้วยรีโมทคอนโทรลและหน้าจอขนาดใหญ่
 
-8. ความเป็นส่วนตัวสูงสุด
-- ไม่ต้องลงทะเบียน ข้อมูลบันทึกไว้ในอุปกรณ์ของคุณ
+10. ความเป็นส่วนตัวสูงสุด
+- ไม่ต้องลงทะเบียน ไม่มีโฆษณา ข้อมูลบันทึกไว้ในอุปกรณ์ของคุณ
 
 ทำอาหารมื้ออร่อยอย่างมั่นใจด้วย OpenKitchen"
-"sv-SE","Swedish","OpenKitchen: Recept & Mat","Steg-för-steg matlagningsguide med offline-kokbok, timers och näringsvärden.","OpenKitchen är din enkla kulinariska följeslagare för god matlagning hemma på mobiler, surfplattor och Android TV.
+"sv-SE","Swedish","OpenKitchen: Recept & Mat","Röstguide steg för steg, offline-kokbok, timers, enheter & näring.","OpenKitchen är din enkla kulinariska följeslagare för god matlagning hemma på mobiler, surfplattor och Android TV.
 
-HUVUDFUNKTIONER:
+Huvudfunktioner:
 
 1. Guidat Matlagningsläge
-- Tydliga steg-för-steg-instruktioner i helskärm.
-- Stor och lättläst text anpassad för köksbänken.
-- Skärmen hålls vaken under matlagningen.
-- Snabb tillgång till ingredienslistan.
+- Tydliga steg-för-steg-instruktioner i helskärm med stor text.
+- Skärmen hålls vaken och snabb tillgång till ingredienslistan.
 
-2. Integrerade Kökstimers
-- Starta timer med ett klick kopplat till receptsteget.
+2. Handsfree Röstguide
+- Få tillagningsstegen upplästa utan att röra skärmen.
+- Automatisk uppläsning vid stegbyte, justerbar hastighet och talade timervarningar.
+
+3. Integrerade Kökstimers
+- Starta timer med ett klick per steg och följ aktiva timers i en översikt.
 - Snabbknappar för +1 min och +5 min med ljudnotiser.
 
-3. Automatisk Portionsberäkning
-- Ändra portioner från 1 till 20 med direkt omräkning av mängder.
+4. Portionsberäkning & Enhetsomvandlare
+- Ändra portioner från 1 till 16 med direkt omräkning av mängder.
+- Växla mellan Metriska (g, ml, °C) och Imperiella (oz, lb, cups, °F) enheter.
 
-4. Offline-Kokbok & Anteckningar
+5. Smart Sous-Chef & Skafferimatchning
+- Inbyggd offlinehjälp för ingrediensbyten, veganska eller glutenfria alternativ, innertemperaturer och smaksättning.
+- Hitta recept utifrån ingredienser du redan har hemma.
+- Koppla valfritt din egen Gemini API-nyckel (BYOK) med automatisk offline-reserv.
+
+6. Offline-Kokbok & Anteckningar
 - Spara favoritrecept för användning utan internet.
 - Spara egna tips och ugnstemperaturer.
 
-5. Detaljerade Näringsvärden
-- Kalorier, protein, kolhydrater, fett och fibrer.
+7. Detaljerade Näringsvärden
+- Kalorier, protein, kolhydrater, fett, fibrer och natrium.
+- Växla mellan en portion och hela rätten.
 
-6. Kategorier och Filtrering
+8. Kategorier och Filtrering
 - Snabba måltider, frukost, vegetariskt, veganskt, pasta och efterrätter.
-- Filtrera efter tillagningstid (≤ 15, 25, 35, 45 min).
+- Filtrera efter tillagningstid (15, 25, 35, 45 min).
 
-7. Anpassad för Android TV
-- Full navigering med fjärrkontroll (D-pad).
+9. Anpassad för Android TV & Surfplattor
+- Full navigering med fjärrkontroll (D-pad) och adaptiv skärmlayout.
 
-8. Trygg Integritet
-- Inget konto krävs. All data sparas lokalt på enheten.
+10. Trygg Integritet
+- Inget konto krävs och inga annonser. All data sparas lokalt på enheten.
 
 Laga godare mat med OpenKitchen."
-"da-DK","Danish","OpenKitchen: Opskrifter & Mad","Trin-for-trin madlavningsguide med offline kogebog, timere og næringsberegning.","OpenKitchen er din overskuelige madlavningsassistent til nem hverdagsmad på smartphones, tablets og Android TV.
+"da-DK","Danish","OpenKitchen: Opskrifter & Mad","Stemmevejledning, offline kogebog, timere, enheder og næringsværdi.","OpenKitchen er din overskuelige madlavningsassistent til nem hverdagsmad på smartphones, tablets og Android TV.
 
-NØGLEFUNKTIONER:
+Nøglefunktioner:
 
 1. Guidet Madlavningstilstand
-- Klare trin-for-trin instruktioner på fuld skærm.
-- Stor og læsevenlig skrifttype til køkkenbordet.
-- Hold skærmen tændt mens du laver mad.
+- Klare trin-for-trin instruktioner på fuld skærm med stor, læsevenlig tekst.
+- Hold skærmen tændt og se ingredienslisten når som helst.
 
-2. Integrerede Køkkentimere
-- Start timeren med ét tryk tilpasset det aktuelle trin.
-- Hurtig justering med +1 min og +5 min.
+2. Håndfri Stemmevejledning
+- Få opskriftens trin læst højt uden at røre skærmen.
+- Automatisk oplæsning ved trinskift, justerbar hastighed og talte timeralarmer.
 
-3. Automatisk Portionsjustering
-- Juster fra 1 til 20 portioner med automatisk omregning.
+3. Integrerede Køkkentimere
+- Start timeren med ét tryk pr. trin og hold styr på aktive timere.
+- Hurtig justering med +1 min og +5 min samt lydnotifikationer.
 
-4. Offline Kogebog & Egne Noter
+4. Portionsjustering & Enhedsomregner
+- Juster fra 1 til 16 portioner med automatisk omregning.
+- Skift øjeblikkeligt mellem Metrisk (g, ml, °C) og Imperial (oz, lb, cups, °F).
+
+5. Smart Sous-Chef & Spisekammer
+- Indbygget offline-hjælp til erstatning af ingredienser, veganske eller glutenfri tilpasninger, kernetemperaturer og smagsredning.
+- Find opskrifter ud fra de råvarer du har derhjemme.
+- Tilslut valgfrit din egen Gemini API-nøgle (BYOK) med automatisk offline-backup.
+
+6. Offline Kogebog & Egne Noter
 - Gem yndlingsopskrifter uden krav om internet.
 - Tilføj personlige noter og bagetips.
 
-5. Næringsindhold & Kalorier
-- Få overblik over kalorier, protein, kulhydrater, fedt og fibre.
+7. Næringsindhold & Kalorier
+- Overblik over kalorier, protein, kulhydrater, fedt, fibre og natrium.
+- Visning pr. portion eller for hele retten.
 
-6. Kategorier & Tidsfiltre
+8. Kategorier & Tidsfiltre
 - Hurtige retter, morgenmad, vegetarisk, pasta og desserter.
-- Filtrer efter tilberedningstid (≤ 15, 25, 35, 45 min).
+- Filtrer efter tilberedningstid (15, 25, 35, 45 min).
 
-7. Optimeret til Android TV
-- Nem navigation med fjernbetjeningen.
+9. Optimeret til Android TV & Tablets
+- Nem navigation med fjernbetjeningen og fleksibelt layout.
 
-8. Privatliv
-- Ingen konto påkrævet. Dine noter gemmes på din enhed.
+10. Privatliv
+- Ingen konto påkrævet og ingen reklamer. Dine noter gemmes lokalt på enheden.
 
 God madlavning med OpenKitchen."
-"no-NO","Norwegian","OpenKitchen: Oppskrifter & Mat","Steg-for-steg matlagingsguide med offline kokebok, tidtakere og næringsverdi.","OpenKitchen er din enkle kulinariske følgesvenn for matlaging hjemme på telefon, nettbrett og Android TV.
+"no-NO","Norwegian","OpenKitchen: Oppskrifter & Mat","Stemmeveiledning, offline kokebok, tidtakere, enheter og næring.","OpenKitchen er din enkle kulinariske følgesvenn for matlaging hjemme på telefon, nettbrett og Android TV.
 
-HOVEDFUNKSJONER:
+Hovedfunksjoner:
 
 1. Veiledet Kokemodus
-- Tydelige instruksjoner steg-for-steg i fullskjerm.
-- Stor og lettlest tekst tilpasset kjøkkenbenken.
-- Skjermen holdes påslått under tilberedningen.
+- Tydelige instruksjoner steg-for-steg i fullskjerm med stor tekst.
+- Skjermen holdes påslått og rask tilgang til ingredienslisten.
 
-2. Integrerte Kjøkkentimere
-- Start tidtaker med ett trykk for hvert trinn.
+2. Håndfri Stemmeveiledning
+- Få oppskriftens steg lest høyt uten å berøre skjermen.
+- Automatisk opplesning ved stegbytte, justerbar talehastighet og talte tidtakervarsler.
+
+3. Integrerte Kjøkkentimere
+- Start tidtaker med ett trykk for hvert trinn og følg aktive tidtakere.
 - Hurtigjustering (+1 min / +5 min) og varsler.
 
-3. Automatisk Porsjonsjustering
-- Juster fra 1 til 20 porsjoner med direkte omregning av mengder.
+4. Porsjonsjustering & Enhetskonverterer
+- Juster fra 1 til 16 porsjoner med direkte omregning av mengder.
+- Veksle mellom Metrisk (g, ml, °C) og Imperial (oz, lb, kopper, °F).
 
-4. Offline Kokebok & Egne Notater
+5. Smart Sous-Chef & Matbod-søk
+- Innebygd offline-hjelp for ingrediensbytter, veganske eller glutenfrie tilpasninger, kjernetemperaturer og smakskorreksjon.
+- Finn oppskrifter basert på ingredienser du har tilgjengelig.
+- Koble valgfritt til din egen Gemini API-nøkkel (BYOK) med automatisk offline-reserve.
+
+6. Offline Kokebok & Egne Notater
 - Lagre favorittoppskrifter for bruk uten nett.
 - Legg til personlige notater og steketips.
 
-5. Detaljert Næringsinnhold
-- Kalorier, proteiner, karbohydrater, fett og fiber.
+7. Detaljert Næringsinnhold
+- Kalorier, proteiner, karbohydrater, fett, fiber og natrium.
+- Visning per porsjon eller hele retten.
 
-6. Smarte Kategorier og Filtre
+8. Smarte Kategorier og Filtre
 - Raske måltider, frokost, vegetarisk, pasta og desserter.
-- Filtrer på tid (≤ 15, 25, 35, 45 min).
+- Filtrer på tid (15, 25, 35, 45 min).
 
-7. Støtte for Android TV
-- Enkel navigering med fjernkontroll.
+9. Støtte for Android TV & Nettbrett
+- Enkel navigering med fjernkontroll og responsivt design.
 
-8. Personvern
-- Ingen registrering. Dine data lagres lokalt på enheten.
+10. Personvern
+- Ingen registrering og ingen reklame. Dine data lagres lokalt på enheten.
 
 Gjør matlagingen enklere med OpenKitchen."
-"fi-FI","Finnish","OpenKitchen: Reseptit & Ruoka","Vaiheittainen ruoanlaitto-opas, offline-keittokirja, ajastimet ja ravintoarvot.","OpenKitchen on selkeä ja helppokäyttöinen ruoanlaittosovellus puhelimille, tableteille ja Android TV:lle.
+"fi-FI","Finnish","OpenKitchen: Reseptit & Ruoka","Puheopastus, offline-keittokirja, ajastimet, yksiköt ja ravintoarvot.","OpenKitchen on selkeä ja helppokäyttöinen ruoanlaittosovellus puhelimille, tableteille ja Android TV:lle.
 
-TÄRKEIMMÄT OMINAISUUDET:
+Tärkeimmät ominaisuudet:
 
 1. Ohjattu Kokkaustila
-- Selkeät vaiheittaiset ohjeet koko näytöllä.
-- Suuri ja helppolukuinen teksti keittiöön.
-- Näyttö pysyy päällä ruokaa laittaessasi.
+- Selkeät vaiheittaiset ohjeet koko näytöllä suurella fontilla.
+- Näyttö pysyy päällä ja ainesosalista on aina nopeasti saatavilla.
 
-2. Integroidut Keittiöajastimet
-- Yhden kosketuksen ajastin työvaiheen mukaan.
+2. Puheopastus Ilman Käsiä
+- Kuuntele vaiheittaiset ohjeet ääneen luettuna koskematta näyttöä.
+- Automaattinen luku vaihetta vaihdettaessa, säädettävä puhenopeus ja ajastimen puhehälytykset.
+
+3. Integroidut Keittiöajastimet
+- Yhden kosketuksen ajastin työvaiheelle ja käynnissä olevien ajastinten palkki.
 - Nopeat +1 min ja +5 min lisäykset äänimerkeillä.
 
-3. Annoskoon Muunnin
-- Muuta annoskokoa 1–20 hengelle automaattisella ainesmäärien laskennalla.
+4. Annoskoon & Yksiköiden Muunnin
+- Muuta annoskokoa 1–16 hengelle automaattisella laskennalla.
+- Vaihda heti metrisen (g, ml, °C) ja imperiaalisen (oz, lb, cup, °F) järjestelmän välillä.
 
-4. Offline-Keittokirja & Omat Muistiinpanot
+5. Älykäs Keittiöapulainen & Kaappihaku
+- Sisäänrakennettu offline-apu ainesten korvaamiseen, vegaanisiin tai gluteenittomiin muunnoksiin, kypsennyslämpötiloihin ja maustamiseen.
+- Etsi reseptejä kotoa löytyvien ainesten perusteella.
+- Liitä halutessasi oma Gemini API -avaimesi (BYOK) automaattisella offline-varalla.
+
+6. Offline-Keittokirja & Muistiinpanot
 - Tallenna suosikkireseptit ilman verkkoyhteyttä.
 - Lisää omia maustamis- ja paistovinkkejä.
 
-5. Kattavat Ravintotiedot
-- Kalorit, proteiinit, hiilihydraatit, rasvat ja kuitu.
+7. Kattavat Ravintotiedot
+- Kalorit, proteiinit, hiilihydraatit, rasvat, kuitu ja natrium.
+- Näkymä annosta kohti tai koko ruoalle.
 
-6. Kategoriat & Aikasuodattimet
+8. Kategoriat & Aikasuodattimet
 - Nopeat arkiruoat, aamiainen, kasvisruoka, pasta ja jälkiruoat.
-- Suodata valmistusajan mukaan (≤ 15, 25, 35, 45 min).
+- Suodata valmistusajan mukaan (15, 25, 35, 45 min).
 
-7. Android TV -tuki
-- Sujuva käyttö kaukosäätimellä.
+9. Android TV- ja Tablettituki
+- Sujuva käyttö kaukosäätimellä ja mukautuva ruudun asettelu.
 
-8. Yksityisyys
-- Ei käyttäjätiliä. Tiedot pysyvät laitteellasi.
+10. Yksityisyys
+- Ei käyttäjätiliä eikä mainoksia. Tiedot pysyvät laitteellasi.
 
 Kokkaa maittavasti OpenKitchenin avulla."
-"el-GR","Greek","OpenKitchen: Συνταγές Φαγητού","Οδηγός μαγειρικής βήμα προς βήμα με offline συνταγές, χρονόμετρα και διατροφή.","Το OpenKitchen είναι ο ιδανικός βοηθός μαγειρικής για εύκολη και οργανωμένη προετοιμασία φαγητού σε smartphone, tablet και Android TV.
+"el-GR","Greek","OpenKitchen: Συνταγές Φαγητού","Φωνητικός οδηγός, offline συνταγές, χρονόμετρα, μονάδες και διατροφή.","Το OpenKitchen είναι ο ιδανικός βοηθός μαγειρικής για εύκολη και οργανωμένη προετοιμασία φαγητού σε smartphone, tablet και Android TV.
 
-ΚΥΡΙΑ ΧΑΡΑΚΤΗΡΙΣΤΙΚΑ:
+Κύρια χαρακτηριστικά:
 
 1. Λειτουργία Καθοδηγούμενης Μαγειρικής
-- Οδηγίες βήμα-βήμα σε πλήρη οθόνη χωρίς περισπασμούς.
-- Μεγάλη και ευανάγνωστη γραμματοσειρά για τον πάγκο της κουζίνας.
-- Διατήρηση της οθόνης ενεργής κατά το μαγείρεμα.
+- Οδηγίες βήμα-βήμα σε πλήρη οθόνη με μεγάλη, ευανάγνωστη γραμματοσειρά.
+- Διατήρηση της οθόνης ενεργής και άμεση προβολή υλικών σε κάθε στάδιο.
 
-2. Ενσωματωμένα Χρονόμετρα Κουζίνας
-- Έναρξη χρονομέτρου με ένα άγγιγμα για κάθε στάδιο.
+2. Φωνητικός Οδηγός Χωρίς Χέρια
+- Ακούστε τα βήματα της συνταγής φωναχτά χωρίς να αγγίζετε την οθόνη.
+- Αυτόματη ανάγνωση στην αλλαγή βήματος, ρυθμιζόμενη ταχύτητα και φωνητικές ειδοποιήσεις χρονομέτρου.
+
+3. Ενσωματωμένα Χρονόμετρα Κουζίνας
+- Έναρξη χρονομέτρου με ένα άγγιγμα και μπάρα ενεργών χρονομέτρων.
 - Γρήγορη προσθήκη +1λ και +5λ με ηχητικές ειδοποιήσεις.
 
-3. Αυτόματος Υπολογισμός Μερίδων
-- Προσαρμογή από 1 έως 20 μερίδες με άμεσο επανυπολογισμό υλικών.
+4. Υπολογισμός Μερίδων & Μετατροπή Μονάδων
+- Προσαρμογή από 1 έως 16 μερίδες με άμεσο επανυπολογισμό υλικών.
+- Άμεση εναλλαγή μεταξύ Μετρικού (g, ml, °C) και Αυτοκρατορικού συστήματος (oz, lb, cups, °F).
 
-4. Βιβλίο Συνταγών Offline & Σημειώσεις
+5. Έξυπνος Βοηθός Κουζίνας & Υλικά Ντουλαπιού
+- Ενσωματωμένη offline βοήθεια για αντικαταστάσεις υλικών, vegan ή χωρίς γλουτένη προσαρμογές, θερμοκρασίες ψησίματος και διόρθωση γεύσης.
+- Βρείτε συνταγές με βάση τα υλικά που έχετε στο ντουλάπι σας.
+- Προαιρετική σύνδεση δικού σας κλειδιού Gemini API (BYOK) με αυτόματη offline εναλλακτική.
+
+6. Βιβλίο Συνταγών Offline & Σημειώσεις
 - Αποθήκευση αγαπημένων πιάτων για χρήση χωρίς internet.
 - Προσθήκη προσωπικών σημειώσεων και ρυθμίσεων φούρνου.
 
-5. Πλήρης Διατροφική Ανάλυση
-- Θερμίδες, πρωτεΐνες, υδατάνθρακες, λιπαρά και φυτικές ίνες.
+7. Πλήρης Διατροφική Ανάλυση
+- Θερμίδες, πρωτεΐνες, υδατάνθρακες, λιπαρά, φυτικές ίνες και νάτριο.
+- Προβολή ανά μερίδα ή για ολόκληρο το πιάτο.
 
-6. Έξυπνες Κατηγορίες & Φίλτρα
+8. Έξυπνες Κατηγορίες & Φίλτρα
 - Γρήγορα γεύματα, πρωινό, χορτοφαγικά, ζυμαρικά, γλυκά.
-- Φιλτράρισμα βάσει χρόνου (≤ 15, 25, 35, 45 λεπτά).
+- Φιλτράρισμα βάσει χρόνου (15, 25, 35, 45 λεπτά).
 
-7. Υποστήριξη Android TV
-- Πλήρης πλοήγηση με το τηλεχειριστήριο.
+9. Υποστήριξη Android TV & Tablet
+- Πλήρης πλοήγηση με τηλεχειριστήριο και προσαρμοστική διάταξη.
 
-8. Προστασία Προσωπικών Δεδομένων
-- Χωρίς απαίτηση λογαριασμού. Τα δεδομένα μένουν στη συσκευή σας.
+10. Προστασία Προσωπικών Δεδομένων
+- Χωρίς λογαριασμό και χωρίς διαφημίσεις. Τα δεδομένα μένουν στη συσκευή σας.
 
 Μαγειρέψτε με άνεση με το OpenKitchen."
-"cs-CZ","Czech","OpenKitchen: Recepty a Vaření","Průvodce vařením krok za krokem s offline recepty, časovači a nutričními údaji.","OpenKitchen je přehledný kulinářský průvodce navržený pro snadné a pohodlné vaření na telefonech, tabletech a Android TV.
+"cs-CZ","Czech","OpenKitchen: Recepty a Vaření","Hlasový průvodce, offline kuchařka, časovače, převod jednotek a makro.","OpenKitchen je přehledný kulinářský průvodce navržený pro snadné a pohodlné vaření na telefonech, tabletech a Android TV.
 
-HLAVNÍ FUNKCE:
+Hlavní funkce:
 
 1. Průvodce Vařením Krok za Krokem
-- Přehledné instrukce na celou obrazovku bez zbytečného rozptylování.
-- Velké, dobře čitelné písmo pro pohodlné čtení při vaření.
-- Možnost ponechat obrazovku stále zapnutou.
+- Přehledné instrukce na celou obrazovku s velkým, dobře čitelným písmem.
+- Možnost ponechat obrazovku stále zapnutou a rychlý přehled surovin.
 
-2. Integrované Kuchyňské Časovače
-- Spuštění časovače na jedno klepnutí pro daný krok receptu.
+2. Hlasový Průvodce Bez Dotyku
+- Poslouchejte jednotlivé kroky nahlas, když máte plné ruce práce.
+- Automatické předčítání při přepnutí kroku, nastavitelná rychlost a hlasová upozornění časovače.
+
+3. Integrované Kuchyňské Časovače
+- Spuštění časovače na jedno klepnutí a lišta aktivních časovačů.
 - Rychlé přidání +1 min a +5 min se zvukovým upozorněním.
 
-3. Dynamický Přepočet Porcí
-- Změna počtu porcí od 1 do 20 s automatickým přepočtem surovin.
+4. Přepočet Porcí a Převod Jednotek
+- Změna počtu porcí od 1 do 16 s automatickým přepočtem surovin.
+- Okamžité přepínání mezi metrickými (g, ml, °C) a imperiálními (oz, lb, šálky, °F) jednotkami.
 
-4. Offline Kuchařka a Vlastní Poznámky
+5. Chytrý Zástupce Šéfkuchaře a Spíž
+- Vestavěný offline pomocník pro náhradu surovin, veganské či bezlepkové úpravy, bezpečné teploty a doladění chuti.
+- Najděte recepty podle surovin, které máte doma.
+- Volitelné připojení vlastního klíče Gemini API (BYOK) s automatickou offline zálohou.
+
+6. Offline Kuchařka a Vlastní Poznámky
 - Ukládání oblíbených receptů bez nutnosti připojení k internetu.
 - Vkládání vlastních tipů a teplot pečení.
 
-5. Nutriční Hodnoty a Kalorie
-- Kalorie, bílkoviny, sacharidy, tuky a vláknina.
+7. Nutriční Hodnoty a Kalorie
+- Kalorie, bílkoviny, sacharidy, tuky, vláknina a sodík.
+- Zobrazení na jednu porci nebo celé jídlo.
 
-6. Kategorie a Filtrování Času
+8. Kategorie a Filtrování Času
 - Rychlá jídla, snídaně, vegetariánská jídla, těstoviny a dezerty.
-- Filtrování podle doby přípravy (≤ 15, 25, 35, 45 min).
+- Filtrování podle doby přípravy (15, 25, 35, 45 min).
 
-7. Podpora pro Android TV
-- Pohodlné ovládání dálkovým ovladačem.
+9. Podpora pro Android TV a Tablety
+- Pohodlné ovládání dálkovým ovladačem a adaptivní rozvržení.
 
-8. Ochrana Soukromí
-- Bez nutnosti registrace. Údaje jsou uloženy pouze ve vašem zařízení.
+10. Ochrana Soukromí
+- Bez registrace a bez reklam. Údaje zůstávají bezpečně ve vašem zařízení.
 
 Vařte s lehkostí s OpenKitchen."
-"hu-HU","Hungarian","OpenKitchen: Receptek és Főzés","Lépésről lépésre receptkalauz offline receptekkel, időzítővel és tápértékekkel.","Az OpenKitchen egy átlátható konyhai segítőtárs, amellyel az otthoni főzés egyszerűvé válik telefonon, tableten és Android TV-n.
+"hu-HU","Hungarian","OpenKitchen: Receptek és Főzés","Hangos receptkalauz, offline szakácskönyv, időzítők, mértékek, tápérték.","Az OpenKitchen egy átlátható konyhai segítőtárs, amellyel az otthoni főzés egyszerűvé válik telefonon, tableten és Android TV-n.
 
-FŐBB FUNKCIÓK:
+Főbb funkciók:
 
 1. Vezetett Főzési Mód
-- Teljes képernyős, lépésről lépésre követhető útmutató.
-- Nagy, jól olvasható betűméret a konyhapulthoz igazítva.
-- Képernyő ébrentartása főzés közben.
+- Teljes képernyős, lépésről lépésre követhető útmutató nagy, olvasható betűkkel.
+- Képernyő ébrentartása főzés közben és azonnali hozzávalólista.
 
-2. Beépített Konyhai Időzítők
-- Egyérintéses időzítő az adott főzési lépéshez igazítva.
+2. Kézmentes Hangos Útmutató
+- Hallgassa a főzési lépéseket hangosan felolvasva a képernyő érintése nélkül.
+- Automatikus felolvasás lépésváltáskor, állítható beszédsebesség és hangos időzítőjelzések.
+
+3. Beépített Konyhai Időzítők
+- Egyérintéses időzítő minden lépéshez és aktív időzítők sávja.
 - Gyors +1 és +5 perces hozzáadás hangjelzéssel.
 
-3. Intelligens Adagszámítás
-- Adagok módosítása 1-től 20 személyig a hozzávalók automatikus újraszámításával.
+4. Adagszámítás és Mértékegység-váltó
+- Adagok módosítása 1-től 16 személyig automatikus újraszámítással.
+- Gyors váltás Metrikus (g, ml, °C) és Birodalmi (oz, lb, csésze, °F) mértékek között.
 
-4. Offline Szakácskönyv és Jegyzetek
+5. Okos Konyhai Segéd és Kamra-kereső
+- Beépített offline segítség hozzávalók helyettesítéséhez, vegán vagy gluténmentes átalakításhoz, biztonságos hőfokokhoz és ízjavításhoz.
+- Keressen recepteket az otthon lévő alapanyagokból.
+- Opcionálisan megadható saját Gemini API-kulcs (BYOK) automatikus offline tartalékkal.
+
+6. Offline Szakácskönyv és Jegyzetek
 - Kedvenc receptek mentése internetkapcsolat nélküli eléréshez.
 - Egyéni fűszerezési és sütési tippek rögzítése.
 
-5. Részletes Tápértékek
-- Kalória, fehérje, szénhidrát, zsír és élelmi rostok.
+7. Részletes Tápértékek
+- Kalória, fehérje, szénhidrát, zsír, rost és nátrium.
+- Adagonkénti vagy teljes ételre vonatkozó nézet.
 
-6. Kategóriák és Időszűrők
+8. Kategóriák és Időszűrők
 - Gyors ételek, reggeli, vegetáriánus ételek, tészták, desszertek.
-- Szűrés elkészítési idő szerint (≤ 15, 25, 35, 45 perc).
+- Szűrés elkészítési idő szerint (15, 25, 35, 45 perc).
 
-7. Android TV Támogatás
-- Teljes navigáció a távirányító nyilaival.
+9. Android TV és Tablet Támogatás
+- Teljes navigáció a távirányítóval és többoszlopos elrendezés.
 
-8. Adatvédelem
-- Fiókregisztráció nem szükséges. Adatait a készülékén tároljuk.
+10. Adatvédelem
+- Fiókregisztráció és hirdetések nélkül. Minden adata a készülékén marad.
 
 Főzzön örömmel az OpenKitchennel."
-"ro","Romanian","OpenKitchen: Rețete și Gătit","Ghid culinar pas cu pas cu rețete offline, temporizatoare și nutriție detaliată.","OpenKitchen este asistentul tău culinar conceput pentru un gătit acasă simplu și plăcut pe telefoane, tablete și Android TV.
+"ro","Romanian","OpenKitchen: Rețete și Gătit","Ghid vocal pas cu pas, rețete offline, temporizatoare, unități și nutriție.","OpenKitchen este asistentul tău culinar conceput pentru un gătit acasă simplu și plăcut pe telefoane, tablete și Android TV.
 
-FUNCȚII PRINCIPALE:
+Funcții principale:
 
 1. Mod de Gătit Ghidat Pas cu Pas
-- Instrucțiuni clare pe tot ecranul, fără distrageri.
-- Text mare și ușor de citit de pe blatul de bucătărie.
-- Ecranul rămâne activ în timpul preparării.
+- Instrucțiuni clare pe tot ecranul cu text mare, ușor de citit.
+- Ecranul rămâne activ în timpul preparării și listă de ingrediente accesibilă oricând.
 
-2. Temporizatoare de Bucătărie Integrate
-- Pornire cu o singură atingere pentru fiecare etapă de gătit.
+2. Ghid Vocal Mâini Libere
+- Ascultă pașii rețetei citiți cu voce tare fără să atingi ecranul.
+- Citire automată la schimbarea pasului, viteză reglabilă și alerte vocale pentru temporizator.
+
+3. Temporizatoare de Bucătărie Integrate
+- Pornire cu o singură atingere pentru fiecare etapă și bară de temporizatoare active.
 - Ajustare rapidă (+1 min / +5 min) și alerte sonore.
 
-3. Scalare Automată a Porțiilor
-- Ajustează porțiile de la 1 la 20 de persoane cu recalcularea cantităților.
+4. Scalare a Porțiilor & Convertor de Unități
+- Ajustează porțiile de la 1 la 16 persoane cu recalcularea cantităților.
+- Comută instant între sistemul Metric (g, ml, °C) și Imperial (oz, lb, căni, °F).
 
-4. Rețetar Offline & Notițe Personale
+5. Asistent Sous-Chef & Căutare după Cămară
+- Asistent offline integrat pentru înlocuitori de ingrediente, adaptări vegane sau fără gluten, temperaturi sigure și corectarea gustului.
+- Găsește rețete folosind ingredientele pe care le ai deja acasă.
+- Opțional conectezi propria cheie API Gemini (BYOK) cu rezervă automată offline.
+
+6. Rețetar Offline & Notițe Personale
 - Salvează rețetele favorite pentru acces fără conexiune la internet.
 - Adaugă notițe cu secrete culinare și temperaturi de coacere.
 
-5. Valori Nutriționale Complete
-- Calorii, proteine, carbohidrați, grăsimi și fibre.
+7. Valori Nutriționale Complete
+- Calorii, proteine, carbohidrați, grăsimi, fibre și sodiu.
+- Vizualizare per porție sau pentru întregul preparat.
 
-6. Categorii și Filtre după Timp
+8. Categorii și Filtre după Timp
 - Mese rapide, mic dejun, vegetarian, paste și deserturi.
-- Filtrare după timpul de preparare (≤ 15, 25, 35, 45 min).
+- Filtrare după timpul de preparare (15, 25, 35, 45 min).
 
-7. Optimizat pentru Android TV
-- Navigare facilă cu telecomanda televizorului.
+9. Optimizat pentru Android TV & Tablete
+- Navigare facilă cu telecomanda televizorului și aspect adaptiv.
 
-8. Confidențialitate
-- Fără cont obligatoriu. Datele rămân pe dispozitivul tău.
+10. Confidențialitate
+- Fără cont și fără reclame. Datele rămân în siguranță pe dispozitivul tău.
 
 Gătește cu drag alături de OpenKitchen."
-"uk","Ukrainian","OpenKitchen: Рецепти та Таймер","Покроковий кулінарний гід з офлайн-книгою рецептів, таймерами та калорійністю.","OpenKitchen — це зрозумілий та надійний кулінарний помічник для приготування смачних страв на смартфонах, планшетах та Android TV.
+"uk","Ukrainian","OpenKitchen: Рецепти та Таймер","Голосовий гід, офлайн-книга, таймери, конвертер одиниць і КБЖВ.","OpenKitchen — це зрозумілий та надійний кулінарний помічник для приготування смачних страв на смартфонах, планшетах та Android TV.
 
-ГОЛОВНІ ОСОБЛИВОСТІ:
+Головні особливості:
 
 1. Покроковий Режим Кулінарії
-- Наочні покрокові інструкції на весь екран без зайвих деталей.
-- Великий та чіткий шрифт, зручний для читання на кухні.
-- Екран залишається увімкненим під час приготування.
+- Наочні покрокові інструкції на весь екран із великим чітким шрифтом.
+- Екран залишається увімкненим під час приготування та швидкий доступ до списку інгредієнтів.
 
-2. Вбудовані Кухонні Таймери
-- Запуск таймера в один дотик для кожного кроку рецепта.
+2. Голосовий Супровід (Озвучення кроків)
+- Прослуховуйте інструкції вголос, не торкаючись екрана.
+- Авточитання при переході між кроками, налаштування швидкості та голосові сигнали таймера.
+
+3. Вбудовані Кухонні Таймери
+- Запуск таймера в один дотик для кожного кроку та панель активних таймерів.
 - Швидке додавання +1 хв та +5 хв зі звуковим сигналом.
 
-3. Автоматичний Перерахунок Порцій
-- Зміна кількості порцій від 1 до 20 з точним перерахунком інгредієнтів.
+4. Перерахунок Порцій і Конвертер Одиниць
+- Зміна кількості порцій від 1 до 16 з точним перерахунком інгредієнтів.
+- Миттєве перемикання між метричною (г, мл, °C) та імперською (унції, фунти, чашки, °F) системами.
 
-4. Офлайн-Книга Рецептів та Власні Нотатки
+5. Розумний Су-Шеф і Підбір із Комори
+- Вбудований офлайн-помічник: заміна продуктів, веганські або безглютенові варіанти, безпечні температури та корекція смаку.
+- Пошук рецептів за наявними вдома інгредієнтами.
+- Опціональне підключення власного ключа Gemini API (BYOK) з автоматичним переходом в офлайн-режим.
+
+6. Офлайн-Книга Рецептів та Власні Нотатки
 - Зберігайте улюблені рецепти для доступу без інтернету.
 - Записуйте власні кулінарні секрети та поради щодо випікання.
 
-5. Харчова Цінність (КБЖВ)
-- Калорії, білки, жири, вуглеводи та клітковина.
+7. Харчова Цінність (КБЖВ)
+- Калорії, білки, жири, вуглеводи, клітковина та натрій.
+- Перегляд на одну порцію або на всю страву.
 
-6. Категорії та Зручні Фільтри
+8. Категорії та Зручні Фільтри
 - Швидкі страви, сніданки, вегетаріанське, паста, десерти.
-- Фільтри за часом приготування (≤ 15, 25, 35, 45 хв).
+- Фільтри за часом приготування (15, 25, 35, 45 хв).
 
-7. Оптимізовано для Android TV
-- Зручне керування пультом телевізора.
+9. Оптимізовано для Android TV та Планшетів
+- Зручне керування пультом телевізора та адаптивний макет.
 
-8. Конфіденційність
-- Без реєстрації облікового запису. Ваші нотатки зберігаються на пристрої.
+10. Конфіденційність
+- Без реєстрації та без реклами. Ваші нотатки і ключ зберігаються на пристрої.
 
 Готуйте із задоволенням разом з OpenKitchen."
-"iw-IL","Hebrew","OpenKitchen: מתכונים ובישול","מדריך בישול שלב אחר שלב עם ספר מתכונים אופליין, טיימרים וערכים תזונתיים.","OpenKitchen הוא העוזר הקולינרי החכם שלך לבישול ביתי פשוט, נוח ומאורגן בסמארטפונים, טאבלטים ו-Android TV.
+"iw-IL","Hebrew","OpenKitchen: מתכונים ובישול","הנחיה קולית, ספר מתכונים אופליין, טיימרים, המרת יחידות ותזונה.","OpenKitchen הוא העוזר הקולינרי החכם שלך לבישול ביתי פשוט, נוח ומאורגן בסמארטפונים, טאבלטים ו-Android TV.
 
 תכונות עיקריות:
 
 1. מצב בישול מודרך שלב אחר שלב
-- הוראות ברורות במסך מלא ללא הסחות דעת.
-- טקסט גדול ונוח לקריאה ממשטח העבודה במטבח.
-- השארת המסך דולק בזמן הבישול.
-- גישה מהירה לרשימת המצרכים בכל שלב.
+- הוראות ברורות במסך מלא עם טקסט גדול ונוח לקריאה מהשיש.
+- השארת המסך דולק בזמן הבישול וגישה מהירה לרשימת המצרכים בכל שלב.
 
-2. טיימרים מובנים לבישול
-- הפעלת טיימר בלחיצה אחת מותאם לכל שלב במתכון.
+2. מדריך קולי ללא מגע
+- האזינו להוראות ההכנה בקול רם בלי לגעת במסך.
+- הקראה אוטומטית במעבר בין שלבים, שליטה בקצב הדיבור והתראות טיימר קוליות.
+
+3. טיימרים מובנים לבישול
+- הפעלת טיימר בלחיצה אחת לכל שלב וסרגל טיימרים פעילים.
 - הוספה מהירה של +1 דק' ו-+5 דק' עם התראות קוליות.
 
-3. מחשבון מנות אוטומטי
-- שינוי מספר המנות מ-1 עד 20 עם חישוב מחדש של כמויות המצרכים.
+4. מחשבון מנות והמרת יחידות מידה
+- שינוי מספר המנות מ-1 עד 16 עם חישוב מחדש של הכמויות.
+- מעבר מיידי בין שיטה מטרית (גרם, מ״ל, °C) לאימפריאלית (אונקיות, פאונד, כוסות, °F).
 
-4. ספר מתכונים אופליין והערות אישיות
+5. סו-שף חכם והתאמה למזווה
+- עוזר אופליין מובנה לתחליפי רכיבים, התאמות טבעוניות או ללא גלוטן, טמפרטורות בישול בטוחות ואיזון טעמים.
+- מציאת מתכונים לפי המצרכים שכבר יש בבית.
+- אפשרות לחיבור מפתח Gemini API אישי (BYOK) עם גיבוי אופליין אוטומטי.
+
+6. ספר מתכונים אופליין והערות אישיות
 - שמירת מתכונים לשימוש ללא חיבור לאינטרנט.
 - הוספת הערות, טיפים לתיבול וזמני אפייה.
 
-5. ערכים תזונתיים מפורטים
-- פירוט קלוריות, חלבונים, פחמימות, שומנים וסיבים תזונתיים.
+7. ערכים תזונתיים מפורטים
+- פירוט קלוריות, חלבונים, פחמימות, שומנים, סיבים תזונתיים ונתרן.
+- תצוגה למנה בודדת או למנה כולה.
 
-6. קטגוריות וסינון מהיר
+8. קטגוריות וסינון מהיר
 - ארוחות מהירות, ארוחות בוקר, צמחוני, פסטה וקינוחים.
-- סינון לפי זמן הכנה (עד 15, 25, 35, 45 דקות).
+- סינון לפי זמן הכנה (15, 25, 35 או 45 דקות).
 
-7. מותאם ל-Android TV
-- ניווט נוח באמצעות השלט הרחוק.
+9. מותאם ל-Android TV וטאבלטים
+- ניווט נוח באמצעות השלט הרחוק ופריסה מותאמת למסכים גדולים.
 
-8. שמירה על פרטיות
-- ללא צורך בהרשמה. הנתונים נשמרים במכשיר שלך.
+10. שמירה על פרטיות
+- ללא הרשמה וללא פרסומות. הנתונים והמפתח נשמרים במכשיר שלך בלבד.
 
 לבשל בכיף עם OpenKitchen."
-"ms","Malay","OpenKitchen: Resipi & Memasak","Panduan memasak langkah demi langkah dengan buku resipi luar talian dan pemasa.","OpenKitchen ialah panduan memasak pintar yang direka untuk memudahkan masakan di rumah pada telefon pintar, tablet dan Android TV.
+"ms","Malay","OpenKitchen: Resipi & Memasak","Panduan suara langkah demi langkah, resipi luar talian, pemasa & gizi.","OpenKitchen ialah panduan memasak pintar yang direka untuk memudahkan masakan di rumah pada telefon pintar, tablet dan Android TV.
 
-CIRI-CIRI UTAMA:
+Ciri-ciri Utama:
 
 1. Mod Memasak Berpandu
-- Panduan langkah demi langkah skrin penuh yang jelas.
-- Fon besar yang mudah dibaca dari meja dapur.
-- Skrin kekal aktif semasa memasak.
-- Semakan senarai bahan pada bila-bila masa.
+- Panduan langkah demi langkah skrin penuh dengan fon besar yang mudah dibaca.
+- Skrin kekal aktif semasa memasak dan semakan senarai bahan pada bila-bila masa.
 
-2. Pemasa Dapur Bersepadu
-- Pemasa satu sentuhan mengikut langkah resipi.
+2. Panduan Suara Bebas Tangan
+- Dengar arahan memasak dibaca dengan kuat tanpa menyentuh skrin.
+- Bacaan automatik apabila bertukar langkah, kelajuan suara boleh laras dan amaran pemasa bersuara.
+
+3. Pemasa Dapur Bersepadu
+- Pemasa satu sentuhan mengikut langkah resipi dan bar pemasa aktif.
 - Tambahan pantas +1m dan +5m dengan pemberitahuan penggera.
 
-3. Pengira Hidangan Automatik
-- Laraskan hidangan dari 1 hingga 20 orang dengan pengiraan bahan secara automatik.
+4. Pengira Hidangan & Penukar Unit
+- Laraskan hidangan dari 1 hingga 16 orang dengan pengiraan bahan secara automatik.
+- Tukar serta-merta antara unit Metrik (g, ml, °C) dan Imperial (oz, lb, cawan, °F).
 
-4. Buku Resipi Luar Talian
+5. Sous-Chef Pintar & Padanan Bahan Dapur
+- Pembantu luar talian terbina dalam untuk penggantian bahan, adaptasi vegan atau bebas gluten, suhu memasak selamat dan pembetulan rasa.
+- Cari resipi menggunakan bahan yang sedia ada di dapur anda.
+- Pilihan untuk menyambung kunci API Gemini anda sendiri (BYOK) dengan sandaran luar talian automatik.
+
+6. Buku Resipi Luar Talian
 - Simpan resipi kegemaran tanpa memerlukan internet.
 - Catat nota peribadi dan petua masakan anda.
 
-5. Maklumat Pemakanan Terperinci
-- Pantau kalori, protein, karbohidrat, lemak dan serat.
+7. Maklumat Pemakanan Terperinci
+- Pantau kalori, protein, karbohidrat, lemak, serat dan natrium.
+- Paparan bagi setiap hidangan atau keseluruhan sajian.
 
-6. Kategori & Penapis Pintar
+8. Kategori & Penapis Pintar
 - Sarapan, Makanan Segera, Vegetarian, Pasta, Makanan Laut, Pencuci Mulut.
-- Tapis mengikut masa memasak (≤ 15, 25, 35, 45 minit).
+- Tapis mengikut masa memasak (15, 25, 35, 45 minit).
 
-7. Sokongan Android TV
-- Navigasi lancar menggunakan alat kawalan jauh TV.
+9. Sokongan Android TV & Tablet
+- Navigasi lancar menggunakan alat kawalan jauh TV dan susun atur skrin besar.
 
-8. Privasi Terjamin
-- Tanpa perlu mendaftar akaun. Data disimpan pada peranti anda.
+10. Privasi Terjamin
+- Tanpa perlu mendaftar akaun dan tiada iklan. Data disimpan pada peranti anda.
 
 Masak dengan lebih yakin bersama OpenKitchen."
-"bn-BD","Bengali","OpenKitchen: রেসিপি ও রান্না","ধাপে ধাপে রান্নার গাইড, অফলাইন রেসিপি বই, টাইমার এবং পুষ্টির তথ্য।","OpenKitchen হলো একটি সহজ এবং চমৎকার রান্নার সহযোগী অ্যাপ, যা স্মার্টফোন, ট্যাবলেট এবং Android TV-তে রান্নাকে করে তোলে সহজ ও পরিপাটি।
+"bn-BD","Bengali","OpenKitchen: রেসিপি ও রান্না","ভয়েস গাইড, অফলাইন রেসিপি বই, টাইমার, ইউনিট রূপান্তর ও পুষ্টি।","OpenKitchen হলো একটি সহজ এবং চমৎকার রান্নার সহযোগী অ্যাপ, যা স্মার্টফোন, ট্যাবলেট এবং Android TV-তে রান্নাকে করে তোলে সহজ ও পরিপাটি।
 
 প্রধান বৈশিষ্ট্যসমূহ:
 
 ১. ধাপে ধাপে কুক মোড গাইড
-- বিভ্রান্তিমুক্ত ফুল-স্ক্রিন সহজ নির্দেশিকা।
-- রান্নাঘরের কাউন্টার থেকে সহজে পড়ার উপযোগী বড় লেখা।
-- রান্নার সময় স্ক্রিন সচল রাখার সুবিধা।
-- যেকোনো ধাপে চটজলদি উপকরণের তালিকা দেখার সুবিধা।
+- বিভ্রান্তিমুক্ত ফুল-স্ক্রিন সহজ নির্দেশিকা ও বড় স্পষ্ট লেখা।
+- রান্নার সময় স্ক্রিন সচল রাখা এবং যেকোনো ধাপে উপকরণের তালিকা দেখার সুবিধা।
 
-২. ইনবিল্ট কিচেন টাইমার
-- প্রতিটি ধাপের জন্য এক-ট্যাপে টাইমার চালু করার ব্যবস্থা।
+২. হ্যান্ডস-ফ্রি ভয়েস গাইড
+- স্ক্রিন স্পর্শ না করেই প্রতিটি রান্নার ধাপ শুনে নিন।
+- ধাপ পরিবর্তনে অটো-রিড, কথা বলার গতি নিয়ন্ত্রণ এবং টাইমার শেষ হওয়ার ভয়েস অ্যালার্ট।
+
+৩. ইনবিল্ট কিচেন টাইমার
+- প্রতিটি ধাপের জন্য এক-ট্যাপে টাইমার এবং সক্রিয় টাইমার বার।
 - +১ মিনিট এবং +৫ মিনিট দ্রুত যোগ করার সুবিধা ও অ্যালার্ম।
 
-৩. পরিবেশন সংখ্যা স্বয়ংক্রিয় গণনা
-- ১ থেকে ২০ জনের পরিমাপ অনুযায়ী উপকরণের সঠিক পরিমাণ স্বয়ংক্রিয়ভাবে নির্ধারণ।
+৪. পরিবেশন সংখ্যা ও ইউনিট রূপান্তর
+- ১ থেকে ১৬ জনের পরিমাপ অনুযায়ী উপকরণের সঠিক পরিমাণ স্বয়ংক্রিয়ভাবে নির্ধারণ।
+- মেট্রিক (g, ml, °C) ও ইম্পেরিয়াল (oz, lb, কাপ, °F) এককের মধ্যে তাৎক্ষণিক পরিবর্তন।
 
-৪. অফলাইন রেসিপি বুক
+৫. স্মার্ট সু-শেফ ও প্যান্ট্রি ম্যাচ
+- উপকরণের বিকল্প, ভেগান বা গ্লুটেন-মুক্ত রূপান্তর, নিরাপদ রান্নার তাপমাত্রা এবং স্বাদ ঠিক করার জন্য বিল্ট-ইন অফলাইন সহায়ক।
+- ঘরে থাকা উপকরণ দিয়ে তৈরি করা যাবে এমন রেসিপি খুঁজুন।
+- ঐচ্ছিকভাবে নিজস্ব Gemini API কী (BYOK) যুক্ত করার সুবিধা ও স্বয়ংক্রিয় অফলাইন ব্যাকআপ।
+
+৬. অফলাইন রেসিপি বুক
 - ইন্টারনেট ছাড়াই পছন্দের রেসিপিগুলো সংরক্ষণ ও পড়ার সুবিধা।
 - ব্যক্তিগত রান্নার টিপস এবং ওভেন তাপমাত্রা নোট রাখার ব্যবস্থা।
 
-৫. পুষ্টিমান ও ক্যালোরি বিবরণ
-- ক্যালোরি, প্রোটিন, কার্বোহাইড্রেট, ফ্যাট ও ফাইবারের নির্ভুল তথ্য।
+৭. পুষ্টিমান ও ক্যালোরি বিবরণ
+- ক্যালোরি, প্রোটিন, কার্বোহাইড্রেট, ফ্যাট, ফাইবার ও সোডিয়ামের নির্ভুল তথ্য।
+- প্রতি পরিবেশন বা সম্পূর্ণ খাবারের মোট হিসাব দেখার সুবিধা।
 
-৬. ক্যাটাগরি ও ফিল্টার
+৮. ক্যাটাগরি ও ফিল্টার
 - সকালের নাস্তা, ঝটপট রান্না, নিরামিষ, পাস্তা, সি-ফুড এবং মিষ্টি খাবার।
 - রান্নার সময় অনুযায়ী ফিল্টার করার সুবিধা (১৫, ২৫, ৩৫, ৪৫ মিনিটের মধ্যে)।
 
-৭. Android TV-র জন্য উপযোগী
-- টিভি রিমোট দিয়ে সহজে ব্যবহারের সুবিধা।
+৯. Android TV ও ট্যাবলেটের জন্য উপযোগী
+- টিভি রিমোট দিয়ে সহজে ব্যবহারের সুবিধা ও বড় স্ক্রিন লেআউট।
 
-৮. ব্যক্তিগত তথ্যের সুরক্ষা
-- অ্যাকাউন্ট রেজিস্ট্রেশনের ঝামেলা নেই। সকল তথ্য ডিভাইসে সংরক্ষিত থাকে।
+১০. ব্যক্তিগত তথ্যের সুরক্ষা
+- অ্যাকাউন্ট রেজিস্ট্রেশন ও বিজ্ঞাপন ছাড়াই নিরাপদ ব্যবহার। সকল তথ্য ডিভাইসে সংরক্ষিত থাকে।
 
 OpenKitchen-এর সাথে প্রতিদিনের রান্না হোক আরও সহজ ও আনন্দদায়ক।"

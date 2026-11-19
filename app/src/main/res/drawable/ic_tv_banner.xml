@@ -6,7 +6,7 @@
     android:viewportWidth="320"
     android:viewportHeight="180">
 
-    <!-- 16:9 Dark Culinary Canvas with Smooth Diagonal Vignette -->
+    <!-- 16:9 Deep Roasted Espresso to Spiced Terracotta Canvas -->
     <path
         android:pathData="M0,0h320v180h-320z">
         <aapt:attr name="android:fillColor">
@@ -17,38 +17,38 @@
                 android:endX="320"
                 android:endY="180"
                 android:type="linear">
-                <item android:color="#0D0503" android:offset="0.0" />
-                <item android:color="#1A0905" android:offset="0.38" />
-                <item android:color="#361107" android:offset="0.75" />
-                <item android:color="#781C06" android:offset="1.0" />
+                <item android:color="#100704" android:offset="0.0" />
+                <item android:color="#1E0D07" android:offset="0.40" />
+                <item android:color="#3D160A" android:offset="0.78" />
+                <item android:color="#7A240B" android:offset="1.0" />
             </gradient>
         </aapt:attr>
     </path>
 
-    <!-- Warm Radiant Ambient Spotlight Behind Emblem (Left) -->
+    <!-- Warm Hearth Glow Behind Left Emblem -->
     <path
-        android:pathData="M76,90m-72,0a72,72 0 1,0 144,0a72,72 0 1,0 -144,0">
+        android:pathData="M74,90m-72,0a72,72 0 1,0 144,0a72,72 0 1,0 -144,0">
         <aapt:attr name="android:fillColor">
             <gradient
-                android:centerX="76"
+                android:centerX="74"
                 android:centerY="90"
                 android:gradientRadius="72"
                 android:type="radial">
-                <item android:color="#55FF6D00" android:offset="0.0" />
-                <item android:color="#25FFA000" android:offset="0.5" />
+                <item android:color="#55FF7043" android:offset="0.0" />
+                <item android:color="#26FFB300" android:offset="0.5" />
                 <item android:color="#00000000" android:offset="1.0" />
             </gradient>
         </aapt:attr>
     </path>
 
-    <!-- Ambient Flare (Top-Right) -->
+    <!-- Soft Accent Flare (Top-Right & Bottom-Right) -->
     <path
-        android:pathData="M270,30m-60,0a60,60 0 1,0 120,0a60,60 0 1,0 -120,0">
+        android:pathData="M280,26m-58,0a58,58 0 1,0 116,0a58,58 0 1,0 -116,0">
         <aapt:attr name="android:fillColor">
             <gradient
-                android:centerX="270"
-                android:centerY="30"
-                android:gradientRadius="60"
+                android:centerX="280"
+                android:centerY="26"
+                android:gradientRadius="58"
                 android:type="radial">
                 <item android:color="#30FF7043" android:offset="0.0" />
                 <item android:color="#00000000" android:offset="1.0" />
@@ -56,247 +56,187 @@
         </aapt:attr>
     </path>
 
-    <!-- Ambient Glow (Bottom-Right) -->
+    <!-- Subtle Golden Horizon Arc -->
     <path
-        android:pathData="M290,150m-50,0a50,50 0 1,0 100,0a50,50 0 1,0 -100,0">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:centerX="290"
-                android:centerY="150"
-                android:gradientRadius="50"
-                android:type="radial">
-                <item android:color="#26FFAB40" android:offset="0.0" />
-                <item android:color="#00000000" android:offset="1.0" />
-            </gradient>
-        </aapt:attr>
-    </path>
-
-    <!-- Subtle Curved Horizon Light Arch -->
-    <path
-        android:pathData="M0,175 C100,165 220,170 320,155"
+        android:pathData="M0,174 C110,164 215,168 320,152"
         android:strokeWidth="1.2"
-        android:strokeColor="#1AFFD54F"
+        android:strokeColor="#22FFD54F"
         android:fillColor="#00000000" />
 
-    <!-- ==================== LEFT: GOURMET INSIGNIA ==================== -->
+    <!-- ==================== LEFT: GOURMET INSIGNIA MEDALLION ==================== -->
 
-    <!-- Outer Radiant Halo Ring -->
+    <!-- Outer Halo Ring -->
     <path
-        android:pathData="M76,90m-53,0a53,53 0 1,0 106,0a53,53 0 1,0 -106,0"
+        android:pathData="M74,90m-53,0a53,53 0 1,0 106,0a53,53 0 1,0 -106,0"
         android:strokeWidth="2.0"
-        android:strokeColor="#33FFA000"
+        android:strokeColor="#38FFA000"
         android:fillColor="#00000000" />
 
-    <!-- Outer Golden Medallion Ring -->
+    <!-- Golden Bezel Ring -->
     <path
-        android:pathData="M76,90m-50,0a50,50 0 1,0 100,0a50,50 0 1,0 -100,0">
+        android:pathData="M74,90m-49,0a49,49 0 1,0 98,0a49,49 0 1,0 -98,0">
         <aapt:attr name="android:fillColor">
             <gradient
                 android:angle="45"
-                android:startX="26"
-                android:startY="40"
-                android:endX="126"
-                android:endY="140"
+                android:startX="25"
+                android:startY="41"
+                android:endX="123"
+                android:endY="139"
                 android:type="linear">
                 <item android:color="#FFE082" android:offset="0.0" />
-                <item android:color="#FFA000" android:offset="0.5" />
-                <item android:color="#FF6F00" android:offset="1.0" />
+                <item android:color="#FFB300" android:offset="0.5" />
+                <item android:color="#E65100" android:offset="1.0" />
             </gradient>
         </aapt:attr>
     </path>
 
-    <!-- Medallion Inner Dark Mahogany Backing -->
+    <!-- Inner Espresso Medallion Disc -->
     <path
-        android:pathData="M76,90m-46,0a46,46 0 1,0 92,0a46,46 0 1,0 -92,0">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:angle="90"
-                android:startX="76"
-                android:startY="44"
-                android:endX="76"
-                android:endY="136"
-                android:type="linear">
-                <item android:color="#2B0E07" android:offset="0.0" />
-                <item android:color="#1A0704" android:offset="1.0" />
-            </gradient>
-        </aapt:attr>
-    </path>
+        android:pathData="M74,90m-45.5,0a45.5,45.5 0 1,0 91,0a45.5,45.5 0 1,0 -91,0"
+        android:fillColor="#220F08" />
 
-    <!-- Inner Gold Pinstripe Ring -->
+    <!-- Subtle Inner Gold Ring -->
     <path
-        android:pathData="M76,90m-43,0a43,43 0 1,0 86,0a43,43 0 1,0 -86,0"
-        android:strokeWidth="1.2"
-        android:strokeColor="#66FFD54F"
+        android:pathData="M74,90m-42,0a42,42 0 1,0 84,0a42,42 0 1,0 -84,0"
+        android:strokeWidth="1.0"
+        android:strokeColor="#55FFD54F"
         android:fillColor="#00000000" />
 
-    <!-- Rising Culinary Steam Curls -->
+    <!-- Rising Golden Steam -->
     <path
-        android:pathData="M76,46 C74,41 78,36 76,31 C74,27 70,30 72,34"
-        android:strokeWidth="2.4"
+        android:pathData="M67,56 C65,52.5 68.5,49 66.5,45.5"
+        android:strokeWidth="1.8"
+        android:strokeColor="#FFCC80"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M74,54 C72,50 76,46.5 74,42.5"
+        android:strokeWidth="2.2"
         android:strokeColor="#FFE082"
         android:strokeLineCap="round"
         android:fillColor="#00000000" />
     <path
-        android:pathData="M68,50 C65,45 69,41 67,37 C65,33 62,36 63,40"
-        android:strokeWidth="1.8"
-        android:strokeColor="#FFCC80"
-        android:strokeLineCap="round"
-        android:fillColor="#00000000" />
-    <path
-        android:pathData="M84,50 C81,45 85,41 83,37 C81,33 78,36 79,40"
+        android:pathData="M81,56 C79,52.5 82.5,49 80.5,45.5"
         android:strokeWidth="1.8"
         android:strokeColor="#FFCC80"
         android:strokeLineCap="round"
         android:fillColor="#00000000" />
 
-    <!-- Executive Chef Toque (Crown) -->
+    <!-- Crisp Ivory Chef Toque -->
     <path
-        android:fillColor="#FFFDF7"
-        android:pathData="M76,52 C70,52 66,55 64,59 C59,56 53,59 54,65 C50,68 50,76 54,80 C56,82 60,83 63,83 L89,83 C92,83 96,82 98,80 C102,76 102,68 98,65 C99,59 93,56 88,59 C86,55 82,52 76,52 Z" />
+        android:fillColor="#FFF8E7"
+        android:pathData="M74,59 C68.5,59 64.5,61.5 62.5,65 C57.8,62.2 52,66.2 53.4,72 C50.4,74.8 51.2,81 56,84 L92,84 C96.8,81 97.6,74.8 94.6,72 C96,66.2 90.2,62.2 85.5,65 C83.5,61.5 79.5,59 74,59 Z" />
 
-    <!-- Toque Crease Shadows -->
+    <!-- Toque Creases -->
     <path
-        android:pathData="M68,60 C69,67 70,75 70,83 M76,55 C76,65 76,74 76,83 M84,60 C83,67 82,75 82,83"
-        android:strokeWidth="1.6"
+        android:pathData="M67.5,66.5 C68.2,71.5 68.8,77.5 68.8,83 M74,62.5 C74,69.5 74,76.5 74,83 M80.5,66.5 C79.8,71.5 79.2,77.5 79.2,83"
+        android:strokeWidth="1.5"
         android:strokeColor="#E8D5B7"
         android:strokeLineCap="round"
         android:fillColor="#00000000" />
 
-    <!-- Golden Chef Toque Band -->
+    <!-- Gold Band & Knob -->
     <path
         android:fillColor="#FFA000"
-        android:pathData="M59,84 L93,84 A2,2 0 0,1 95,86 L95,89 A2,2 0 0,1 93,91 L59,91 A2,2 0 0,1 57,89 L57,86 A2,2 0 0,1 59,84 Z" />
-
-    <!-- Serving Cloche Dome -->
+        android:pathData="M58.5,84.5 L89.5,84.5 A2,2 0 0,1 91.5,86.5 L91.5,88.5 A2,2 0 0,1 89.5,90.5 L58.5,90.5 A2,2 0 0,1 56.5,88.5 L56.5,86.5 A2,2 0 0,1 58.5,84.5 Z" />
     <path
-        android:pathData="M48,99 C48,86 60,80 76,80 C92,80 104,86 104,99 Z">
+        android:fillColor="#FFD54F"
+        android:pathData="M74,87.5m-3.8,0a3.8,3.8 0 1,0 7.6,0a3.8,3.8 0 1,0 -7.6,0" />
+
+    <!-- Terracotta Copper Serving Cloche -->
+    <path
+        android:pathData="M46,110 C46,96 58.5,89 74,89 C89.5,89 102,96 102,110 Z">
         <aapt:attr name="android:fillColor">
             <gradient
                 android:angle="90"
-                android:startX="76"
-                android:startY="80"
-                android:endX="76"
-                android:endY="99"
+                android:startX="60"
+                android:startY="89"
+                android:endX="88"
+                android:endY="110"
                 android:type="linear">
                 <item android:color="#FF7043" android:offset="0.0" />
-                <item android:color="#D84315" android:offset="1.0" />
+                <item android:color="#C84B26" android:offset="0.55" />
+                <item android:color="#9C2E12" android:offset="1.0" />
             </gradient>
         </aapt:attr>
     </path>
 
-    <!-- Cloche Specular Highlight Sheen -->
+    <!-- Specular Sheen on Cloche -->
     <path
-        android:pathData="M58,86 C65,83 73,83 80,84"
-        android:strokeWidth="2.2"
-        android:strokeColor="#99FFFFFF"
+        android:pathData="M53.5,106.5 C55,98.5 60.5,93.5 67.5,92.5"
+        android:strokeWidth="2.4"
+        android:strokeColor="#AAFFF3E0"
         android:strokeLineCap="round"
         android:fillColor="#00000000" />
 
-    <!-- Cloche Gold Handle Knob -->
-    <path
-        android:fillColor="#FFD54F"
-        android:pathData="M76,78m-3.5,0a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0" />
-
-    <!-- Serving Platter Tray Rim -->
+    <!-- Platter Rim & Gold Trim -->
     <path
         android:fillColor="#BF360C"
-        android:pathData="M42,99 L110,99 C112,99 113.5,100.5 112.5,102.5 L109,106.5 L43,106.5 L39.5,102.5 C38.5,100.5 40,99 42,99 Z" />
-
-    <!-- Platter Gold Accent Line -->
+        android:pathData="M40,111 L108,111 C110.5,111 111.5,112.8 110,114.5 L106.5,118 L41.5,118 L38,114.5 C36.5,112.8 37.5,111 40,111 Z" />
     <path
-        android:pathData="M45,103 L107,103"
+        android:pathData="M41.5,113.2 L106.5,113.2"
         android:strokeWidth="2.0"
         android:strokeColor="#FFD54F"
         android:strokeLineCap="round"
         android:fillColor="#00000000" />
 
-    <!-- Crossed Gourmet Cutlery (Fork & Knife) -->
-    <path
-        android:pathData="M52,123 L100,109"
-        android:strokeWidth="2.6"
-        android:strokeColor="#FFE082"
-        android:strokeLineCap="round"
-        android:fillColor="#00000000" />
-    <path
-        android:fillColor="#FFD54F"
-        android:pathData="M98,107 C101,105 104,107 103,111 C102,113 99,112 98,109 Z" />
-
-    <path
-        android:pathData="M100,123 L52,109"
-        android:strokeWidth="2.6"
-        android:strokeColor="#FFE082"
-        android:strokeLineCap="round"
-        android:fillColor="#00000000" />
-    <path
-        android:fillColor="#FFD54F"
-        android:pathData="M54,107 C51,105 48,107 49,111 C50,113 53,112 54,109 Z" />
-
-    <!-- Center Pivot Star Gem -->
-    <path
-        android:fillColor="#FFA000"
-        android:pathData="M76,116m-3,0a3,3 0 1,0 6,0a3,3 0 1,0 -6,0" />
-    <path
-        android:fillColor="#FFE082"
-        android:pathData="M76,116m-1.2,0a1.2,1.2 0 1,0 2.4,0a1.2,1.2 0 1,0 -2.4,0" />
-
     <!-- Sparkle Stars Flanking Medallion -->
     <path
         android:fillColor="#FFD54F"
-        android:pathData="M26,72 L27.5,74.5 L30,76 L27.5,77.5 L26,80 L24.5,77.5 L22,76 L24.5,74.5 Z" />
+        android:pathData="M24,72 L25.5,74.5 L28,76 L25.5,77.5 L24,80 L22.5,77.5 L20,76 L22.5,74.5 Z" />
     <path
         android:fillColor="#FFD54F"
-        android:pathData="M126,72 L127.5,74.5 L130,76 L127.5,77.5 L126,80 L124.5,77.5 L122,76 L124.5,74.5 Z" />
+        android:pathData="M124,72 L125.5,74.5 L128,76 L125.5,77.5 L124,80 L122.5,77.5 L120,76 L122.5,74.5 Z" />
 
     <!-- ==================== RIGHT: BRANDING & TYPOGRAPHY ==================== -->
 
-    <!-- Top Badge Container: Translucent Dark Glass Pill -->
+    <!-- Top Badge Container -->
     <path
-        android:fillColor="#3D000000"
-        android:pathData="M142,30 L286,30 A7,7 0 0,1 293,37 L293,43 A7,7 0 0,1 286,50 L142,50 A7,7 0 0,1 135,43 L135,37 A7,7 0 0,1 142,30 Z" />
+        android:fillColor="#55000000"
+        android:pathData="M142,28 L288,28 A8,8 0 0,1 296,36 L296,42 A8,8 0 0,1 288,50 L142,50 A8,8 0 0,1 134,42 L134,36 A8,8 0 0,1 142,28 Z" />
     <path
-        android:pathData="M142,30 L286,30 A7,7 0 0,1 293,37 L293,43 A7,7 0 0,1 286,50 L142,50 A7,7 0 0,1 135,43 L135,37 A7,7 0 0,1 142,30 Z"
+        android:pathData="M142,28 L288,28 A8,8 0 0,1 296,36 L296,42 A8,8 0 0,1 288,50 L142,50 A8,8 0 0,1 134,42 L134,36 A8,8 0 0,1 142,28 Z"
         android:strokeWidth="1.2"
-        android:strokeColor="#66FFB74D"
+        android:strokeColor="#77FFB74D"
         android:fillColor="#00000000" />
 
-    <!-- Top Badge: TV Screen Icon -->
+    <!-- TV Screen Icon -->
     <path
         android:fillColor="#FFE082"
-        android:pathData="M143,34 L153,34 A1.5,1.5 0 0,1 154.5,35.5 L154.5,41.5 A1.5,1.5 0 0,1 153,43 L143,43 A1.5,1.5 0 0,1 141.5,41.5 L141.5,35.5 A1.5,1.5 0 0,1 143,34 Z" />
+        android:pathData="M143,33 L153,33 A1.5,1.5 0 0,1 154.5,34.5 L154.5,40.5 A1.5,1.5 0 0,1 153,42 L143,42 A1.5,1.5 0 0,1 141.5,40.5 L141.5,34.5 A1.5,1.5 0 0,1 143,33 Z" />
     <path
         android:fillColor="#1A0A06"
-        android:pathData="M143.5,35.5 L152.5,35.5 L152.5,41.5 L143.5,41.5 Z" />
+        android:pathData="M143.5,34.5 L152.5,34.5 L152.5,40.5 L143.5,40.5 Z" />
     <path
-        android:pathData="M145.5,44.5 L150.5,44.5 M148,43 L148,44.5"
-        android:strokeWidth="1"
+        android:pathData="M145.5,44 L150.5,44 M148,42 L148,44"
+        android:strokeWidth="1.1"
         android:strokeColor="#FFE082"
         android:fillColor="#00000000" />
 
-    <!-- Top Badge: 3 Golden Michelin Stars -->
+    <!-- 3 Golden Stars -->
     <path
         android:fillColor="#FFD54F"
-        android:pathData="M160,37 L161,39 L163,39.5 L161.5,41 L162,43 L160,42 L158,43 L158.5,41 L157,39.5 L159,39 Z" />
+        android:pathData="M160,36 L161,38 L163,38.5 L161.5,40 L162,42 L160,41 L158,42 L158.5,40 L157,38.5 L159,38 Z" />
     <path
         android:fillColor="#FFD54F"
-        android:pathData="M168,37 L169,39 L171,39.5 L169.5,41 L170,43 L168,42 L166,43 L166.5,41 L165,39.5 L167,39 Z" />
+        android:pathData="M168,36 L169,38 L171,38.5 L169.5,40 L170,42 L168,41 L166,42 L166.5,40 L165,38.5 L167,38 Z" />
     <path
         android:fillColor="#FFD54F"
-        android:pathData="M176,37 L177,39 L179,39.5 L177.5,41 L178,43 L176,42 L174,43 L174.5,41 L173,39.5 L175,39 Z" />
+        android:pathData="M176,36 L177,38 L179,38.5 L177.5,40 L178,42 L176,41 L174,42 L174.5,40 L173,38.5 L175,38 Z" />
 
-    <!-- Top Badge: "ANDROID TV EDITION" Vector Lettering -->
+    <!-- "ANDROID TV EDITION" Lettering -->
     <path
-        android:pathData="M186,43.5 L188.5,36.5 L191,43.5 M187,41.5 L190,41.5 M193,43.5 L193,36.5 L197,43.5 L197,36.5 M199,43.5 L199,36.5 L202,36.5 C203.8,36.5 205,38 205,40 C205,42 203.8,43.5 202,43.5 Z M207,43.5 L207,36.5 L210,36.5 C211.5,36.5 212.5,37.5 212.5,39 C212.5,40.5 211.5,41.5 210,41.5 L207,41.5 M209.5,41.5 L212.5,43.5 M215.5,37 C214.5,38 214.5,42 215.5,43 C216.5,44 218.5,44 219.5,43 C220.5,42 220.5,38 219.5,37 C218.5,36 216.5,36 215.5,37 Z M222.5,36.5 L222.5,43.5 M225,43.5 L225,36.5 L227.5,36.5 C229.5,36.5 230.5,38 230.5,40 C230.5,42 229.5,43.5 227.5,43.5 Z M234,36.5 L239,36.5 M236.5,36.5 L236.5,43.5 M241,36.5 L243.5,43.5 L246,36.5 M253,36.5 L257.5,36.5 M253,36.5 L253,43.5 L257.5,43.5 M253,40 L256.5,40 M260,43.5 L260,36.5 L262.5,36.5 C264.5,36.5 265.5,38 265.5,40 C265.5,42 264.5,43.5 262.5,43.5 Z M268,36.5 L268,43.5 M270.5,36.5 L275.5,36.5 M273,36.5 L273,43.5 M277.5,36.5 L277.5,43.5 M280.5,37 C279.5,38 279.5,42 280.5,43 C281.5,44 283.5,44 284.5,43 C285.5,42 285.5,38 284.5,37 C283.5,36 281.5,36 280.5,37 Z M287,43.5 L287,36.5 L291,43.5 L291,36.5"
-        android:strokeWidth="1.2"
+        android:pathData="M186,42.5 L188.5,35.5 L191,42.5 M187,40.5 L190,40.5 M193,42.5 L193,35.5 L197,42.5 L197,35.5 M199,42.5 L199,35.5 L202,35.5 C203.8,35.5 205,37 205,39 C205,41 203.8,42.5 202,42.5 Z M207,42.5 L207,35.5 L210,35.5 C211.5,35.5 212.5,36.5 212.5,38 C212.5,39.5 211.5,40.5 210,40.5 L207,40.5 M209.5,40.5 L212.5,42.5 M215.5,36 C214.5,37 214.5,41 215.5,42 C216.5,43 218.5,43 219.5,42 C220.5,41 220.5,37 219.5,36 C218.5,35 216.5,35 215.5,36 Z M222.5,35.5 L222.5,42.5 M225,42.5 L225,35.5 L227.5,35.5 C229.5,35.5 230.5,37 230.5,39 C230.5,41 229.5,42.5 227.5,42.5 Z M234,35.5 L239,35.5 M236.5,35.5 L236.5,42.5 M241,35.5 L243.5,42.5 L246,35.5 M253,35.5 L257.5,35.5 M253,35.5 L253,42.5 L257.5,42.5 M253,39 L256.5,39 M260,42.5 L260,35.5 L262.5,35.5 C264.5,35.5 265.5,37 265.5,39 C265.5,41 264.5,42.5 262.5,42.5 Z M268,35.5 L268,42.5 M270.5,35.5 L275.5,35.5 M273,35.5 L273,42.5 M277.5,35.5 L277.5,42.5 M280.5,36 C279.5,37 279.5,41 280.5,42 C281.5,43 283.5,43 284.5,42 C285.5,41 285.5,37 284.5,36 C283.5,35 281.5,35 280.5,36 Z M287,42.5 L287,35.5 L291,42.5 L291,35.5"
+        android:strokeWidth="1.25"
         android:strokeColor="#FFF8E7"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:fillColor="#00000000" />
     <path
         android:fillColor="#FFD54F"
-        android:pathData="M249.5,40m-1,0a1,1 0 1,0 2,0a1,1 0 1,0 -2,0" />
+        android:pathData="M249.5,39m-1,0a1,1 0 1,0 2,0a1,1 0 1,0 -2,0" />
 
-    <!-- ==================== PRIMARY TITLE: "OPEN" ==================== -->
-    <!-- Crisp Warm Ivory Geometric Letterforms with evenOdd Punch -->
+    <!-- PRIMARY TITLE: "OPEN" -->
     <path
         android:fillColor="#FFFDF7"
         android:fillType="evenOdd"
@@ -308,8 +248,7 @@
             M212,56 L238,56 L238,62 L218,62 L218,69 L235,69 L235,75 L218,75 L218,82 L238,82 L238,88 L212,88 Z
             M248,56 L254,56 L276,82 L276,56 L282,56 L282,88 L276,88 L254,62 L254,88 L248,88 Z" />
 
-    <!-- ==================== SECONDARY TITLE: "KITCHEN" ==================== -->
-    <!-- Rich Amber Gold Gradient Letterforms -->
+    <!-- SECONDARY TITLE: "KITCHEN" -->
     <path
         android:fillType="evenOdd"
         android:pathData="
@@ -335,46 +274,45 @@
         </aapt:attr>
     </path>
 
-    <!-- ==================== DIVIDER & SUBTITLE BADGE ==================== -->
     <!-- Gold Hairline Divider with Center Diamond -->
     <path
-        android:pathData="M136,132 L200,132"
+        android:pathData="M136,133 L200,133"
         android:strokeWidth="1.0"
-        android:strokeColor="#80FFD54F"
+        android:strokeColor="#99FFD54F"
         android:fillColor="#00000000" />
     <path
         android:fillColor="#FFD54F"
-        android:pathData="M209,129.5 L211.5,132 L209,134.5 L206.5,132 Z" />
+        android:pathData="M209,130.5 L211.5,133 L209,135.5 L206.5,133 Z" />
     <path
-        android:pathData="M218,132 L282,132"
+        android:pathData="M218,133 L282,133"
         android:strokeWidth="1.0"
-        android:strokeColor="#80FFD54F"
+        android:strokeColor="#99FFD54F"
         android:fillColor="#00000000" />
 
     <!-- Bottom Feature Pill Container -->
     <path
-        android:fillColor="#3D000000"
-        android:pathData="M142,140 L276,140 A10,10 0 0,1 286,150 L286,154 A10,10 0 0,1 276,164 L142,164 A10,10 0 0,1 132,154 L132,150 A10,10 0 0,1 142,140 Z" />
+        android:fillColor="#55000000"
+        android:pathData="M142,141 L276,141 A10,10 0 0,1 286,151 L286,155 A10,10 0 0,1 276,165 L142,165 A10,10 0 0,1 132,155 L132,151 A10,10 0 0,1 142,141 Z" />
     <path
-        android:pathData="M142,140 L276,140 A10,10 0 0,1 286,150 L286,154 A10,10 0 0,1 276,164 L142,164 A10,10 0 0,1 132,154 L132,150 A10,10 0 0,1 142,140 Z"
+        android:pathData="M142,141 L276,141 A10,10 0 0,1 286,151 L286,155 A10,10 0 0,1 276,165 L142,165 A10,10 0 0,1 132,155 L132,151 A10,10 0 0,1 142,141 Z"
         android:strokeWidth="1.2"
-        android:strokeColor="#59FFB74D"
+        android:strokeColor="#77FFB74D"
         android:fillColor="#00000000" />
 
-    <!-- Cooking Timer Icon (Left inside pill) -->
+    <!-- Timer Icon -->
     <path
-        android:pathData="M144,152m-4.5,0a4.5,4.5 0 1,0 9,0a4.5,4.5 0 1,0 -9,0"
+        android:pathData="M144,153m-4.5,0a4.5,4.5 0 1,0 9,0a4.5,4.5 0 1,0 -9,0"
         android:strokeWidth="1.2"
         android:strokeColor="#FFE082"
         android:fillColor="#00000000" />
     <path
-        android:pathData="M144,149.5 L144,152 L146,153.5"
+        android:pathData="M144,150.5 L144,153 L146,154.5"
         android:strokeWidth="1.2"
         android:strokeColor="#FFD54F"
         android:strokeLineCap="round"
         android:fillColor="#00000000" />
     <path
-        android:pathData="M143,146.5 L145,146.5"
+        android:pathData="M143,147.5 L145,147.5"
         android:strokeWidth="1.2"
         android:strokeColor="#FFE082"
         android:strokeLineCap="round"
@@ -383,33 +321,33 @@
     <!-- "COOK MODE • OFFLINE" Vector Lettering -->
     <path
         android:pathData="
-            M157,149 C156,148.5 154,148.5 153,150 L153,154 C154,155.5 156,155.5 157,155
-            M159.5,149 C158.5,150 158.5,154 159.5,155 C160.5,156 162,156 163,155 C164,154 164,150 163,149 C162,148 160.5,148 159.5,149 Z
-            M166.5,149 C165.5,150 165.5,154 166.5,155 C167.5,156 169,156 170,155 C171,154 171,150 170,149 C169,148 167.5,148 166.5,149 Z
-            M173,148.5 L173,155.5 M177,148.5 L173.5,152 L177.5,155.5
-            M183,155.5 L183,148.5 L186,152.5 L189,148.5 L189,155.5
-            M191.5,149 C190.5,150 190.5,154 191.5,155 C192.5,156 194,156 195,155 C196,154 196,150 195,149 C194,148 192.5,148 191.5,149 Z
-            M198,155.5 L198,148.5 L200.5,148.5 C202.5,148.5 203.5,150 203.5,152 C203.5,154 202.5,155.5 200.5,155.5 Z
-            M206,148.5 L210,148.5 M206,148.5 L206,155.5 L210,155.5 M206,152 L209,152
-            M220.5,149 C219.5,150 219.5,154 220.5,155 C221.5,156 223,156 224,155 C225,154 225,150 224,149 C223,148 221.5,148 220.5,149 Z
-            M227,148.5 L231,148.5 M227,148.5 L227,155.5 M227,152 L230,152
-            M233.5,148.5 L237.5,148.5 M233.5,148.5 L233.5,155.5 M233.5,152 L236.5,152
-            M240,148.5 L240,155.5 L243.5,155.5
-            M246,148.5 L246,155.5
-            M248.5,155.5 L248.5,148.5 L252.5,155.5 L252.5,148.5
-            M255,148.5 L259,148.5 M255,148.5 L255,155.5 L259,155.5 M255,152 L258,152"
-        android:strokeWidth="1.2"
+            M157,150 C156,149.5 154,149.5 153,151 L153,155 C154,156.5 156,156.5 157,156
+            M159.5,150 C158.5,151 158.5,155 159.5,156 C160.5,157 162,157 163,156 C164,155 164,151 163,150 C162,149 160.5,149 159.5,150 Z
+            M166.5,150 C165.5,151 165.5,155 166.5,156 C167.5,157 169,157 170,156 C171,155 171,151 170,150 C169,149 167.5,149 166.5,150 Z
+            M173,149.5 L173,156.5 M177,149.5 L173.5,153 L177.5,156.5
+            M183,156.5 L183,149.5 L186,153.5 L189,149.5 L189,156.5
+            M191.5,150 C190.5,151 190.5,155 191.5,156 C192.5,157 194,157 195,156 C196,155 196,151 195,150 C194,149 192.5,149 191.5,150 Z
+            M198,156.5 L198,149.5 L200.5,149.5 C202.5,149.5 203.5,151 203.5,153 C203.5,155 202.5,156.5 200.5,156.5 Z
+            M206,149.5 L210,149.5 M206,149.5 L206,156.5 L210,156.5 M206,153 L209,153
+            M220.5,150 C219.5,151 219.5,155 220.5,156 C221.5,157 223,157 224,156 C225,155 225,151 224,150 C223,149 221.5,149 220.5,150 Z
+            M227,149.5 L231,149.5 M227,149.5 L227,156.5 M227,153 L230,153
+            M233.5,149.5 L237.5,149.5 M233.5,149.5 L233.5,156.5 M233.5,153 L236.5,153
+            M240,149.5 L240,156.5 L243.5,156.5
+            M246,149.5 L246,156.5
+            M248.5,156.5 L248.5,149.5 L252.5,156.5 L252.5,149.5
+            M255,149.5 L259,149.5 M255,149.5 L255,156.5 L259,156.5 M255,153 L258,153"
+        android:strokeWidth="1.25"
         android:strokeColor="#FFF8E7"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:fillColor="#00000000" />
     <path
         android:fillColor="#FFD54F"
-        android:pathData="M215,152m-1.2,0a1.2,1.2 0 1,0 2.4,0a1.2,1.2 0 1,0 -2.4,0" />
+        android:pathData="M215,153m-1.2,0a1.2,1.2 0 1,0 2.4,0a1.2,1.2 0 1,0 -2.4,0" />
 
-    <!-- Flame Accent (Right inside pill) -->
+    <!-- Flame Accent -->
     <path
         android:fillColor="#FF7043"
-        android:pathData="M272,155.5 C269.5,155.5 268.5,153.5 270.5,151.5 C271.5,150.5 270.5,148.5 273,147.5 C273,149.5 275.5,150.5 275.5,152.5 C275.5,154.5 274,155.5 272,155.5 Z" />
+        android:pathData="M272,156.5 C269.5,156.5 268.5,154.5 270.5,152.5 C271.5,151.5 270.5,149.5 273,148.5 C273,150.5 275.5,151.5 275.5,153.5 C275.5,155.5 274,156.5 272,156.5 Z" />
 
 </vector>

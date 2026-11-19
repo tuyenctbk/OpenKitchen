@@ -80,27 +80,52 @@ data class IngredientItem(
 ) {
     fun scaleMeasure(multiplier: Float): String {
         if (multiplier == 1.0f || measure.isBlank()) return measure
-        // Try parsing leading number (e.g., "2 cups", "1/2 tsp", "250g")
-        val regex = Regex("""^(\d+(?:\.\d+)?|\d+/\d+)(.*)$""")
-        val match = regex.find(measure.trim()) ?: return "$measure (x$multiplier)"
-        val numStr = match.groupValues[1]
+        val normalized = measure.trim()
+            .replace("½", " 1/2")
+            .replace("¼", " 1/4")
+            .replace("¾", " 3/4")
+            .replace("⅓", " 1/3")
+            .replace("⅔", " 2/3")
+            .replace("⅛", " 1/8")
+            .trim()
+            .replace(Regex("""\s+"""), " ")
+
+        // Match mixed number ("1 1/2 cups"), fraction ("1/2 tsp"), or decimal/integer ("250g", "2.5 cups")
+        val regex = Regex("""^(\d+\s+\d+/\d+|\d+/\d+|\d+(?:\.\d+)?)(.*)$""")
+        val match = regex.find(normalized) ?: return measure
+        val numStr = match.groupValues[1].trim()
         val unit = match.groupValues[2]
 
-        val parsedVal = if (numStr.contains("/")) {
-            val parts = numStr.split("/")
-            val numerator = parts.getOrNull(0)?.toDoubleOrNull() ?: 1.0
-            val denominator = parts.getOrNull(1)?.toDoubleOrNull()?.takeIf { it != 0.0 } ?: 1.0
-            numerator / denominator
-        } else {
-            numStr.toDoubleOrNull() ?: 1.0
+        val parsedVal = when {
+            numStr.contains(" ") && numStr.contains("/") -> {
+                val wholeAndFrac = numStr.split(" ")
+                val whole = wholeAndFrac.getOrNull(0)?.toDoubleOrNull() ?: 0.0
+                val fracParts = wholeAndFrac.getOrNull(1)?.split("/")
+                val num = fracParts?.getOrNull(0)?.toDoubleOrNull() ?: 0.0
+                val den = fracParts?.getOrNull(1)?.toDoubleOrNull()?.takeIf { it != 0.0 } ?: 1.0
+                whole + (num / den)
+            }
+            numStr.contains("/") -> {
+                val parts = numStr.split("/")
+                val numerator = parts.getOrNull(0)?.toDoubleOrNull() ?: 1.0
+                val denominator = parts.getOrNull(1)?.toDoubleOrNull()?.takeIf { it != 0.0 } ?: 1.0
+                numerator / denominator
+            }
+            else -> numStr.toDoubleOrNull() ?: 1.0
         }
+
         val scaled = parsedVal * multiplier
-        val formatted = if (scaled % 1.0 == 0.0) {
-            scaled.toInt().toString()
+        val rounded = kotlin.math.round(scaled * 10.0) / 10.0
+        val formatted = if (rounded % 1.0 == 0.0) {
+            rounded.toInt().toString()
         } else {
-            String.format(java.util.Locale.US, "%.1f", scaled)
+            String.format(java.util.Locale.US, "%.1f", rounded)
         }
         return "$formatted$unit"
+    }
+
+    fun formatMeasure(multiplier: Float, system: MeasurementSystem): String {
+        return MeasurementUnitConverter.formatMeasure(measure, multiplier, system)
     }
 }
 
@@ -109,113 +134,6 @@ data class CookingStep(
     val instruction: String,
     val timerSeconds: Int? = null
 )
-
-data class NutritionInfo(
-    val calories: Int,
-    val proteinGrams: Int,
-    val carbsGrams: Int,
-    val fatGrams: Int,
-    val fiberGrams: Int = 4,
-    val sodiumMg: Int = 580
-) {
-    val proteinCalories: Int get() = proteinGrams * 4
-    val carbsCalories: Int get() = carbsGrams * 4
-    val fatCalories: Int get() = fatGrams * 9
-    val totalMacroCalories: Int get() = (proteinCalories + carbsCalories + fatCalories).coerceAtLeast(1)
-
-    val proteinRatio: Float get() = (proteinCalories.toFloat() / totalMacroCalories).coerceIn(0f, 1f)
-    val carbsRatio: Float get() = (carbsCalories.toFloat() / totalMacroCalories).coerceIn(0f, 1f)
-    val fatRatio: Float get() = (fatCalories.toFloat() / totalMacroCalories).coerceIn(0f, 1f)
-
-    fun scaleFor(multiplier: Float): NutritionInfo {
-        if (multiplier == 1.0f) return this
-        return NutritionInfo(
-            calories = (calories * multiplier).toInt().coerceAtLeast(0),
-            proteinGrams = (proteinGrams * multiplier).toInt().coerceAtLeast(0),
-            carbsGrams = (carbsGrams * multiplier).toInt().coerceAtLeast(0),
-            fatGrams = (fatGrams * multiplier).toInt().coerceAtLeast(0),
-            fiberGrams = (fiberGrams * multiplier).toInt().coerceAtLeast(0),
-            sodiumMg = (sodiumMg * multiplier).toInt().coerceAtLeast(0)
-        )
-    }
-
-    companion object {
-        fun estimate(category: String, id: String, ingredientsCount: Int): NutritionInfo {
-            val hash = kotlin.math.abs(id.hashCode())
-            val deltaCal = (hash % 11) * 10 - 50
-            val deltaProt = (hash % 7) - 3
-            val deltaCarb = (hash % 9) - 4
-            val deltaFat = (hash % 5) - 2
-
-            return when (category.lowercase()) {
-                "seafood" -> NutritionInfo(
-                    calories = (380 + deltaCal).coerceIn(280, 520),
-                    proteinGrams = (42 + deltaProt).coerceIn(28, 55),
-                    carbsGrams = (18 + deltaCarb).coerceIn(6, 35),
-                    fatGrams = (12 + deltaFat).coerceIn(6, 22),
-                    fiberGrams = 3,
-                    sodiumMg = 590
-                )
-                "pasta" -> NutritionInfo(
-                    calories = (540 + deltaCal).coerceIn(420, 680),
-                    proteinGrams = (22 + deltaProt).coerceIn(14, 32),
-                    carbsGrams = (78 + deltaCarb).coerceIn(55, 95),
-                    fatGrams = (14 + deltaFat).coerceIn(8, 24),
-                    fiberGrams = 6,
-                    sodiumMg = 680
-                )
-                "chicken" -> NutritionInfo(
-                    calories = (460 + deltaCal).coerceIn(360, 590),
-                    proteinGrams = (44 + deltaProt).coerceIn(32, 58),
-                    carbsGrams = (24 + deltaCarb).coerceIn(10, 42),
-                    fatGrams = (16 + deltaFat).coerceIn(9, 26),
-                    fiberGrams = 4,
-                    sodiumMg = 620
-                )
-                "beef" -> NutritionInfo(
-                    calories = (590 + deltaCal).coerceIn(480, 740),
-                    proteinGrams = (46 + deltaProt).coerceIn(34, 60),
-                    carbsGrams = (20 + deltaCarb).coerceIn(8, 38),
-                    fatGrams = (28 + deltaFat).coerceIn(18, 42),
-                    fiberGrams = 3,
-                    sodiumMg = 720
-                )
-                "vegetarian" -> NutritionInfo(
-                    calories = (340 + deltaCal).coerceIn(240, 480),
-                    proteinGrams = (16 + deltaProt).coerceIn(10, 26),
-                    carbsGrams = (52 + deltaCarb).coerceIn(34, 70),
-                    fatGrams = (11 + deltaFat).coerceIn(5, 20),
-                    fiberGrams = 9,
-                    sodiumMg = 460
-                )
-                "dessert" -> NutritionInfo(
-                    calories = (450 + deltaCal).coerceIn(320, 620),
-                    proteinGrams = (6 + deltaProt).coerceIn(3, 12),
-                    carbsGrams = (64 + deltaCarb).coerceIn(42, 85),
-                    fatGrams = (21 + deltaFat).coerceIn(12, 34),
-                    fiberGrams = 2,
-                    sodiumMg = 220
-                )
-                "breakfast" -> NutritionInfo(
-                    calories = (390 + deltaCal).coerceIn(290, 510),
-                    proteinGrams = (22 + deltaProt).coerceIn(14, 32),
-                    carbsGrams = (36 + deltaCarb).coerceIn(20, 52),
-                    fatGrams = (17 + deltaFat).coerceIn(9, 28),
-                    fiberGrams = 5,
-                    sodiumMg = 510
-                )
-                else -> NutritionInfo(
-                    calories = (450 + deltaCal).coerceIn(320, 600),
-                    proteinGrams = (28 + deltaProt).coerceIn(16, 42),
-                    carbsGrams = (45 + deltaCarb).coerceIn(25, 65),
-                    fatGrams = (16 + deltaFat).coerceIn(8, 26),
-                    fiberGrams = 4,
-                    sodiumMg = 580
-                )
-            }
-        }
-    }
-}
 
 data class Recipe(
     val id: String,
@@ -232,7 +150,7 @@ data class Recipe(
     val prepTimeMinutes: Int = 30,
     val difficulty: String = "Medium",
     val userNotes: String? = null,
-    val nutrition: NutritionInfo = NutritionInfo.estimate(category, id, ingredients.size)
+    val nutrition: NutritionalBreakdown? = null
 ) {
     val steps: List<CookingStep> by lazy {
         parseInstructions(instructions)
@@ -241,7 +159,7 @@ data class Recipe(
     companion object {
         fun parseInstructions(raw: String): List<CookingStep> {
             if (raw.isBlank()) {
-                return listOf(CookingStep(1, "Prepare ingredients and follow cooking instructions."))
+                return listOf(CookingStep(1, ""))
             }
             // Split by step headers or newlines or double periods
             val rawSteps = raw
@@ -268,12 +186,45 @@ data class Recipe(
             }
         }
 
-        private fun extractTimerMinutes(text: String): Int? {
-            val regex = Regex("""(\d+)\s*(?:-|to)?\s*(\d+)?\s*(?:mins?|minutes?)""", RegexOption.IGNORE_CASE)
-            val match = regex.find(text) ?: return null
-            val min = match.groupValues[1].toIntOrNull() ?: return null
-            val max = match.groupValues.getOrNull(2)?.toIntOrNull()
-            return max ?: min
+        internal fun extractTimerMinutes(text: String): Int? {
+            // Match combined "1 hour 30 minutes" / "1 hr 15 mins"
+            val hourMinRegex = Regex(
+                """(\d+)\s*(?:hrs?|hours?)\s*(?:and\s+)?(\d+)\s*(?:mins?|minutes?)""",
+                RegexOption.IGNORE_CASE
+            )
+            hourMinRegex.find(text)?.let { match ->
+                val hrs = match.groupValues[1].toIntOrNull() ?: 0
+                val mins = match.groupValues[2].toIntOrNull() ?: 0
+                val total = hrs * 60 + mins
+                if (total > 0) return total
+            }
+
+            // Match minutes e.g., "10-15 minutes", "20 mins", "5 min"
+            val minRegex = Regex(
+                """(\d+)\s*(?:-|to|–)?\s*(\d+)?\s*(?:mins?|minutes?)\b""",
+                RegexOption.IGNORE_CASE
+            )
+            minRegex.find(text)?.let { match ->
+                val min = match.groupValues[1].toIntOrNull()
+                val max = match.groupValues.getOrNull(2)?.toIntOrNull()
+                val chosen = max ?: min
+                if (chosen != null && chosen > 0) return chosen
+            }
+
+            // Match hours e.g., "1 hour", "1.5 hours", "1-2 hrs"
+            val hourRegex = Regex(
+                """(\d+(?:\.\d+)?)\s*(?:-|to|–)?\s*(\d+(?:\.\d+)?)?\s*(?:hrs?|hours?)\b""",
+                RegexOption.IGNORE_CASE
+            )
+            hourRegex.find(text)?.let { match ->
+                val minHrs = match.groupValues[1].toDoubleOrNull()
+                val maxHrs = match.groupValues.getOrNull(2)?.toDoubleOrNull()
+                val chosenHrs = maxHrs ?: minHrs
+                val mins = chosenHrs?.let { kotlin.math.round(it * 60.0).toInt() }
+                if (mins != null && mins > 0) return mins
+            }
+
+            return null
         }
 
         fun fromDto(dto: MealDto): Recipe {

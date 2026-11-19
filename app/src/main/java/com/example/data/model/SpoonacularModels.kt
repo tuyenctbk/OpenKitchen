@@ -24,7 +24,8 @@ data class SpoonacularRecipeDto(
     @Json(name = "diets") val diets: List<String>? = null,
     @Json(name = "cuisines") val cuisines: List<String>? = null,
     @Json(name = "extendedIngredients") val extendedIngredients: List<SpoonacularIngredientDto>? = null,
-    @Json(name = "analyzedInstructions") val analyzedInstructions: List<SpoonacularInstructionGroupDto>? = null
+    @Json(name = "analyzedInstructions") val analyzedInstructions: List<SpoonacularInstructionGroupDto>? = null,
+    @Json(name = "nutrition") val nutrition: SpoonacularNutritionDto? = null
 ) {
     fun toRecipe(categoryLabel: String = "Popular"): Recipe {
         val ingredientItems = extendedIngredients?.map {
@@ -77,10 +78,38 @@ data class SpoonacularRecipeDto(
             baseServings = servings ?: 4,
             prepTimeMinutes = time,
             difficulty = diff,
-            nutrition = NutritionInfo.estimate(primaryCategory, id.toString(), ingredientItems.size)
+            nutrition = NutritionalBreakdown.fromSpoonacular(nutrition, summary)
         )
     }
 }
+
+@JsonClass(generateAdapter = true)
+data class SpoonacularNutritionDto(
+    @Json(name = "nutrients") val nutrients: List<SpoonacularNutrientDto>? = null,
+    @Json(name = "caloricBreakdown") val caloricBreakdown: SpoonacularCaloricBreakdownDto? = null,
+    @Json(name = "weightPerServing") val weightPerServing: SpoonacularWeightPerServingDto? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class SpoonacularNutrientDto(
+    @Json(name = "name") val name: String? = null,
+    @Json(name = "amount") val amount: Double? = null,
+    @Json(name = "unit") val unit: String? = null,
+    @Json(name = "percentOfDailyNeeds") val percentOfDailyNeeds: Double? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class SpoonacularCaloricBreakdownDto(
+    @Json(name = "percentProtein") val percentProtein: Double? = null,
+    @Json(name = "percentFat") val percentFat: Double? = null,
+    @Json(name = "percentCarbs") val percentCarbs: Double? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class SpoonacularWeightPerServingDto(
+    @Json(name = "amount") val amount: Int? = null,
+    @Json(name = "unit") val unit: String? = null
+)
 
 @JsonClass(generateAdapter = true)
 data class SpoonacularIngredientDto(
