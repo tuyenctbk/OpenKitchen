@@ -18,7 +18,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.filled.Star
@@ -195,18 +195,18 @@ class TvBannerScreenshotTest {
           Row(
             modifier = Modifier
               .fillMaxSize()
-              .padding(horizontal = 56.dp, vertical = 36.dp),
+              .padding(horizontal = 48.dp, vertical = 32.dp),
             verticalAlignment = Alignment.CenterVertically
           ) {
             // Left: Gourmet Medallion with Chef Toque & Cloche Insignia
             Box(
               contentAlignment = Alignment.Center,
-              modifier = Modifier.size(310.dp)
+              modifier = Modifier.size(300.dp)
             ) {
               // Outer Halo Ring
               Box(
                 modifier = Modifier
-                  .size(304.dp)
+                  .size(294.dp)
                   .border(
                     width = 3.dp,
                     color = Color(0x40FFA000),
@@ -216,7 +216,7 @@ class TvBannerScreenshotTest {
               // Golden Bezel Ring
               Box(
                 modifier = Modifier
-                  .size(282.dp)
+                  .size(274.dp)
                   .background(
                     brush = Brush.linearGradient(
                       colors = listOf(
@@ -246,14 +246,14 @@ class TvBannerScreenshotTest {
                     painter = painterResource(id = R.drawable.ic_splash_logo),
                     contentDescription = "OpenKitchen Gourmet Medallion",
                     modifier = Modifier
-                      .size(236.dp)
+                      .size(268.dp)
                       .offset(y = (-2).dp)
                   )
                 }
               }
             }
 
-            Spacer(modifier = Modifier.width(44.dp))
+            Spacer(modifier = Modifier.width(38.dp))
 
             // Right: Store Branding, Title & Feature Pills
             Column(
@@ -297,7 +297,8 @@ class TvBannerScreenshotTest {
                     fontWeight = FontWeight.Bold,
                     fontSize = 13.sp,
                     letterSpacing = 1.8.sp,
-                    color = Color(0xFFFFF8E7)
+                    color = Color(0xFFFFF8E7),
+                    maxLines = 1
                   )
                 }
               }
@@ -312,7 +313,8 @@ class TvBannerScreenshotTest {
                   fontWeight = FontWeight.Bold,
                   fontSize = 68.sp,
                   letterSpacing = 1.5.sp,
-                  color = Color(0xFFFFFDF7)
+                  color = Color(0xFFFFFDF7),
+                  maxLines = 1
                 )
                 Text(
                   text = "KITCHEN",
@@ -320,33 +322,35 @@ class TvBannerScreenshotTest {
                   fontWeight = FontWeight.Bold,
                   fontSize = 68.sp,
                   letterSpacing = 1.5.sp,
-                  color = Color(0xFFFFB300)
+                  color = Color(0xFFFFB300),
+                  maxLines = 1
                 )
               }
 
-              Spacer(modifier = Modifier.height(6.dp))
+              Spacer(modifier = Modifier.height(8.dp))
 
               // Tagline
               Text(
-                text = "Guided Step-by-Step Cook Mode, Hands-Free Voice & Offline Cookbook",
+                text = "Guided Cook Mode, Voice Assistant & Offline Cookbook",
                 fontFamily = CulinaryBodyFontFamily,
                 fontWeight = FontWeight.Medium,
-                fontSize = 18.sp,
+                fontSize = 19.sp,
                 letterSpacing = 0.3.sp,
-                color = Color(0xFFFFE0B2)
+                color = Color(0xFFFFE0B2),
+                maxLines = 1
               )
 
-              Spacer(modifier = Modifier.height(22.dp))
+              Spacer(modifier = Modifier.height(24.dp))
 
               // Feature Chips Row
               Row(
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically
               ) {
                 FeatureBadgeChip(icon = Icons.Default.RecordVoiceOver, label = "VOICE GUIDE")
                 FeatureBadgeChip(icon = Icons.Default.Timer, label = "STEP TIMERS")
-                FeatureBadgeChip(icon = Icons.Default.MenuBook, label = "OFFLINE COOKBOOK")
-                FeatureBadgeChip(icon = Icons.Default.Tv, label = "TV D-PAD READY")
+                FeatureBadgeChip(icon = Icons.AutoMirrored.Filled.MenuBook, label = "OFFLINE COOKBOOK")
+                FeatureBadgeChip(icon = Icons.Default.Tv, label = "TV D-PAD")
               }
             }
           }
@@ -371,13 +375,13 @@ private fun FeatureBadgeChip(icon: ImageVector, label: String) {
   ) {
     Row(
       verticalAlignment = Alignment.CenterVertically,
-      modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+      modifier = Modifier.padding(horizontal = 11.dp, vertical = 8.dp)
     ) {
       Icon(
         imageVector = icon,
         contentDescription = null,
         tint = Color(0xFFFFD54F),
-        modifier = Modifier.size(16.dp)
+        modifier = Modifier.size(15.dp)
       )
       Spacer(modifier = Modifier.width(6.dp))
       Text(
@@ -385,8 +389,10 @@ private fun FeatureBadgeChip(icon: ImageVector, label: String) {
         fontFamily = CulinaryBodyFontFamily,
         fontWeight = FontWeight.SemiBold,
         fontSize = 11.5.sp,
-        letterSpacing = 0.8.sp,
-        color = Color(0xFFFFF8E7)
+        letterSpacing = 0.6.sp,
+        color = Color(0xFFFFF8E7),
+        maxLines = 1,
+        softWrap = false
       )
     }
   }
