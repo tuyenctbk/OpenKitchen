@@ -693,7 +693,7 @@ fun CookModeScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 20.dp, vertical = 10.dp),
+                        .padding(horizontal = 20.dp, vertical = 4.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -716,7 +716,7 @@ fun CookModeScreen(
                         )
                         Box(
                             modifier = Modifier
-                                .height(48.dp)
+                                .height(36.dp)
                                 .clickable { onStepChange(index) }
                                 .testTag("step_dot_$index"),
                             contentAlignment = Alignment.Center
@@ -888,8 +888,8 @@ fun CookModeScreen(
                         modifier = Modifier
                             .fillMaxSize()
                             .verticalScroll(rememberScrollState())
-                            .padding(horizontal = 24.dp, vertical = 16.dp),
-                        verticalArrangement = Arrangement.spacedBy(20.dp)
+                            .padding(horizontal = 24.dp, vertical = 10.dp),
+                        verticalArrangement = Arrangement.spacedBy(14.dp)
                     ) {
                         // Step Badge (10-ft TV & Countertop readable)
                         Row(
@@ -899,6 +899,10 @@ fun CookModeScreen(
                             Surface(
                                 color = MaterialTheme.colorScheme.primaryContainer,
                                 shape = CircleShape,
+                                border = BorderStroke(
+                                    1.5.dp,
+                                    com.example.ui.theme.PolishGoldAccent.copy(alpha = 0.55f)
+                                ),
                                 modifier = Modifier.size(48.dp)
                             ) {
                                 Box(contentAlignment = Alignment.Center) {

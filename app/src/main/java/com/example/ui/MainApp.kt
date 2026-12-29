@@ -8,11 +8,13 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -27,6 +29,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
@@ -63,8 +67,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -665,19 +672,25 @@ private fun MainTabsContainer(
                                 modifier = Modifier.padding(vertical = 20.dp),
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
-                                Surface(
-                                    color = MaterialTheme.colorScheme.primaryContainer,
-                                    shape = RoundedCornerShape(14.dp),
-                                    modifier = Modifier.size(44.dp)
-                                ) {
-                                    Box(contentAlignment = Alignment.Center) {
-                                        Icon(
-                                            imageVector = Icons.Default.Restaurant,
-                                            contentDescription = stringResource(R.string.kitchen_open_title),
-                                            tint = MaterialTheme.colorScheme.primary,
-                                            modifier = Modifier.size(24.dp)
+                                Box(
+                                    contentAlignment = Alignment.Center,
+                                    modifier = Modifier
+                                        .size(50.dp)
+                                        .clip(CircleShape)
+                                        .border(
+                                            width = 1.5.dp,
+                                            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.65f),
+                                            shape = CircleShape
                                         )
-                                    }
+                                ) {
+                                    Image(
+                                        painter = painterResource(id = R.drawable.img_launcher_foreground_art),
+                                        contentDescription = stringResource(R.string.kitchen_open_title),
+                                        contentScale = ContentScale.Crop,
+                                        modifier = Modifier
+                                            .fillMaxSize()
+                                            .clip(CircleShape)
+                                    )
                                 }
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Text(
@@ -709,12 +722,16 @@ private fun MainTabsContainer(
                                 unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                 unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
                             ),
-                            modifier = Modifier.tvFocusable(
-                                tag = "rail_nav_discover",
-                                shape = RoundedCornerShape(12.dp),
-                                unfocusedBorderWidth = 0.dp,
-                                onClick = { onDestinationChange(AppDestination.DISCOVER) }
-                            )
+                            modifier = Modifier
+                                .padding(horizontal = 8.dp)
+                                .tvFocusable(
+                                    tag = "rail_nav_discover",
+                                    shape = RoundedCornerShape(12.dp),
+                                    focusedScale = 1.03f,
+                                    focusedBorderWidth = 2.dp,
+                                    unfocusedBorderWidth = 0.dp,
+                                    onClick = { onDestinationChange(AppDestination.DISCOVER) }
+                                )
                         )
 
                         Spacer(modifier = Modifier.height(10.dp))
@@ -736,12 +753,16 @@ private fun MainTabsContainer(
                                 unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                 unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
                             ),
-                            modifier = Modifier.tvFocusable(
-                                tag = "rail_nav_search",
-                                shape = RoundedCornerShape(12.dp),
-                                unfocusedBorderWidth = 0.dp,
-                                onClick = { onDestinationChange(AppDestination.SEARCH) }
-                            )
+                            modifier = Modifier
+                                .padding(horizontal = 8.dp)
+                                .tvFocusable(
+                                    tag = "rail_nav_search",
+                                    shape = RoundedCornerShape(12.dp),
+                                    focusedScale = 1.03f,
+                                    focusedBorderWidth = 2.dp,
+                                    unfocusedBorderWidth = 0.dp,
+                                    onClick = { onDestinationChange(AppDestination.SEARCH) }
+                                )
                         )
 
                         Spacer(modifier = Modifier.height(10.dp))
@@ -763,12 +784,16 @@ private fun MainTabsContainer(
                                 unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                 unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
                             ),
-                            modifier = Modifier.tvFocusable(
-                                tag = "rail_nav_grocery",
-                                shape = RoundedCornerShape(12.dp),
-                                unfocusedBorderWidth = 0.dp,
-                                onClick = { onDestinationChange(AppDestination.GROCERY) }
-                            )
+                            modifier = Modifier
+                                .padding(horizontal = 8.dp)
+                                .tvFocusable(
+                                    tag = "rail_nav_grocery",
+                                    shape = RoundedCornerShape(12.dp),
+                                    focusedScale = 1.03f,
+                                    focusedBorderWidth = 2.dp,
+                                    unfocusedBorderWidth = 0.dp,
+                                    onClick = { onDestinationChange(AppDestination.GROCERY) }
+                                )
                         )
 
                         Spacer(modifier = Modifier.height(10.dp))
@@ -790,14 +815,26 @@ private fun MainTabsContainer(
                                 unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                 unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
                             ),
-                            modifier = Modifier.tvFocusable(
-                                tag = "rail_nav_cookbook",
-                                shape = RoundedCornerShape(12.dp),
-                                unfocusedBorderWidth = 0.dp,
-                                onClick = { onDestinationChange(AppDestination.COOKBOOK) }
-                            )
+                            modifier = Modifier
+                                .padding(horizontal = 8.dp)
+                                .tvFocusable(
+                                    tag = "rail_nav_cookbook",
+                                    shape = RoundedCornerShape(12.dp),
+                                    focusedScale = 1.03f,
+                                    focusedBorderWidth = 2.dp,
+                                    unfocusedBorderWidth = 0.dp,
+                                    onClick = { onDestinationChange(AppDestination.COOKBOOK) }
+                                )
                         )
                     }
+
+                    // Subtle vertical divider separating TV rail and main canvas
+                    Box(
+                        modifier = Modifier
+                            .width(1.dp)
+                            .fillMaxHeight()
+                            .background(MaterialTheme.colorScheme.outline.copy(alpha = 0.22f))
+                    )
 
                     // Main screen area with animated crossfade
                     Box(
@@ -1008,7 +1045,9 @@ private fun AnimatedDestinationContent(
     AnimatedContent(
         targetState = destination,
         transitionSpec = {
-            fadeIn(animationSpec = tween(220)) togetherWith fadeOut(animationSpec = tween(160))
+            (fadeIn(animationSpec = tween(240)) +
+                scaleIn(initialScale = 0.985f, animationSpec = tween(240))) togetherWith
+                fadeOut(animationSpec = tween(150))
         },
         label = "destinationTransition"
     ) { dest ->

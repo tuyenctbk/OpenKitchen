@@ -128,6 +128,8 @@ import com.example.data.model.IngredientSwapOption
 import com.example.data.model.UserDietaryProfile
 import com.example.ui.components.RecipeDietaryBanner
 import com.example.ui.components.ServingScaler
+import com.example.ui.components.LocalIsTvDevice
+import com.example.ui.components.isTvDevice
 import com.example.ui.components.localizedAreaName
 import com.example.ui.components.localizedCategoryName
 import com.example.ui.components.localizedDifficultyName
@@ -377,10 +379,11 @@ fun RecipeDetailScreen(
         ) {
             // Hero Image with scrollable badges
             item {
+                val isTvHero = LocalIsTvDevice.current || context.isTvDevice()
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(280.dp)
+                        .height(if (isTvHero) 200.dp else 280.dp)
                         .background(PolishHeroCardDark)
                 ) {
                     if (recipe.thumbnailUrl.isNotBlank()) {

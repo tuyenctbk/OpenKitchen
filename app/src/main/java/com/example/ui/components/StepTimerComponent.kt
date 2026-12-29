@@ -15,6 +15,7 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -153,10 +154,12 @@ fun StepTimerComponent(
         shape = RoundedCornerShape(20.dp),
         border = BorderStroke(if (isRunning || isFinished) 1.5.dp else 1.dp, borderColor)
     ) {
-        Column(
-            modifier = Modifier.padding(18.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
+        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+            val isWideTimer = maxWidth >= 680.dp
+            Column(
+                modifier = Modifier.padding(if (isWideTimer) 14.dp else 18.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
             // Header: Title, Countdown Readout (tap to customize), Set button
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -286,159 +289,303 @@ fun StepTimerComponent(
                 )
             }
 
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(if (isWideTimer) 10.dp else 14.dp))
 
-            // Row 1: Quick Adjust (-1m / +1m / +5m)
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                val sub1mAction = { onAdjustSeconds(-60) }
-                OutlinedButton(
-                    onClick = sub1mAction,
-                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
-                    shape = RoundedCornerShape(10.dp),
-                    modifier = Modifier
-                        .weight(1f)
-                        .defaultMinSize(minHeight = 48.dp)
-                        .tvFocusable("btn_sub_1min", shape = RoundedCornerShape(10.dp), onClick = sub1mAction)
+            if (isWideTimer) {
+                // Single unified horizontal control row on TV / wide tablets (no vertical clipping)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        text = stringResource(R.string.timer_sub_1m),
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        softWrap = false
-                    )
-                }
-
-                val add1mAction = { onAdjustSeconds(60) }
-                OutlinedButton(
-                    onClick = add1mAction,
-                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
-                    shape = RoundedCornerShape(10.dp),
-                    modifier = Modifier
-                        .weight(1f)
-                        .defaultMinSize(minHeight = 48.dp)
-                        .tvFocusable("btn_add_1min", shape = RoundedCornerShape(10.dp), onClick = add1mAction)
-                ) {
-                    Text(
-                        text = stringResource(R.string.timer_add_1m),
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        softWrap = false
-                    )
-                }
-
-                val add5mAction = { onAdjustSeconds(300) }
-                OutlinedButton(
-                    onClick = add5mAction,
-                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
-                    shape = RoundedCornerShape(10.dp),
-                    modifier = Modifier
-                        .weight(1f)
-                        .defaultMinSize(minHeight = 48.dp)
-                        .tvFocusable("btn_add_5min", shape = RoundedCornerShape(10.dp), onClick = add5mAction)
-                ) {
-                    Text(
-                        text = stringResource(R.string.timer_add_5m),
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        softWrap = false
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            // Row 2: Reset / Dismiss & Start / Pause / Restart
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                if (isFinished) {
+                    val sub1mAction = { onAdjustSeconds(-60) }
                     OutlinedButton(
-                        onClick = onDismissFinished,
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)),
+                        onClick = sub1mAction,
+                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier
+                            .defaultMinSize(minWidth = 72.dp, minHeight = 48.dp)
+                            .tvFocusable("btn_sub_1min", shape = RoundedCornerShape(10.dp), onClick = sub1mAction)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.timer_sub_1m),
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            softWrap = false
+                        )
+                    }
+
+                    val add1mAction = { onAdjustSeconds(60) }
+                    OutlinedButton(
+                        onClick = add1mAction,
+                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier
+                            .defaultMinSize(minWidth = 72.dp, minHeight = 48.dp)
+                            .tvFocusable("btn_add_1min", shape = RoundedCornerShape(10.dp), onClick = add1mAction)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.timer_add_1m),
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            softWrap = false
+                        )
+                    }
+
+                    val add5mAction = { onAdjustSeconds(300) }
+                    OutlinedButton(
+                        onClick = add5mAction,
+                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier
+                            .defaultMinSize(minWidth = 72.dp, minHeight = 48.dp)
+                            .tvFocusable("btn_add_5min", shape = RoundedCornerShape(10.dp), onClick = add5mAction)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.timer_add_5m),
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            softWrap = false
+                        )
+                    }
+
+                    if (isFinished) {
+                        OutlinedButton(
+                            onClick = onDismissFinished,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier
+                                .defaultMinSize(minHeight = 48.dp)
+                                .tvFocusable("btn_dismiss_timer", shape = RoundedCornerShape(12.dp), onClick = onDismissFinished)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Close,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = stringResource(R.string.timer_dismiss),
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                softWrap = false
+                            )
+                        }
+                    } else {
+                        IconButton(
+                            onClick = onReset,
+                            modifier = Modifier
+                                .size(48.dp)
+                                .tvFocusable("btn_reset_timer", shape = CircleShape, onClick = onReset)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Refresh,
+                                contentDescription = stringResource(R.string.reset_timer_desc),
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+
+                    Button(
+                        onClick = onToggleStartPause,
+                        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary
+                        ),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
+                            .weight(1f)
                             .defaultMinSize(minHeight = 48.dp)
-                            .tvFocusable("btn_dismiss_timer", shape = RoundedCornerShape(12.dp), onClick = onDismissFinished)
+                            .tvFocusable("btn_toggle_timer", shape = RoundedCornerShape(12.dp), onClick = onToggleStartPause)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Close,
-                            contentDescription = null,
+                            imageVector = if (isRunning) Icons.Default.Pause else Icons.Default.PlayArrow,
+                            contentDescription = if (isRunning) {
+                                stringResource(R.string.pause_timer_desc)
+                            } else {
+                                stringResource(R.string.start_timer_desc)
+                            },
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = stringResource(R.string.timer_dismiss),
-                            fontSize = 13.sp,
+                            text = when {
+                                isRunning -> stringResource(R.string.btn_pause)
+                                isFinished -> stringResource(R.string.btn_restart)
+                                else -> stringResource(R.string.btn_start)
+                            },
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
                             softWrap = false
                         )
                     }
-                } else {
-                    IconButton(
-                        onClick = onReset,
+                }
+            } else {
+                // Row 1: Quick Adjust (-1m / +1m / +5m)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    val sub1mAction = { onAdjustSeconds(-60) }
+                    OutlinedButton(
+                        onClick = sub1mAction,
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
+                        shape = RoundedCornerShape(10.dp),
                         modifier = Modifier
-                            .size(48.dp)
-                            .tvFocusable("btn_reset_timer", shape = CircleShape, onClick = onReset)
+                            .weight(1f)
+                            .defaultMinSize(minHeight = 48.dp)
+                            .tvFocusable("btn_sub_1min", shape = RoundedCornerShape(10.dp), onClick = sub1mAction)
                     ) {
-                        Icon(
-                            imageVector = Icons.Default.Refresh,
-                            contentDescription = stringResource(R.string.reset_timer_desc),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        Text(
+                            text = stringResource(R.string.timer_sub_1m),
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            softWrap = false
+                        )
+                    }
+
+                    val add1mAction = { onAdjustSeconds(60) }
+                    OutlinedButton(
+                        onClick = add1mAction,
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .defaultMinSize(minHeight = 48.dp)
+                            .tvFocusable("btn_add_1min", shape = RoundedCornerShape(10.dp), onClick = add1mAction)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.timer_add_1m),
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            softWrap = false
+                        )
+                    }
+
+                    val add5mAction = { onAdjustSeconds(300) }
+                    OutlinedButton(
+                        onClick = add5mAction,
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .defaultMinSize(minHeight = 48.dp)
+                            .tvFocusable("btn_add_5min", shape = RoundedCornerShape(10.dp), onClick = add5mAction)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.timer_add_5m),
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            softWrap = false
                         )
                     }
                 }
 
-                Button(
-                    onClick = onToggleStartPause,
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.primary,
-                        contentColor = MaterialTheme.colorScheme.onPrimary
-                    ),
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier
-                        .weight(1f)
-                        .defaultMinSize(minHeight = 48.dp)
-                        .tvFocusable("btn_toggle_timer", shape = RoundedCornerShape(12.dp), onClick = onToggleStartPause)
+                Spacer(modifier = Modifier.height(10.dp))
+
+                // Row 2: Reset / Dismiss & Start / Pause / Restart
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(
-                        imageVector = if (isRunning) Icons.Default.Pause else Icons.Default.PlayArrow,
-                        contentDescription = if (isRunning) {
-                            stringResource(R.string.pause_timer_desc)
-                        } else {
-                            stringResource(R.string.start_timer_desc)
-                        },
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = when {
-                            isRunning -> stringResource(R.string.btn_pause)
-                            isFinished -> stringResource(R.string.btn_restart)
-                            else -> stringResource(R.string.btn_start)
-                        },
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        maxLines = 1,
-                        softWrap = false
-                    )
+                    if (isFinished) {
+                        OutlinedButton(
+                            onClick = onDismissFinished,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier
+                                .defaultMinSize(minHeight = 48.dp)
+                                .tvFocusable("btn_dismiss_timer", shape = RoundedCornerShape(12.dp), onClick = onDismissFinished)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Close,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = stringResource(R.string.timer_dismiss),
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                softWrap = false
+                            )
+                        }
+                    } else {
+                        IconButton(
+                            onClick = onReset,
+                            modifier = Modifier
+                                .size(48.dp)
+                                .tvFocusable("btn_reset_timer", shape = CircleShape, onClick = onReset)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Refresh,
+                                contentDescription = stringResource(R.string.reset_timer_desc),
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+
+                    Button(
+                        onClick = onToggleStartPause,
+                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary
+                        ),
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .defaultMinSize(minHeight = 48.dp)
+                            .tvFocusable("btn_toggle_timer", shape = RoundedCornerShape(12.dp), onClick = onToggleStartPause)
+                    ) {
+                        Icon(
+                            imageVector = if (isRunning) Icons.Default.Pause else Icons.Default.PlayArrow,
+                            contentDescription = if (isRunning) {
+                                stringResource(R.string.pause_timer_desc)
+                            } else {
+                                stringResource(R.string.start_timer_desc)
+                            },
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = when {
+                                isRunning -> stringResource(R.string.btn_pause)
+                                isFinished -> stringResource(R.string.btn_restart)
+                                else -> stringResource(R.string.btn_start)
+                            },
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 1,
+                            softWrap = false
+                        )
+                    }
                 }
+            }
             }
         }
     }

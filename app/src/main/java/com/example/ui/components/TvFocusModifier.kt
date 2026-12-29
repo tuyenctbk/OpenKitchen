@@ -4,10 +4,15 @@ import android.app.UiModeManager
 import android.content.Context
 import android.content.pm.PackageManager
 import android.content.res.Configuration
+import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
@@ -102,12 +107,28 @@ fun Modifier.tvFocusable(
         label = "tvShadow"
     )
 
-    // Luminous halo border brush for focused state
+    // Luminous breathing halo border brush for focused state
+    val pulseAlpha = if (isFocused) {
+        val transition = rememberInfiniteTransition(label = "tvFocusHaloPulse")
+        val animated by transition.animateFloat(
+            initialValue = 0.72f,
+            targetValue = 1.0f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 950),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "tvHaloAlpha"
+        )
+        animated
+    } else {
+        1.0f
+    }
+
     val haloBrush = Brush.linearGradient(
         colors = listOf(
-            focusedBorderColor,
-            Color(0xFFFFD54F),
-            focusedBorderColor
+            focusedBorderColor.copy(alpha = pulseAlpha),
+            Color(0xFFFFD54F).copy(alpha = pulseAlpha),
+            focusedBorderColor.copy(alpha = pulseAlpha)
         )
     )
 
