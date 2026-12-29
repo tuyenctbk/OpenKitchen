@@ -80,6 +80,13 @@ import com.example.ui.components.RecipeCarouselSkeletonRow
 import com.example.ui.components.categoryIconFor
 import com.example.ui.components.isTvDevice
 import com.example.ui.components.localizedCategoryName
+import androidx.compose.runtime.remember
+import com.example.data.local.AppliedIngredientSwapEntity
+import com.example.data.local.PantryAlertPreferencesEntity
+import com.example.data.local.PantryItemEntity
+import com.example.data.model.PantryRescueEngine
+import com.example.data.model.UserDietaryProfile
+import com.example.ui.components.DiscoverPantryRescueBanner
 import com.example.ui.components.localizedDifficultyName
 import com.example.ui.components.tvFocusable
 import com.example.ui.theme.PolishGoldAccent
@@ -102,9 +109,44 @@ fun DiscoverScreen(
     onOpenFilterScreen: (() -> Unit)? = null,
     onOpenChefAssistant: () -> Unit = {},
     onOpenPantryMatch: () -> Unit = {},
+    pantryItems: List<PantryItemEntity> = emptyList(),
+    pantryAlertPreferences: PantryAlertPreferencesEntity = PantryAlertPreferencesEntity(),
+    savedRecipesForRescue: List<Recipe> = emptyList(),
+    dietaryProfile: UserDietaryProfile = UserDietaryProfile(),
+    appliedSwaps: List<AppliedIngredientSwapEntity> = emptyList(),
+    onOpenPantryExpiring: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val heroRecipe = state.featuredRecipes.firstOrNull()
+    val pantryHealth = remember(pantryItems, pantryAlertPreferences.warningWindowDays) {
+        PantryRescueEngine.summarizeHealth(pantryItems, pantryAlertPreferences.warningWindowDays)
+    }
+    val topRescueMatch = remember(
+        pantryItems,
+        savedRecipesForRescue,
+        state.featuredRecipes,
+        state.quickRecipes,
+        pantryAlertPreferences,
+        dietaryProfile,
+        appliedSwaps
+    ) {
+        if (pantryItems.isEmpty()) {
+            null
+        } else {
+            val candidates = (savedRecipesForRescue + state.featuredRecipes + state.quickRecipes).distinctBy { it.id }
+            val swapsMap = appliedSwaps.groupBy { it.recipeId }
+                .mapValues { (_, list) -> list.associate { it.ingredientKey to it.replacementName } }
+            PantryRescueEngine.rankRescueRecipes(
+                pantryItems = pantryItems,
+                candidateRecipes = candidates,
+                warningWindowDays = pantryAlertPreferences.warningWindowDays,
+                dietaryProfile = dietaryProfile,
+                swapsByRecipeId = swapsMap,
+                preferDietaryCompatible = pantryAlertPreferences.preferDietaryCompatible,
+                maxResults = 1
+            ).firstOrNull()
+        }
+    }
 
     PullToRefreshBox(
         isRefreshing = state.isRefreshing,
@@ -310,6 +352,15 @@ fun DiscoverScreen(
                             )
                         }
                     }
+
+                    // Smart Pantry Rescue & Expiry Alert Banner (hidden when no pantry items/alerts)
+                    DiscoverPantryRescueBanner(
+                        healthSummary = pantryHealth,
+                        topMatch = topRescueMatch,
+                        alertsEnabled = pantryAlertPreferences.alertsEnabled,
+                        onOpenPantryExpiring = onOpenPantryExpiring,
+                        onOpenRecipe = onRecipeClick
+                    )
                 }
             }
 

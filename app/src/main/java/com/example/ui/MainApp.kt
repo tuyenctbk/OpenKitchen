@@ -1,6 +1,8 @@
 package com.example.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -29,13 +31,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
-import androidx.compose.material.icons.filled.FilterAlt
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.outlined.FilterAlt
+import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.ShoppingCart
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
@@ -57,6 +59,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -68,49 +71,142 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.R
+import com.example.data.local.CookingJournalStats
+import com.example.data.local.CookingLogEntity
+import com.example.data.local.GroceryItemEntity
+import com.example.data.local.MealPlanEntity
+import com.example.data.local.PantryItemEntity
+import com.example.data.local.RecipeCollectionEntity
+import com.example.data.local.RecipeCollectionItemEntity
 import com.example.data.model.Recipe
+import com.example.data.local.AppliedIngredientSwapEntity
+import com.example.data.local.PantryAlertPreferencesEntity
+import com.example.data.local.PantryRescueLogEntity
+import com.example.data.model.PantryRescueEngine
+import com.example.data.model.UserDietaryProfile
 import com.example.ui.components.ChefAssistantSheet
+import com.example.ui.components.DietaryProfileSheet
+import com.example.ui.components.PantryAlertSettingsSheet
+import com.example.ui.components.RecipeImportSheet
 import com.example.ui.components.tvFocusable
-import com.example.ui.screens.CategoryFilterScreen
 import com.example.ui.screens.CookModeScreen
 import com.example.ui.screens.CookbookScreen
 import com.example.ui.screens.DiscoverScreen
+import com.example.ui.screens.GroceryListScreen
 import com.example.ui.screens.RecipeDetailScreen
+import com.example.ui.screens.RecipeEditorScreen
 import com.example.ui.screens.SearchScreen
 import com.example.ui.viewmodel.ChefAssistantTab
 import com.example.ui.viewmodel.RecipeUiState
 import com.example.ui.viewmodel.RecipeViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 enum class AppDestination {
     DISCOVER,
-    FILTER,
     SEARCH,
+    GROCERY,
     COOKBOOK
 }
 
 private enum class AppScreenState {
     MAIN_TABS,
     RECIPE_DETAIL,
+    RECIPE_EDITOR,
     COOK_MODE
 }
 
 @Composable
 fun MainApp(viewModel: RecipeViewModel) {
     val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val savedRecipes by viewModel.savedRecipes.collectAsStateWithLifecycle()
+    val groceryItems by viewModel.groceryItems.collectAsStateWithLifecycle()
+    val pantryItems by viewModel.pantryItems.collectAsStateWithLifecycle()
+    val mealPlanEntries by viewModel.mealPlanEntries.collectAsStateWithLifecycle()
+    val cookingLogs by viewModel.cookingLogs.collectAsStateWithLifecycle()
+    val recipeCollections by viewModel.recipeCollections.collectAsStateWithLifecycle()
+    val collectionMappings by viewModel.collectionMappings.collectAsStateWithLifecycle()
+    val importHistory by viewModel.importHistory.collectAsStateWithLifecycle()
+    val dietaryProfile by viewModel.dietaryProfile.collectAsStateWithLifecycle()
+    val appliedIngredientSwaps by viewModel.appliedIngredientSwaps.collectAsStateWithLifecycle()
+    val pantryAlertPreferences by viewModel.pantryAlertPreferences.collectAsStateWithLifecycle()
+    val pantryRescueLogs by viewModel.pantryRescueLogs.collectAsStateWithLifecycle()
+    val journalStats = remember(cookingLogs) { CookingJournalStats.compute(cookingLogs) }
+
+    LaunchedEffect(pantryItems, pantryAlertPreferences.alertsEnabled, pantryAlertPreferences.dailyNotificationsEnabled, pantryAlertPreferences.warningWindowDays) {
+        viewModel.maybeSendExpiryNotification()
+    }
     val savedRecipeIds = remember(savedRecipes) { savedRecipes.map { it.id }.toSet() }
+    val uncheckedGroceryCount = remember(groceryItems) { groceryItems.count { !it.isChecked } }
+    val uncheckedGroceryKeys = remember(groceryItems) {
+        groceryItems.asSequence().filter { !it.isChecked }.map { it.normalizedKey }.toSet()
+    }
+    val pantryNormalizedKeys = remember(pantryItems) {
+        pantryItems.asSequence().map { it.normalizedKey }.toSet()
+    }
 
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(viewModel) {
-        viewModel.snackbarEvents.collect { messageResId ->
+        viewModel.snackbarEvents.collect { snackbarMessage ->
             snackbarHostState.currentSnackbarData?.dismiss()
             snackbarHostState.showSnackbar(
-                message = context.getString(messageResId),
+                message = snackbarMessage.resolve(context),
                 duration = SnackbarDuration.Short
             )
         }
+    }
+
+    // Zero-permission Android SAF launchers for optional local JSON backup & restore
+    val exportBackupLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        coroutineScope.launch {
+            val success = withContext(Dispatchers.IO) {
+                runCatching {
+                    val json = viewModel.exportLocalBackupJson()
+                    context.contentResolver.openOutputStream(uri)?.use { stream ->
+                        stream.write(json.toByteArray(Charsets.UTF_8))
+                    } ?: error("OutputStream unavailable")
+                }.isSuccess
+            }
+            viewModel.notifyBackupExportResult(success)
+        }
+    }
+
+    val importBackupLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        coroutineScope.launch {
+            val json = withContext(Dispatchers.IO) {
+                runCatching {
+                    context.contentResolver.openInputStream(uri)?.bufferedReader(Charsets.UTF_8)?.use {
+                        it.readText()
+                    }
+                }.getOrNull()
+            }
+            if (json.isNullOrBlank()) {
+                viewModel.importLocalBackupJson("")
+            } else {
+                viewModel.importLocalBackupJson(json)
+            }
+        }
+    }
+
+    val launchExportBackup: () -> Unit = {
+        val stamp = SimpleDateFormat("yyyyMMdd", Locale.US).format(Date())
+        exportBackupLauncher.launch("openkitchen-backup-$stamp.json")
+    }
+    val launchImportBackup: () -> Unit = {
+        importBackupLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
     }
 
     var currentDestination by remember { mutableStateOf(AppDestination.DISCOVER) }
@@ -122,19 +218,20 @@ fun MainApp(viewModel: RecipeViewModel) {
         }
     }
 
-    // Back handling: CookMode -> Detail -> Secondary Tab -> Discover
-    BackHandler(enabled = isInCookMode || state.activeRecipe != null) {
+    // Back handling: RecipeEditor handles its own back; otherwise CookMode -> Detail -> Secondary Tab -> Discover
+    BackHandler(enabled = !state.isRecipeEditorOpen && (isInCookMode || state.activeRecipe != null)) {
         if (isInCookMode) {
             isInCookMode = false
         } else if (state.activeRecipe != null) {
             viewModel.clearActiveRecipe()
         }
     }
-    BackHandler(enabled = !isInCookMode && state.activeRecipe == null && currentDestination != AppDestination.DISCOVER) {
+    BackHandler(enabled = !state.isRecipeEditorOpen && !isInCookMode && state.activeRecipe == null && currentDestination != AppDestination.DISCOVER) {
         currentDestination = AppDestination.DISCOVER
     }
 
     val screenState = when {
+        state.isRecipeEditorOpen -> AppScreenState.RECIPE_EDITOR
         isInCookMode && state.activeRecipe != null -> AppScreenState.COOK_MODE
         state.activeRecipe != null -> AppScreenState.RECIPE_DETAIL
         else -> AppScreenState.MAIN_TABS
@@ -144,11 +241,11 @@ fun MainApp(viewModel: RecipeViewModel) {
         targetState = screenState,
         transitionSpec = {
             when {
-                targetState == AppScreenState.COOK_MODE -> {
+                targetState == AppScreenState.COOK_MODE || targetState == AppScreenState.RECIPE_EDITOR -> {
                     (slideInVertically(tween(340, easing = FastOutSlowInEasing)) { it / 2 } + fadeIn(tween(300)))
                         .togetherWith(fadeOut(tween(220)))
                 }
-                initialState == AppScreenState.COOK_MODE -> {
+                initialState == AppScreenState.COOK_MODE || initialState == AppScreenState.RECIPE_EDITOR -> {
                     fadeIn(tween(240))
                         .togetherWith(
                             slideOutVertically(tween(280, easing = FastOutSlowInEasing)) { it / 2 } + fadeOut(tween(260))
@@ -169,9 +266,28 @@ fun MainApp(viewModel: RecipeViewModel) {
         label = "mainScreenTransition"
     ) { activeScreen ->
         when (activeScreen) {
+            AppScreenState.RECIPE_EDITOR -> {
+                RecipeEditorScreen(
+                    existingRecipe = state.editingRecipe,
+                    isCustomizingCopy = state.isCustomizingCopy,
+                    onSave = { saved ->
+                        viewModel.saveCustomRecipe(saved, openAfterSave = true)
+                    },
+                    onDelete = { toDelete ->
+                        viewModel.deleteCustomRecipe(toDelete)
+                    },
+                    onClose = { viewModel.closeRecipeEditor() },
+                    onPhotoImportFailed = { viewModel.notifyPhotoImportFailed() },
+                    onOpenImportSheet = {
+                        viewModel.closeRecipeEditor()
+                        viewModel.openImportRecipeSheet(addToGroceryDefault = false)
+                    }
+                )
+            }
             AppScreenState.COOK_MODE -> {
                 val recipe = state.activeRecipe
                 if (recipe != null) {
+                    val checkedIndices = state.checkedIngredientsByRecipe[recipe.id].orEmpty()
                     CookModeScreen(
                         recipe = recipe,
                         currentStepIndex = state.activeCookStepIndex,
@@ -180,15 +296,47 @@ fun MainApp(viewModel: RecipeViewModel) {
                         measurementSystem = state.measurementSystem,
                         ttsAutoRead = state.ttsAutoRead,
                         ttsSpeechRate = state.ttsSpeechRate,
+                        voiceCommandsEnabled = state.voiceCommandsEnabled,
+                        voiceContinuousMode = state.voiceContinuousMode,
+                        checkedIngredientIndices = checkedIndices,
+                        pantryNormalizedKeys = pantryNormalizedKeys,
+                        onToggleIngredientChecked = { idx -> viewModel.toggleIngredientChecked(recipe.id, idx) },
+                        onAddMissingToGrocery = {
+                            viewModel.addRecipeIngredientsToGrocery(
+                                recipe = recipe,
+                                servings = state.activeServings,
+                                onlyUnchecked = true
+                            )
+                        },
                         onMeasurementSystemChange = { viewModel.setMeasurementSystem(it) },
                         onTtsAutoReadChange = { viewModel.setTtsAutoRead(it) },
                         onTtsSpeechRateChange = { viewModel.setTtsSpeechRate(it) },
+                        onVoiceCommandsEnabledChange = { viewModel.setVoiceCommandsEnabled(it) },
+                        onVoiceContinuousModeChange = { viewModel.setVoiceContinuousMode(it) },
                         onStepChange = { viewModel.setCookStep(it) },
                         onNextStep = { viewModel.nextCookStep() },
                         onPrevStep = { viewModel.prevCookStep() },
                         onToggleKeepScreenOn = { viewModel.toggleKeepScreenOn() },
                         onExitCookMode = { isInCookMode = false },
                         onOpenChefAssistant = { viewModel.openChefAssistant(ChefAssistantTab.ASK) },
+                        onLogCook = { rating, notes ->
+                            viewModel.logRecipeCook(
+                                recipe = recipe,
+                                rating = rating,
+                                notes = notes,
+                                servingsMade = state.activeServings
+                            )
+                        },
+                        dietaryProfile = dietaryProfile,
+                        appliedSwaps = remember(appliedIngredientSwaps, recipe.id) {
+                            appliedIngredientSwaps.filter { it.recipeId == recipe.id }
+                        },
+                        onApplySwap = { origName, swap ->
+                            viewModel.applyIngredientSwap(recipe.id, origName, swap)
+                        },
+                        onRevertSwap = { origName ->
+                            viewModel.revertIngredientSwap(recipe.id, origName)
+                        },
                         timerManager = viewModel.cookTimerManager
                     )
                 }
@@ -196,12 +344,31 @@ fun MainApp(viewModel: RecipeViewModel) {
             AppScreenState.RECIPE_DETAIL -> {
                 val recipe = state.activeRecipe
                 if (recipe != null) {
+                    val checkedIndices = state.checkedIngredientsByRecipe[recipe.id].orEmpty()
                     RecipeDetailScreen(
                         recipe = recipe,
                         currentServings = state.activeServings,
                         measurementSystem = state.measurementSystem,
                         isBookmarked = savedRecipeIds.contains(recipe.id),
                         userNotesDraft = state.userNotesDraft,
+                        checkedIngredientIndices = checkedIndices,
+                        groceryNormalizedKeys = uncheckedGroceryKeys,
+                        pantryNormalizedKeys = pantryNormalizedKeys,
+                        onToggleIngredientChecked = { idx -> viewModel.toggleIngredientChecked(recipe.id, idx) },
+                        onAddIngredientsToGrocery = {
+                            viewModel.addRecipeIngredientsToGrocery(
+                                recipe = recipe,
+                                servings = state.activeServings,
+                                onlyUnchecked = true
+                            )
+                        },
+                        onAddSingleIngredientToGrocery = { ingredient ->
+                            viewModel.addSingleRecipeIngredientToGrocery(
+                                recipe = recipe,
+                                ingredient = ingredient,
+                                servings = state.activeServings
+                            )
+                        },
                         onServingsChange = { viewModel.updateServings(it) },
                         onMeasurementSystemChange = { viewModel.setMeasurementSystem(it) },
                         onBookmarkToggle = { viewModel.toggleBookmark(recipe) },
@@ -210,10 +377,64 @@ fun MainApp(viewModel: RecipeViewModel) {
                             viewModel.setCookStep(stepIdx)
                             isInCookMode = true
                         },
+                        voiceCommandsEnabled = state.voiceCommandsEnabled,
+                        onStartHandsFreeCook = {
+                            viewModel.setVoiceCommandsEnabled(true)
+                            isInCookMode = true
+                        },
                         onNotesDraftChange = { viewModel.updateNotesDraft(it) },
                         onSaveNotes = { viewModel.saveNotes() },
                         onBack = { viewModel.clearActiveRecipe() },
                         onOpenChefAssistant = { viewModel.openChefAssistant(ChefAssistantTab.ASK) },
+                        onScheduleMeal = { dateKey, slot, servings ->
+                            viewModel.scheduleRecipeForMealPlan(
+                                recipe = recipe,
+                                dateKey = dateKey,
+                                slot = slot,
+                                servings = servings
+                            )
+                        },
+                        onEditRecipe = { viewModel.openEditRecipeEditor(recipe) },
+                        onDeleteCustomRecipe = if (recipe.isCustom) {
+                            { viewModel.deleteCustomRecipe(recipe) }
+                        } else null,
+                        latestRating = journalStats.latestRatingByRecipe[recipe.id] ?: 0,
+                        cookCount = journalStats.cookCountByRecipe[recipe.id] ?: 0,
+                        collections = recipeCollections,
+                        assignedCollectionIds = remember(collectionMappings, recipe.id) {
+                            collectionMappings.asSequence()
+                                .filter { it.recipeId == recipe.id }
+                                .map { it.collectionId }
+                                .toSet()
+                        },
+                        onLogCook = { rating, notes ->
+                            viewModel.logRecipeCook(
+                                recipe = recipe,
+                                rating = rating,
+                                notes = notes,
+                                servingsMade = state.activeServings
+                            )
+                        },
+                        onToggleCollection = { collectionId, currentlyAssigned ->
+                            viewModel.toggleRecipeInCollection(collectionId, recipe, currentlyAssigned)
+                        },
+                        onCreateCollectionAndAssign = { name ->
+                            if (!savedRecipeIds.contains(recipe.id)) {
+                                viewModel.toggleBookmark(recipe)
+                            }
+                            viewModel.createRecipeCollection(name, autoAssignRecipeId = recipe.id)
+                        },
+                        dietaryProfile = dietaryProfile,
+                        appliedSwaps = remember(appliedIngredientSwaps, recipe.id) {
+                            appliedIngredientSwaps.filter { it.recipeId == recipe.id }
+                        },
+                        onOpenDietaryProfile = { viewModel.openDietaryProfileSheet() },
+                        onApplySwap = { origName, swap ->
+                            viewModel.applyIngredientSwap(recipe.id, origName, swap)
+                        },
+                        onRevertSwap = { origName ->
+                            viewModel.revertIngredientSwap(recipe.id, origName)
+                        },
                         snackbarHostState = snackbarHostState
                     )
                 }
@@ -225,8 +446,21 @@ fun MainApp(viewModel: RecipeViewModel) {
                     state = state,
                     savedRecipes = savedRecipes,
                     savedRecipeIds = savedRecipeIds,
+                    groceryItems = groceryItems,
+                    pantryItems = pantryItems,
+                    mealPlanEntries = mealPlanEntries,
+                    cookingLogs = cookingLogs,
+                    recipeCollections = recipeCollections,
+                    collectionMappings = collectionMappings,
+                    dietaryProfile = dietaryProfile,
+                    appliedIngredientSwaps = appliedIngredientSwaps,
+                    pantryAlertPreferences = pantryAlertPreferences,
+                    pantryRescueLogs = pantryRescueLogs,
+                    uncheckedGroceryCount = uncheckedGroceryCount,
                     viewModel = viewModel,
                     snackbarHostState = snackbarHostState,
+                    onExportBackupClick = launchExportBackup,
+                    onImportBackupClick = launchImportBackup,
                     onStartCooking = {
                         viewModel.openRecipe(it)
                         isInCookMode = true
@@ -270,6 +504,62 @@ fun MainApp(viewModel: RecipeViewModel) {
             onClearByokKey = { viewModel.clearGeminiByokKey() }
         )
     }
+
+    if (state.isImportSheetOpen) {
+        val importErrorMessage = state.importErrorRes?.let { resId ->
+            val arg = state.importErrorArg
+            if (arg != null) {
+                stringResource(resId, arg)
+            } else {
+                stringResource(resId)
+            }
+        }
+        RecipeImportSheet(
+            isImporting = state.isImportingRecipe,
+            errorMessage = importErrorMessage,
+            previewDraft = state.pendingImportedDraft,
+            importHistory = importHistory,
+            addToGroceryDefault = state.importAddToGroceryDefault,
+            onDismiss = { viewModel.closeImportRecipeSheet() },
+            onFetchUrl = { viewModel.importRecipeFromUrl(it) },
+            onParseText = { viewModel.importRecipeFromText(it) },
+            onClearError = { viewModel.clearImportError() },
+            onResetDraft = { viewModel.resetImportDraft() },
+            onSaveDraft = { draft, addToGrocery ->
+                viewModel.saveImportedRecipe(
+                    draft = draft,
+                    addIngredientsToGrocery = addToGrocery,
+                    openAfterSave = true
+                )
+            },
+            onEditDraft = { viewModel.editImportedDraftInEditor(it) },
+            onOpenHistoryRecipe = { viewModel.openRecipeFromImportHistory(it) },
+            onDeleteHistoryItem = { viewModel.deleteImportHistoryItem(it) }
+        )
+    }
+
+    if (state.isDietarySheetOpen) {
+        DietaryProfileSheet(
+            currentProfile = dietaryProfile,
+            onSave = { viewModel.saveDietaryProfile(it) },
+            onDismiss = { viewModel.closeDietaryProfileSheet() }
+        )
+    }
+
+    if (state.isPantryAlertSheetOpen) {
+        val rescueStats = remember(pantryRescueLogs) {
+            PantryRescueEngine.computeStats(pantryRescueLogs)
+        }
+        PantryAlertSettingsSheet(
+            currentPrefs = pantryAlertPreferences,
+            stats = rescueStats,
+            recentLogs = pantryRescueLogs,
+            onSave = { viewModel.savePantryAlertPreferences(it) },
+            onDeleteLog = { viewModel.deletePantryRescueLog(it) },
+            onClearLogs = { viewModel.clearPantryRescueLogs() },
+            onDismiss = { viewModel.closePantryAlertSettings() }
+        )
+    }
 }
 
 @Composable
@@ -301,14 +591,55 @@ private fun CookbookNavIcon(
 }
 
 @Composable
+private fun GroceryNavIcon(
+    selected: Boolean,
+    remainingCount: Int
+) {
+    BadgedBox(
+        badge = {
+            if (remainingCount > 0) {
+                Badge(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
+                ) {
+                    Text(
+                        text = if (remainingCount > 99) "99+" else remainingCount.toString(),
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+        }
+    ) {
+        Icon(
+            imageVector = if (selected) Icons.Filled.ShoppingCart else Icons.Outlined.ShoppingCart,
+            contentDescription = stringResource(R.string.nav_grocery)
+        )
+    }
+}
+
+@Composable
 private fun MainTabsContainer(
     currentDestination: AppDestination,
     onDestinationChange: (AppDestination) -> Unit,
     state: RecipeUiState,
     savedRecipes: List<Recipe>,
     savedRecipeIds: Set<String>,
+    groceryItems: List<GroceryItemEntity>,
+    pantryItems: List<PantryItemEntity>,
+    mealPlanEntries: List<MealPlanEntity>,
+    cookingLogs: List<CookingLogEntity>,
+    recipeCollections: List<RecipeCollectionEntity>,
+    collectionMappings: List<RecipeCollectionItemEntity>,
+    dietaryProfile: UserDietaryProfile,
+    appliedIngredientSwaps: List<AppliedIngredientSwapEntity>,
+    pantryAlertPreferences: PantryAlertPreferencesEntity,
+    pantryRescueLogs: List<PantryRescueLogEntity>,
+    uncheckedGroceryCount: Int,
     viewModel: RecipeViewModel,
     snackbarHostState: SnackbarHostState,
+    onExportBackupClick: () -> Unit,
+    onImportBackupClick: () -> Unit,
     onStartCooking: (Recipe) -> Unit
 ) {
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
@@ -389,33 +720,6 @@ private fun MainTabsContainer(
                         Spacer(modifier = Modifier.height(10.dp))
 
                         NavigationRailItem(
-                            selected = currentDestination == AppDestination.FILTER,
-                            onClick = { onDestinationChange(AppDestination.FILTER) },
-                            icon = {
-                                Icon(
-                                    imageVector = if (currentDestination == AppDestination.FILTER) Icons.Filled.FilterAlt else Icons.Outlined.FilterAlt,
-                                    contentDescription = stringResource(R.string.nav_filter)
-                                )
-                            },
-                            label = { Text(stringResource(R.string.nav_filter_short)) },
-                            colors = NavigationRailItemDefaults.colors(
-                                selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                                selectedTextColor = MaterialTheme.colorScheme.onBackground,
-                                indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
-                            ),
-                            modifier = Modifier.tvFocusable(
-                                tag = "rail_nav_filter",
-                                shape = RoundedCornerShape(12.dp),
-                                unfocusedBorderWidth = 0.dp,
-                                onClick = { onDestinationChange(AppDestination.FILTER) }
-                            )
-                        )
-
-                        Spacer(modifier = Modifier.height(10.dp))
-
-                        NavigationRailItem(
                             selected = currentDestination == AppDestination.SEARCH,
                             onClick = { onDestinationChange(AppDestination.SEARCH) },
                             icon = {
@@ -437,6 +741,33 @@ private fun MainTabsContainer(
                                 shape = RoundedCornerShape(12.dp),
                                 unfocusedBorderWidth = 0.dp,
                                 onClick = { onDestinationChange(AppDestination.SEARCH) }
+                            )
+                        )
+
+                        Spacer(modifier = Modifier.height(10.dp))
+
+                        NavigationRailItem(
+                            selected = currentDestination == AppDestination.GROCERY,
+                            onClick = { onDestinationChange(AppDestination.GROCERY) },
+                            icon = {
+                                GroceryNavIcon(
+                                    selected = currentDestination == AppDestination.GROCERY,
+                                    remainingCount = uncheckedGroceryCount
+                                )
+                            },
+                            label = { Text(stringResource(R.string.nav_grocery)) },
+                            colors = NavigationRailItemDefaults.colors(
+                                selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                selectedTextColor = MaterialTheme.colorScheme.onBackground,
+                                indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                            ),
+                            modifier = Modifier.tvFocusable(
+                                tag = "rail_nav_grocery",
+                                shape = RoundedCornerShape(12.dp),
+                                unfocusedBorderWidth = 0.dp,
+                                onClick = { onDestinationChange(AppDestination.GROCERY) }
                             )
                         )
 
@@ -480,8 +811,20 @@ private fun MainTabsContainer(
                             state = state,
                             savedRecipes = savedRecipes,
                             savedRecipeIds = savedRecipeIds,
+                            groceryItems = groceryItems,
+                            pantryItems = pantryItems,
+                            mealPlanEntries = mealPlanEntries,
+                            cookingLogs = cookingLogs,
+                            recipeCollections = recipeCollections,
+                            collectionMappings = collectionMappings,
+                            dietaryProfile = dietaryProfile,
+                            appliedIngredientSwaps = appliedIngredientSwaps,
+                            pantryAlertPreferences = pantryAlertPreferences,
+                            pantryRescueLogs = pantryRescueLogs,
                             viewModel = viewModel,
                             onDestinationChange = onDestinationChange,
+                            onExportBackupClick = onExportBackupClick,
+                            onImportBackupClick = onImportBackupClick,
                             onStartCooking = onStartCooking
                         )
                     }
@@ -529,32 +872,6 @@ private fun MainTabsContainer(
                         )
 
                         NavigationBarItem(
-                            selected = currentDestination == AppDestination.FILTER,
-                            onClick = { onDestinationChange(AppDestination.FILTER) },
-                            icon = {
-                                Icon(
-                                    imageVector = if (currentDestination == AppDestination.FILTER) Icons.Filled.FilterAlt else Icons.Outlined.FilterAlt,
-                                    contentDescription = stringResource(R.string.nav_filter)
-                                )
-                            },
-                            label = {
-                                Text(
-                                    text = stringResource(R.string.nav_filter_short),
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.Medium
-                                )
-                            },
-                            colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                                indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-                                selectedTextColor = MaterialTheme.colorScheme.onBackground,
-                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
-                            ),
-                            modifier = Modifier.testTag("nav_filter")
-                        )
-
-                        NavigationBarItem(
                             selected = currentDestination == AppDestination.SEARCH,
                             onClick = { onDestinationChange(AppDestination.SEARCH) },
                             icon = {
@@ -578,6 +895,32 @@ private fun MainTabsContainer(
                                 unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
                             ),
                             modifier = Modifier.testTag("nav_search")
+                        )
+
+                        NavigationBarItem(
+                            selected = currentDestination == AppDestination.GROCERY,
+                            onClick = { onDestinationChange(AppDestination.GROCERY) },
+                            icon = {
+                                GroceryNavIcon(
+                                    selected = currentDestination == AppDestination.GROCERY,
+                                    remainingCount = uncheckedGroceryCount
+                                )
+                            },
+                            label = {
+                                Text(
+                                    text = stringResource(R.string.nav_grocery),
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Medium
+                                )
+                            },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                                selectedTextColor = MaterialTheme.colorScheme.onBackground,
+                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                            ),
+                            modifier = Modifier.testTag("nav_grocery")
                         )
 
                         NavigationBarItem(
@@ -618,8 +961,20 @@ private fun MainTabsContainer(
                         state = state,
                         savedRecipes = savedRecipes,
                         savedRecipeIds = savedRecipeIds,
+                        groceryItems = groceryItems,
+                        pantryItems = pantryItems,
+                        mealPlanEntries = mealPlanEntries,
+                        cookingLogs = cookingLogs,
+                        recipeCollections = recipeCollections,
+                        collectionMappings = collectionMappings,
+                        dietaryProfile = dietaryProfile,
+                        appliedIngredientSwaps = appliedIngredientSwaps,
+                        pantryAlertPreferences = pantryAlertPreferences,
+                        pantryRescueLogs = pantryRescueLogs,
                         viewModel = viewModel,
                         onDestinationChange = onDestinationChange,
+                        onExportBackupClick = onExportBackupClick,
+                        onImportBackupClick = onImportBackupClick,
                         onStartCooking = onStartCooking
                     )
                 }
@@ -634,8 +989,20 @@ private fun AnimatedDestinationContent(
     state: RecipeUiState,
     savedRecipes: List<Recipe>,
     savedRecipeIds: Set<String>,
+    groceryItems: List<GroceryItemEntity>,
+    pantryItems: List<PantryItemEntity>,
+    mealPlanEntries: List<MealPlanEntity>,
+    cookingLogs: List<CookingLogEntity>,
+    recipeCollections: List<RecipeCollectionEntity>,
+    collectionMappings: List<RecipeCollectionItemEntity>,
+    dietaryProfile: UserDietaryProfile,
+    appliedIngredientSwaps: List<AppliedIngredientSwapEntity>,
+    pantryAlertPreferences: PantryAlertPreferencesEntity,
+    pantryRescueLogs: List<PantryRescueLogEntity>,
     viewModel: RecipeViewModel,
     onDestinationChange: (AppDestination) -> Unit,
+    onExportBackupClick: () -> Unit,
+    onImportBackupClick: () -> Unit,
     onStartCooking: (Recipe) -> Unit
 ) {
     AnimatedContent(
@@ -654,8 +1021,8 @@ private fun AnimatedDestinationContent(
                     onStartCooking = onStartCooking,
                     onCategorySelect = { viewModel.selectCategory(it) },
                     onOpenFilterScreen = {
-                        viewModel.setFilterCategory(state.selectedCategory)
-                        onDestinationChange(AppDestination.FILTER)
+                        viewModel.openSearchWithCategory(state.selectedCategory)
+                        onDestinationChange(AppDestination.SEARCH)
                     },
                     onBookmarkToggle = { viewModel.toggleBookmark(it) },
                     onSurpriseMe = { viewModel.loadRandomRecipe() },
@@ -663,46 +1030,134 @@ private fun AnimatedDestinationContent(
                     onOpenCookbook = { onDestinationChange(AppDestination.COOKBOOK) },
                     onSearchClick = { onDestinationChange(AppDestination.SEARCH) },
                     onOpenChefAssistant = { viewModel.openChefAssistant(ChefAssistantTab.ASK) },
-                    onOpenPantryMatch = { viewModel.openChefAssistant(ChefAssistantTab.PANTRY) }
-                )
-            }
-            AppDestination.FILTER -> {
-                CategoryFilterScreen(
-                    selectedCategory = state.filterCategory,
-                    selectedMaxTime = state.filterMaxPrepMinutes,
-                    selectedDiet = state.filterDiet,
-                    searchQuery = state.filterSearchQuery,
-                    recipes = state.filterRecipes,
-                    savedIds = savedRecipeIds,
-                    isLoading = state.isFilterLoading,
-                    onCategorySelected = { viewModel.setFilterCategory(it) },
-                    onMaxTimeSelected = { viewModel.setFilterMaxPrepMinutes(it) },
-                    onDietSelected = { viewModel.setFilterDiet(it) },
-                    onSearchQueryChanged = { viewModel.setFilterSearchQuery(it) },
-                    onRecipeClick = { viewModel.openRecipe(it) },
-                    onBookmarkToggle = { viewModel.toggleBookmark(it) },
-                    onClearFilters = { viewModel.clearFilters() }
+                    onOpenPantryMatch = { viewModel.openChefAssistant(ChefAssistantTab.PANTRY) },
+                    pantryItems = pantryItems,
+                    pantryAlertPreferences = pantryAlertPreferences,
+                    savedRecipesForRescue = savedRecipes,
+                    dietaryProfile = dietaryProfile,
+                    appliedSwaps = appliedIngredientSwaps,
+                    onOpenPantryExpiring = {
+                        viewModel.openPantryExpiringView()
+                        onDestinationChange(AppDestination.GROCERY)
+                    }
                 )
             }
             AppDestination.SEARCH -> {
                 SearchScreen(
                     searchQuery = state.searchQuery,
+                    selectedCategory = state.searchFilterCategory,
+                    selectedMaxTime = state.filterMaxPrepMinutes,
+                    selectedDiet = state.filterDiet,
+                    isFilterExpanded = state.searchFilterExpanded,
                     searchResults = state.searchResults,
                     isSearching = state.isSearching,
                     savedIds = savedRecipeIds,
                     onQueryChange = { viewModel.onSearchQueryChanged(it) },
-                    onSuggestionClick = { viewModel.onSearchQueryChanged(it, immediate = true) },
+                    onCategorySelected = { viewModel.setSearchFilterCategory(it) },
+                    onMaxTimeSelected = { viewModel.setFilterMaxPrepMinutes(it) },
+                    onDietSelected = { viewModel.setFilterDiet(it) },
+                    onToggleFilterExpanded = { viewModel.toggleSearchFilterExpanded() },
+                    onClearFilters = { viewModel.clearSearchFilters() },
                     onRecipeClick = { viewModel.openRecipe(it) },
                     onBookmarkToggle = { viewModel.toggleBookmark(it) }
                 )
             }
+            AppDestination.GROCERY -> {
+                val candidateRecipesForPantry = remember(
+                    savedRecipes,
+                    state.featuredRecipes,
+                    state.quickRecipes,
+                    state.categoryRecipes
+                ) {
+                    (savedRecipes + state.featuredRecipes + state.quickRecipes + state.categoryRecipes)
+                        .distinctBy { it.id }
+                }
+                GroceryListScreen(
+                    items = groceryItems,
+                    groupMode = state.groceryGroupMode,
+                    measurementSystem = state.measurementSystem,
+                    onGroupModeChange = { viewModel.setGroceryGroupMode(it) },
+                    onMeasurementSystemChange = { viewModel.setMeasurementSystem(it) },
+                    onAddQuickItem = { viewModel.addQuickGroceryItem(it) },
+                    onToggleChecked = { viewModel.toggleGroceryItemChecked(it) },
+                    onDeleteItem = { viewModel.deleteGroceryItem(it) },
+                    onClearChecked = { viewModel.clearCheckedGroceryItems() },
+                    onClearAll = { viewModel.clearAllGroceryItems() },
+                    onExportBackupClick = onExportBackupClick,
+                    onImportBackupClick = onImportBackupClick,
+                    onExploreRecipes = { onDestinationChange(AppDestination.DISCOVER) },
+                    onImportRecipeClick = { viewModel.openImportRecipeSheet(addToGroceryDefault = true) },
+                    activeSection = state.grocerySection,
+                    onSectionChange = { viewModel.setGrocerySection(it) },
+                    pantryItems = pantryItems,
+                    pantryFilter = state.pantryFilter,
+                    candidateRecipesForPantry = candidateRecipesForPantry,
+                    onPantryFilterChange = { viewModel.setPantryFilter(it) },
+                    onAddQuickPantryItem = { viewModel.addQuickPantryItem(it) },
+                    onTogglePantryLowStock = { viewModel.togglePantryLowStock(it) },
+                    onUpdatePantryExpiry = { id, dateKey -> viewModel.updatePantryExpiry(id, dateKey) },
+                    onRestockPantryItem = { viewModel.restockPantryItemToGrocery(it) },
+                    onDeletePantryItem = { viewModel.deletePantryItem(it) },
+                    onClearAllPantry = { viewModel.clearAllPantryItems() },
+                    onMoveCheckedToPantry = { viewModel.moveCheckedGroceryToPantry() },
+                    onOpenRecipeFromPantry = { viewModel.openRecipe(it) },
+                    onOpenChefPantryMatch = { viewModel.openChefPantryFromInventory() },
+                    pantryAlertPreferences = pantryAlertPreferences,
+                    pantryRescueLogs = pantryRescueLogs,
+                    dietaryProfile = dietaryProfile,
+                    appliedSwaps = appliedIngredientSwaps,
+                    onMarkPantryRescued = { viewModel.markPantryItemRescued(it) },
+                    onDiscardPantryItem = { viewModel.discardPantryItem(it) },
+                    onOpenPantryAlertSettings = { viewModel.openPantryAlertSettings() }
+                )
+            }
             AppDestination.COOKBOOK -> {
+                val suggestedForPlanner = remember(state.featuredRecipes, state.quickRecipes, state.categoryRecipes) {
+                    (state.featuredRecipes + state.quickRecipes + state.categoryRecipes).distinctBy { it.id }
+                }
                 CookbookScreen(
                     savedRecipes = savedRecipes,
                     onRecipeClick = { viewModel.openRecipe(it) },
                     onStartCooking = onStartCooking,
                     onRemoveRecipe = { viewModel.toggleBookmark(it) },
-                    onExploreClick = { onDestinationChange(AppDestination.DISCOVER) }
+                    onExploreClick = { onDestinationChange(AppDestination.DISCOVER) },
+                    onExportBackupClick = onExportBackupClick,
+                    onImportBackupClick = onImportBackupClick,
+                    onImportRecipeClick = { viewModel.openImportRecipeSheet(addToGroceryDefault = false) },
+                    onOpenDietaryProfileClick = { viewModel.openDietaryProfileSheet() },
+                    dietaryProfile = dietaryProfile,
+                    appliedSwaps = appliedIngredientSwaps,
+                    pantryItems = pantryItems,
+                    pantryAlertPreferences = pantryAlertPreferences,
+                    pantryRescueOnly = state.cookbookPantryRescueOnly,
+                    onTogglePantryRescueOnly = { viewModel.setCookbookPantryRescueOnly(it) },
+                    activeSection = state.cookbookSection,
+                    onSectionChange = { viewModel.setCookbookSection(it) },
+                    mealPlanEntries = mealPlanEntries,
+                    plannerWeekOffset = state.plannerWeekOffset,
+                    plannerSelectedDateKey = state.plannerSelectedDateKey,
+                    suggestedRecipes = suggestedForPlanner,
+                    onSelectPlannerDate = { viewModel.selectPlannerDate(it) },
+                    onShiftPlannerWeek = { viewModel.shiftPlannerWeek(it) },
+                    onJumpPlannerToToday = { viewModel.jumpPlannerToToday() },
+                    onScheduleRecipe = { recipe, dateKey, slot, servings ->
+                        viewModel.scheduleRecipeForMealPlan(recipe, dateKey, slot, servings)
+                    },
+                    onUpdatePlannedServings = { id, srv -> viewModel.updatePlannedMealServings(id, srv) },
+                    onRemovePlannedMeal = { id -> viewModel.removePlannedMeal(id) },
+                    onClearPlannedWeek = { start, end -> viewModel.clearPlannedMealsForWeek(start, end) },
+                    onAddMealPlanToGrocery = { entries -> viewModel.addMealPlanEntriesToGrocery(entries) },
+                    onCreateRecipeClick = { viewModel.openNewRecipeEditor() },
+                    onEditRecipeClick = { viewModel.openEditRecipeEditor(it) },
+                    cookingLogs = cookingLogs,
+                    collections = recipeCollections,
+                    collectionMappings = collectionMappings,
+                    selectedCollectionId = state.selectedCollectionId,
+                    onSelectCollection = { viewModel.selectCollection(it) },
+                    onCreateCollection = { viewModel.createRecipeCollection(it) },
+                    onDeleteCollection = { viewModel.deleteRecipeCollection(it) },
+                    onOpenLogRecipe = { viewModel.openRecipeFromLog(it) },
+                    onDeleteLog = { viewModel.deleteCookingLog(it) }
                 )
             }
         }

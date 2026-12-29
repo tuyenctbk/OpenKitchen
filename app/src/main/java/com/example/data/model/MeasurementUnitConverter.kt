@@ -137,6 +137,86 @@ object MeasurementUnitConverter {
         return "${formatNumberPlain(scaledValue)}$remainder"
     }
 
+    /**
+     * Smartly merges two ingredient measurements when consolidating a grocery list.
+     * - Same physical dimension (e.g. grams + oz, cups + ml) -> converts to base unit, sums,
+     *   and formats in [targetSystem].
+     * - Identical non-convertible unit/descriptor (e.g. "2 cloves" + "3 cloves") -> sums count.
+     * - Incompatible descriptors -> joins cleanly with " + ".
+     */
+    fun combineMeasures(
+        existingMeasure: String,
+        incomingMeasure: String,
+        targetSystem: MeasurementSystem
+    ): String {
+        val a = existingMeasure.trim()
+        val b = incomingMeasure.trim()
+        if (a.isBlank()) return b
+        if (b.isBlank()) return a
+
+        val parsedA = parseSingleMeasure(a, targetSystem)
+        val parsedB = parseSingleMeasure(b, targetSystem)
+
+        if (parsedA != null && parsedB != null) {
+            // Both have known convertible units of the same physical dimension
+            if (parsedA.spec != null && parsedB.spec != null && parsedA.spec.dimension == parsedB.spec.dimension) {
+                val combinedBase = (parsedA.value * parsedA.spec.toBaseFactor) +
+                    (parsedB.value * parsedB.spec.toBaseFactor)
+                return when (targetSystem) {
+                    MeasurementSystem.METRIC -> formatToMetricSingle(combinedBase, parsedA.spec.dimension)
+                    MeasurementSystem.IMPERIAL -> formatToImperialSingle(combinedBase, parsedA.spec.dimension)
+                }
+            }
+            // Both are plain counts with matching non-convertible unit/label (e.g., "2 cloves" + "3 cloves")
+            if (parsedA.spec == null && parsedB.spec == null) {
+                val normA = normalizeCountLabel(parsedA.remainder)
+                val normB = normalizeCountLabel(parsedB.remainder)
+                if (normA == normB) {
+                    val sum = parsedA.value + parsedB.value
+                    val label = parsedA.remainder.trim().ifBlank { parsedB.remainder.trim() }
+                    return if (label.isBlank()) {
+                        formatNumberPlain(sum)
+                    } else {
+                        "${formatNumberPlain(sum)} $label"
+                    }
+                }
+            }
+        }
+
+        if (a.equals(b, ignoreCase = true)) return a
+        return "$a + $b"
+    }
+
+    private data class ParsedMeasure(
+        val value: Double,
+        val spec: UnitSpec?,
+        val remainder: String
+    )
+
+    private fun parseSingleMeasure(input: String, targetSystem: MeasurementSystem): ParsedMeasure? {
+        val resolved = resolveDualUnitString(input, targetSystem)
+        val normalized = normalizeUnicodeFractions(resolved)
+        if (RANGE_REGEX.matches(normalized)) return null
+        val match = SINGLE_REGEX.find(normalized) ?: return null
+        val value = parseQuantity(match.groupValues[1]) ?: return null
+        val remainder = match.groupValues[2]
+        val unitMatch = matchLeadingUnit(remainder)
+        return if (unitMatch != null) {
+            ParsedMeasure(value = value, spec = unitMatch.first, remainder = unitMatch.second.trim())
+        } else {
+            ParsedMeasure(value = value, spec = null, remainder = remainder.trim())
+        }
+    }
+
+    private fun normalizeCountLabel(label: String): String {
+        val cleaned = label.lowercase(Locale.US).trim().trimEnd('.')
+        return when {
+            cleaned.endsWith("es") && cleaned.length > 3 -> cleaned.dropLast(2)
+            cleaned.endsWith("s") && cleaned.length > 2 -> cleaned.dropLast(1)
+            else -> cleaned
+        }
+    }
+
     private fun resolveDualUnitString(input: String, targetSystem: MeasurementSystem): String {
         DUAL_SLASH_REGEX.find(input)?.let { match ->
             val left = match.groupValues[1].trim()

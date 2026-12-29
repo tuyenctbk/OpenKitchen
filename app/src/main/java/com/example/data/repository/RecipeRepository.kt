@@ -3,6 +3,7 @@ package com.example.data.repository
 import com.example.data.local.FavoriteDao
 import com.example.data.local.FavoriteEntity
 import com.example.data.local.RecipeDao
+import com.example.data.local.RecipePhotoStorage
 import com.example.data.local.SavedRecipeEntity
 import com.example.data.model.CategoryDto
 import com.example.data.model.Recipe
@@ -392,9 +393,14 @@ class RecipeRepository(
     }
 
     suspend fun getRecipeById(id: String, spoonacularApiKey: String = ""): Recipe? = withContext(Dispatchers.IO) {
-        // 1. Check local saved DB first so personal user notes are preserved
+        // 1. Check local saved DB first so personal user notes and custom recipes are preserved
         val saved = dao.getSavedRecipeById(id).firstOrNull()?.toRecipe()
             ?: favoriteDao.getFavoriteById(id).firstOrNull()?.toRecipe()
+
+        // Custom family recipes live strictly on device — never call remote APIs
+        if (Recipe.isCustomId(id)) {
+            return@withContext saved ?: recipeByIdCache[id]
+        }
 
         // 2. Check in-memory cache
         val cached = recipeByIdCache[id]
@@ -461,5 +467,23 @@ class RecipeRepository(
 
     suspend fun updateNotes(recipe: Recipe, notes: String) = withContext(Dispatchers.IO) {
         saveNotesForRecipe(recipe, notes)
+    }
+
+    suspend fun saveCustomRecipe(recipe: Recipe, previousThumbnailUrl: String? = null) = withContext(Dispatchers.IO) {
+        val normalized = recipe.copy(isCustom = true)
+        val notes = normalized.userNotes.orEmpty()
+        dao.insertSavedRecipe(SavedRecipeEntity.fromRecipe(normalized, notes))
+        favoriteDao.insertFavorite(FavoriteEntity.fromRecipe(normalized, notes))
+        recipeByIdCache[normalized.id] = normalized
+        if (!previousThumbnailUrl.isNullOrBlank() && previousThumbnailUrl != normalized.thumbnailUrl) {
+            RecipePhotoStorage.deletePhotoIfLocal(previousThumbnailUrl)
+        }
+    }
+
+    suspend fun deleteCustomRecipe(recipe: Recipe) = withContext(Dispatchers.IO) {
+        dao.deleteSavedRecipeById(recipe.id)
+        favoriteDao.deleteFavoriteById(recipe.id)
+        recipeByIdCache.remove(recipe.id)
+        RecipePhotoStorage.deletePhotoIfLocal(recipe.thumbnailUrl)
     }
 }

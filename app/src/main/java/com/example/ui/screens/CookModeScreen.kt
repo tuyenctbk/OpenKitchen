@@ -1,8 +1,13 @@
 package com.example.ui.screens
 
+import android.Manifest
 import android.app.Activity
+import android.content.pm.PackageManager
 import android.view.WindowManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
+import androidx.core.content.ContextCompat
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -43,11 +48,14 @@ import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Celebration
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ScreenLockPortrait
+import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material.icons.filled.StayCurrentPortrait
 import androidx.compose.material.icons.filled.StopCircle
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -70,6 +78,10 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -85,6 +97,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -95,13 +108,25 @@ import com.example.ui.components.ActiveCookTimersBar
 import com.example.ui.components.CookTimerFormatter
 import com.example.ui.components.CookTimerManager
 import com.example.ui.components.CookTtsController
+import com.example.ui.components.CookVoiceCommand
+import com.example.ui.components.CookVoiceCommandController
 import com.example.ui.components.CookVoiceGuideBar
 import com.example.ui.components.MeasurementUnitToggle
+import com.example.ui.components.StarRatingSelector
 import com.example.ui.components.StepTimerComponent
+import com.example.ui.components.VoiceErrorReason
 import com.example.ui.components.nextCookSpeechRate
 import com.example.ui.components.rememberCookTtsController
+import com.example.ui.components.rememberCookVoiceCommandController
 import com.example.ui.components.triggerCookTimerAlert
+import androidx.compose.material.icons.filled.SwapHoriz
+import com.example.data.local.AppliedIngredientSwapEntity
+import com.example.data.model.DietarySwapEngine
+import com.example.data.model.IngredientSwapOption
+import com.example.data.model.UserDietaryProfile
+import com.example.ui.components.CookModeSwapsSheet
 import com.example.ui.components.tvFocusable
+import kotlin.math.abs
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -113,16 +138,30 @@ fun CookModeScreen(
     measurementSystem: MeasurementSystem = MeasurementSystem.defaultForLocale(),
     ttsAutoRead: Boolean = false,
     ttsSpeechRate: Float = 1.0f,
+    voiceCommandsEnabled: Boolean = false,
+    voiceContinuousMode: Boolean = true,
+    checkedIngredientIndices: Set<Int> = emptySet(),
+    pantryNormalizedKeys: Set<String> = emptySet(),
+    onToggleIngredientChecked: (Int) -> Unit = {},
+    onAddMissingToGrocery: () -> Unit = {},
     onMeasurementSystemChange: (MeasurementSystem) -> Unit = {},
     onTtsAutoReadChange: (Boolean) -> Unit = {},
     onTtsSpeechRateChange: (Float) -> Unit = {},
+    onVoiceCommandsEnabledChange: (Boolean) -> Unit = {},
+    onVoiceContinuousModeChange: (Boolean) -> Unit = {},
     onStepChange: (Int) -> Unit,
     onNextStep: () -> Unit,
     onPrevStep: () -> Unit,
     onToggleKeepScreenOn: () -> Unit,
     onExitCookMode: () -> Unit,
     onOpenChefAssistant: () -> Unit = {},
+    onLogCook: ((rating: Int, notes: String) -> Unit)? = null,
+    dietaryProfile: UserDietaryProfile = UserDietaryProfile(),
+    appliedSwaps: List<AppliedIngredientSwapEntity> = emptyList(),
+    onApplySwap: ((originalIngredientName: String, swap: IngredientSwapOption) -> Unit)? = null,
+    onRevertSwap: ((originalIngredientName: String) -> Unit)? = null,
     ttsController: CookTtsController? = null,
+    voiceCommandController: CookVoiceCommandController? = null,
     timerManager: CookTimerManager? = null,
     modifier: Modifier = Modifier
 ) {
@@ -181,10 +220,209 @@ fun CookModeScreen(
 
     var showIngredientsSheet by remember { mutableStateOf(false) }
     var showCompleteDialog by remember { mutableStateOf(false) }
+    var voiceFeedbackMessage by remember { mutableStateOf<String?>(null) }
+    var audioPermissionDenied by remember { mutableStateOf(false) }
 
     val timerScope = rememberCoroutineScope()
     val activeTimerManager = timerManager ?: remember(recipe.id) { CookTimerManager(timerScope) }
     val allTimers by activeTimerManager.timers.collectAsState()
+
+    val handleVoiceCommand: (CookVoiceCommand) -> Unit = { command ->
+        val stepNumber = currentStep?.stepNumber ?: (currentStepIndex + 1)
+        val stepTimerKey = CookTimerFormatter.stepTimerKey(recipe.id, currentStepIndex)
+        val detectedSeconds = currentStep?.timerSeconds?.takeIf { it > 0 }
+        val defaultStepSeconds = detectedSeconds ?: 300
+        val stepLabel = if (detectedSeconds != null) {
+            context.getString(
+                R.string.step_timer_title_format,
+                stepNumber,
+                (detectedSeconds / 60).coerceAtLeast(1)
+            )
+        } else {
+            context.getString(R.string.custom_cooking_timer_title)
+        }
+
+        when (command) {
+            CookVoiceCommand.NextStep -> {
+                if (isLastStep) {
+                    showCompleteDialog = true
+                } else {
+                    onNextStep()
+                }
+                voiceFeedbackMessage = context.getString(R.string.voice_cmd_feedback_next)
+            }
+            CookVoiceCommand.PreviousStep -> {
+                if (currentStepIndex > 0) {
+                    onPrevStep()
+                }
+                voiceFeedbackMessage = context.getString(R.string.voice_cmd_feedback_prev)
+            }
+            CookVoiceCommand.RepeatStep -> {
+                if (currentStepSpeechText.isNotBlank()) {
+                    activeTtsController.speak(currentStepSpeechText)
+                }
+                voiceFeedbackMessage = context.getString(R.string.voice_cmd_feedback_repeat)
+            }
+            is CookVoiceCommand.JumpToStep -> {
+                val targetIndex = (command.stepNumber - 1).coerceIn(0, totalSteps - 1)
+                onStepChange(targetIndex)
+                voiceFeedbackMessage = context.getString(R.string.voice_cmd_feedback_jump_step, targetIndex + 1)
+            }
+            CookVoiceCommand.StartTimer -> {
+                val existing = allTimers[stepTimerKey]
+                if (existing == null || !existing.isRunning) {
+                    activeTimerManager.toggleStartPause(
+                        key = stepTimerKey,
+                        recipeId = recipe.id,
+                        stepIndex = currentStepIndex,
+                        stepNumber = stepNumber,
+                        label = stepLabel,
+                        defaultSeconds = defaultStepSeconds
+                    )
+                }
+                voiceFeedbackMessage = context.getString(R.string.voice_cmd_feedback_timer_started)
+            }
+            CookVoiceCommand.PauseTimer -> {
+                val runningTimer = allTimers[stepTimerKey]?.takeIf { it.isRunning }
+                    ?: allTimers.values.firstOrNull { it.recipeId == recipe.id && it.isRunning }
+                if (runningTimer != null) {
+                    activeTimerManager.toggleStartPause(
+                        key = runningTimer.key,
+                        recipeId = runningTimer.recipeId,
+                        stepIndex = runningTimer.stepIndex,
+                        stepNumber = runningTimer.stepNumber,
+                        label = runningTimer.label,
+                        defaultSeconds = runningTimer.totalSeconds
+                    )
+                }
+                voiceFeedbackMessage = context.getString(R.string.voice_cmd_feedback_timer_paused)
+            }
+            CookVoiceCommand.ResetTimer -> {
+                activeTimerManager.reset(
+                    key = stepTimerKey,
+                    recipeId = recipe.id,
+                    stepIndex = currentStepIndex,
+                    stepNumber = stepNumber,
+                    label = stepLabel,
+                    defaultSeconds = defaultStepSeconds
+                )
+                voiceFeedbackMessage = context.getString(R.string.voice_cmd_feedback_timer_reset)
+            }
+            is CookVoiceCommand.SetTimer -> {
+                activeTimerManager.setDuration(
+                    key = stepTimerKey,
+                    recipeId = recipe.id,
+                    stepIndex = currentStepIndex,
+                    stepNumber = stepNumber,
+                    label = stepLabel,
+                    durationSeconds = command.durationSeconds,
+                    autoStart = true
+                )
+                voiceFeedbackMessage = context.getString(
+                    R.string.voice_cmd_feedback_timer_set,
+                    CookTimerFormatter.formatDuration(command.durationSeconds)
+                )
+            }
+            is CookVoiceCommand.AdjustTimer -> {
+                activeTimerManager.adjustSeconds(
+                    key = stepTimerKey,
+                    recipeId = recipe.id,
+                    stepIndex = currentStepIndex,
+                    stepNumber = stepNumber,
+                    label = stepLabel,
+                    defaultSeconds = defaultStepSeconds,
+                    deltaSeconds = command.deltaSeconds
+                )
+                val sign = if (command.deltaSeconds >= 0) "+" else "-"
+                val formattedDelta = "$sign${CookTimerFormatter.formatDuration(abs(command.deltaSeconds))}"
+                voiceFeedbackMessage = context.getString(
+                    R.string.voice_cmd_feedback_timer_adjusted,
+                    formattedDelta
+                )
+            }
+            CookVoiceCommand.ShowIngredients -> {
+                showIngredientsSheet = true
+                voiceFeedbackMessage = context.getString(R.string.voice_cmd_feedback_ingredients_open)
+            }
+            CookVoiceCommand.HideIngredients -> {
+                showIngredientsSheet = false
+                voiceFeedbackMessage = context.getString(R.string.voice_cmd_feedback_ingredients_closed)
+            }
+            CookVoiceCommand.OpenChefAssistant -> {
+                onOpenChefAssistant()
+                voiceFeedbackMessage = context.getString(R.string.voice_cmd_feedback_chef_open)
+            }
+            CookVoiceCommand.CompleteDish -> {
+                showCompleteDialog = true
+            }
+            CookVoiceCommand.StopListening -> {
+                onVoiceCommandsEnabledChange(false)
+                voiceFeedbackMessage = context.getString(R.string.voice_cmd_feedback_stopped)
+            }
+        }
+    }
+
+    val activeVoiceController = rememberCookVoiceCommandController(
+        continuousMode = voiceContinuousMode,
+        onCommandRecognized = handleVoiceCommand,
+        customController = voiceCommandController
+    )
+
+    val hasAudioPermission: () -> Boolean = {
+        voiceCommandController != null ||
+            ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
+            PackageManager.PERMISSION_GRANTED
+    }
+
+    val audioPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            audioPermissionDenied = false
+            onVoiceCommandsEnabledChange(true)
+            activeVoiceController.startListening()
+        } else {
+            audioPermissionDenied = true
+            onVoiceCommandsEnabledChange(false)
+        }
+    }
+
+    val toggleVoiceCommandsAction: () -> Unit = {
+        if (voiceCommandsEnabled || activeVoiceController.isListening) {
+            activeVoiceController.stopListening()
+            onVoiceCommandsEnabledChange(false)
+            voiceFeedbackMessage = context.getString(R.string.voice_cmd_feedback_stopped)
+        } else if (!activeVoiceController.isAvailable) {
+            voiceFeedbackMessage = context.getString(R.string.voice_cmd_status_unavailable)
+        } else if (hasAudioPermission()) {
+            audioPermissionDenied = false
+            voiceFeedbackMessage = null
+            onVoiceCommandsEnabledChange(true)
+            activeVoiceController.startListening()
+        } else {
+            audioPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+        }
+    }
+
+    LaunchedEffect(voiceCommandsEnabled, activeVoiceController.isAvailable) {
+        if (voiceCommandsEnabled) {
+            if (!activeVoiceController.isAvailable) {
+                onVoiceCommandsEnabledChange(false)
+            } else if (hasAudioPermission()) {
+                audioPermissionDenied = false
+                activeVoiceController.startListening()
+            } else {
+                audioPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+            }
+        } else {
+            activeVoiceController.stopListening()
+        }
+    }
+
+    // Avoid recognizer picking up the app's own TTS speech
+    LaunchedEffect(activeTtsController.isSpeaking) {
+        activeVoiceController.setPausedForTts(activeTtsController.isSpeaking)
+    }
 
     DisposableEffect(activeTimerManager, timerManager) {
         onDispose {
@@ -209,6 +447,7 @@ fun CookModeScreen(
     LaunchedEffect(showCompleteDialog) {
         if (showCompleteDialog) {
             activeTtsController.stop()
+            activeVoiceController.stopListening()
         }
     }
 
@@ -494,7 +733,30 @@ fun CookModeScreen(
                 }
             }
 
-            // Hands-Free Voice Guide Controls (Read Aloud / Auto-Read / Speed)
+            // Hands-Free Voice Guide Controls (Read Aloud / Voice Commands / Auto-Read / Speed)
+            val resolvedVoiceError = when {
+                audioPermissionDenied -> VoiceErrorReason.PERMISSION_DENIED
+                else -> activeVoiceController.lastError
+            }
+            val resolvedVoiceStatus = when {
+                !voiceFeedbackMessage.isNullOrBlank() -> voiceFeedbackMessage
+                activeVoiceController.lastError == VoiceErrorReason.NO_MATCH &&
+                    !activeVoiceController.lastHeardTranscript.isNullOrBlank() -> {
+                    stringResource(
+                        R.string.voice_cmd_status_unrecognized,
+                        activeVoiceController.lastHeardTranscript.orEmpty()
+                    )
+                }
+                activeVoiceController.isListening &&
+                    !activeVoiceController.lastHeardTranscript.isNullOrBlank() -> {
+                    stringResource(
+                        R.string.voice_cmd_status_heard,
+                        activeVoiceController.lastHeardTranscript.orEmpty()
+                    )
+                }
+                else -> null
+            }
+
             CookVoiceGuideBar(
                 isAvailable = activeTtsController.isAvailable,
                 isSpeaking = activeTtsController.isSpeaking,
@@ -512,6 +774,14 @@ fun CookModeScreen(
                         activeTtsController.speak(currentStepSpeechText)
                     }
                 },
+                voiceCommandsAvailable = activeVoiceController.isAvailable,
+                voiceCommandsEnabled = voiceCommandsEnabled,
+                isVoiceListening = activeVoiceController.isListening,
+                voiceContinuousMode = voiceContinuousMode,
+                voiceStatusText = resolvedVoiceStatus,
+                voiceErrorReason = resolvedVoiceError,
+                onToggleVoiceCommands = toggleVoiceCommandsAction,
+                onToggleVoiceContinuousMode = onVoiceContinuousModeChange,
                 modifier = Modifier.padding(
                     horizontal = 20.dp,
                     vertical = if (totalSteps > 1) 2.dp else 10.dp
@@ -525,6 +795,57 @@ fun CookModeScreen(
                 onJumpToStep = onStepChange,
                 onDismissFinished = { key -> activeTimerManager.dismiss(key) }
             )
+
+            // Dietary Swaps Pill (shown when active recipe has allergen flags or applied swaps)
+            var showSwapsSheet by remember { mutableStateOf(false) }
+            val swapsByKey = remember(appliedSwaps) {
+                appliedSwaps.associate { it.ingredientKey to it.replacementName }
+            }
+            val cookDietaryAnalysis = remember(recipe, dietaryProfile, swapsByKey) {
+                DietarySwapEngine.analyzeRecipe(recipe, dietaryProfile, swapsByKey)
+            }
+            val swapBadgeCount = cookDietaryAnalysis.conflictCount + appliedSwaps.size
+            if (swapBadgeCount > 0 && (onApplySwap != null || onRevertSwap != null)) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp, vertical = 4.dp),
+                    horizontalArrangement = Arrangement.Start
+                ) {
+                    OutlinedButton(
+                        onClick = { showSwapsSheet = true },
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier
+                            .defaultMinSize(minHeight = 48.dp)
+                            .tvFocusable(
+                                tag = "btn_cook_dietary_swaps",
+                                shape = RoundedCornerShape(14.dp),
+                                onClick = { showSwapsSheet = true }
+                            )
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.SwapHoriz,
+                            contentDescription = stringResource(R.string.cook_dietary_swaps_pill_desc),
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = stringResource(R.string.cook_dietary_swaps_pill, swapBadgeCount),
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+            }
+            if (showSwapsSheet) {
+                CookModeSwapsSheet(
+                    analysis = cookDietaryAnalysis,
+                    appliedSwaps = appliedSwaps,
+                    onApplySwap = { orig, opt -> onApplySwap?.invoke(orig, opt) },
+                    onRevertSwap = { orig -> onRevertSwap?.invoke(orig) },
+                    onDismiss = { showSwapsSheet = false }
+                )
+            }
 
             // Step Content Area with horizontal swipe gestures and animated slide transitions
             var dragAccumulator by remember(currentStepIndex) { mutableFloatStateOf(0f) }
@@ -689,8 +1010,17 @@ fun CookModeScreen(
         }
     }
 
-    // Celebratory Completion Dialog
+    // Celebratory Completion Dialog with optional Star Rating & Cooking Log
     if (showCompleteDialog) {
+        var completionRating by remember(recipe.id, showCompleteDialog) { mutableIntStateOf(5) }
+        var completionNotes by remember(recipe.id, showCompleteDialog) { mutableStateOf("") }
+
+        val exitWithoutLogging = {
+            showCompleteDialog = false
+            activeTimerManager.clearForRecipe(recipe.id)
+            onExitCookMode()
+        }
+
         AlertDialog(
             onDismissRequest = { showCompleteDialog = false },
             containerColor = MaterialTheme.colorScheme.surface,
@@ -719,30 +1049,94 @@ fun CookModeScreen(
                 )
             },
             text = {
-                Text(
-                    text = stringResource(R.string.cook_complete_message, recipe.name),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center
-                )
-            },
-            confirmButton = {
-                val finishAction = {
-                    showCompleteDialog = false
-                    activeTimerManager.clearForRecipe(recipe.id)
-                    onExitCookMode()
-                }
-                Button(
-                    onClick = finishAction,
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier.tvFocusable("btn_cook_complete_done", shape = RoundedCornerShape(12.dp), onClick = finishAction)
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Text(
-                        text = stringResource(R.string.btn_done),
-                        fontWeight = FontWeight.Bold
+                        text = stringResource(R.string.cook_complete_message, recipe.name),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center
                     )
+                    if (onLogCook != null) {
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = stringResource(R.string.cook_complete_rate_prompt),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        StarRatingSelector(
+                            rating = completionRating,
+                            onRatingChange = { completionRating = it },
+                            tagPrefix = "cook_complete_star"
+                        )
+                        OutlinedTextField(
+                            value = completionNotes,
+                            onValueChange = { completionNotes = it },
+                            placeholder = { Text(stringResource(R.string.log_cook_notes_hint)) },
+                            minLines = 2,
+                            maxLines = 3,
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("input_cook_complete_notes")
+                        )
+                    }
                 }
-            }
+            },
+            confirmButton = {
+                if (onLogCook != null) {
+                    val logAndFinishAction = {
+                        showCompleteDialog = false
+                        onLogCook(completionRating, completionNotes.trim())
+                        activeTimerManager.clearForRecipe(recipe.id)
+                        onExitCookMode()
+                    }
+                    Button(
+                        onClick = logAndFinishAction,
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier
+                            .defaultMinSize(minHeight = 48.dp)
+                            .tvFocusable(
+                                tag = "btn_cook_complete_log_and_finish",
+                                shape = RoundedCornerShape(12.dp),
+                                onClick = logAndFinishAction
+                            )
+                    ) {
+                        Text(
+                            text = stringResource(R.string.cook_complete_log_and_finish),
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                } else {
+                    Button(
+                        onClick = exitWithoutLogging,
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier
+                            .defaultMinSize(minHeight = 48.dp)
+                            .tvFocusable("btn_cook_complete_done", shape = RoundedCornerShape(12.dp), onClick = exitWithoutLogging)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.btn_done),
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+            },
+            dismissButton = if (onLogCook != null) {
+                {
+                    TextButton(
+                        onClick = exitWithoutLogging,
+                        modifier = Modifier
+                            .defaultMinSize(minHeight = 48.dp)
+                            .tvFocusable("btn_cook_complete_done", shape = RoundedCornerShape(12.dp), onClick = exitWithoutLogging)
+                    ) {
+                        Text(text = stringResource(R.string.btn_done))
+                    }
+                }
+            } else null
         )
     }
 
@@ -766,46 +1160,146 @@ fun CookModeScreen(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = stringResource(R.string.quick_reference_desc),
+                    text = stringResource(R.string.cook_ingredients_checked_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
-                MeasurementUnitToggle(
-                    selectedSystem = measurementSystem,
-                    onSystemChange = onMeasurementSystemChange
-                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    MeasurementUnitToggle(
+                        selectedSystem = measurementSystem,
+                        onSystemChange = onMeasurementSystemChange
+                    )
+
+                    val missingCount = remember(recipe.ingredients, checkedIngredientIndices, pantryNormalizedKeys) {
+                        recipe.ingredients.indices.count { idx ->
+                            idx !in checkedIngredientIndices &&
+                                com.example.data.model.GroceryLogic.normalizeIngredientKey(recipe.ingredients[idx].name) !in pantryNormalizedKeys
+                        }
+                    }
+                    if (missingCount > 0) {
+                        OutlinedButton(
+                            onClick = {
+                                onAddMissingToGrocery()
+                            },
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.tvFocusable(
+                                tag = "btn_cook_sheet_add_grocery",
+                                shape = RoundedCornerShape(14.dp),
+                                onClick = onAddMissingToGrocery
+                            )
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.ShoppingCart,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = stringResource(R.string.btn_cook_add_missing_grocery, missingCount),
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1
+                            )
+                        }
+                    }
+                }
 
                 Spacer(modifier = Modifier.height(4.dp))
 
-                recipe.ingredients.forEach { item ->
+                recipe.ingredients.forEachIndexed { idx, item ->
+                    val isChecked = idx in checkedIngredientIndices
+                    val isInPantry = remember(item.name, pantryNormalizedKeys) {
+                        com.example.data.model.GroceryLogic.normalizeIngredientKey(item.name) in pantryNormalizedKeys
+                    }
+                    val toggleItem = { onToggleIngredientChecked(idx) }
                     Surface(
-                        color = MaterialTheme.colorScheme.surfaceVariant,
+                        color = if (isChecked) {
+                            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+                        } else {
+                            MaterialTheme.colorScheme.surfaceVariant
+                        },
                         shape = RoundedCornerShape(14.dp),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),
-                        modifier = Modifier.fillMaxWidth()
+                        border = BorderStroke(
+                            1.dp,
+                            if (isChecked) {
+                                MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)
+                            } else {
+                                MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
+                            }
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable(onClick = toggleItem)
+                            .tvFocusable("cook_sheet_ingredient_$idx", shape = RoundedCornerShape(14.dp), onClick = toggleItem)
                     ) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 14.dp, vertical = 10.dp),
+                                .padding(start = 6.dp, end = 14.dp, top = 6.dp, bottom = 6.dp),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text(
-                                text = item.name,
-                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                                color = MaterialTheme.colorScheme.onSurface,
+                            Checkbox(
+                                checked = isChecked,
+                                onCheckedChange = { toggleItem() },
+                                colors = CheckboxDefaults.colors(
+                                    checkedColor = MaterialTheme.colorScheme.primary,
+                                    checkmarkColor = MaterialTheme.colorScheme.onPrimary
+                                )
+                            )
+                            val origKey = remember(item.name) {
+                                com.example.data.model.GroceryLogic.normalizeIngredientKey(item.name)
+                            }
+                            val swappedItem = remember(appliedSwaps, origKey) {
+                                appliedSwaps.firstOrNull { it.ingredientKey == origKey }
+                            }
+                            Column(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .padding(end = 8.dp)
-                            )
+                                    .padding(horizontal = 6.dp)
+                            ) {
+                                Text(
+                                    text = swappedItem?.replacementName ?: item.name,
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        fontWeight = FontWeight.Medium,
+                                        textDecoration = if (isChecked) TextDecoration.LineThrough else TextDecoration.None
+                                    ),
+                                    color = if (isChecked) {
+                                        MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f)
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurface
+                                    }
+                                )
+                                if (isInPantry && !isChecked) {
+                                    Surface(
+                                        color = MaterialTheme.colorScheme.tertiaryContainer,
+                                        shape = RoundedCornerShape(6.dp),
+                                        modifier = Modifier.padding(top = 2.dp)
+                                    ) {
+                                        Text(
+                                            text = stringResource(R.string.badge_in_pantry),
+                                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                            color = MaterialTheme.colorScheme.onTertiaryContainer,
+                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
+                                        )
+                                    }
+                                }
+                            }
                             val scaled = remember(item.measure, servingMultiplier, measurementSystem) {
                                 item.formatMeasure(servingMultiplier, measurementSystem)
                             }
                             if (scaled.isNotBlank()) {
                                 Surface(
-                                    color = MaterialTheme.colorScheme.primaryContainer,
+                                    color = if (isChecked) {
+                                        MaterialTheme.colorScheme.surface
+                                    } else {
+                                        MaterialTheme.colorScheme.primaryContainer
+                                    },
                                     shape = RoundedCornerShape(8.dp)
                                 ) {
                                     AnimatedContent(
@@ -819,7 +1313,11 @@ fun CookModeScreen(
                                             text = measureText,
                                             fontSize = 12.sp,
                                             fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                            color = if (isChecked) {
+                                                MaterialTheme.colorScheme.onSurfaceVariant
+                                            } else {
+                                                MaterialTheme.colorScheme.onPrimaryContainer
+                                            },
                                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                                         )
                                     }

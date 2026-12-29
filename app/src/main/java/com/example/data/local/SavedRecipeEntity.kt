@@ -27,7 +27,11 @@ data class SavedRecipeEntity(
     val fatG: Int = 0,
     val fiberG: Int = 0,
     val sodiumMg: Int = 0,
-    val savedAt: Long = System.currentTimeMillis()
+    val savedAt: Long = System.currentTimeMillis(),
+    val isCustom: Boolean = false,
+    val baseServings: Int = 4,
+    val prepTimeMinutes: Int = 0,
+    val difficulty: String = ""
 ) {
     fun toRecipe(): Recipe {
         val ingList = ingredientsCsv.split("||").filter { it.isNotBlank() }
@@ -37,15 +41,23 @@ data class SavedRecipeEntity(
         }
         val tagList = tagsCsv.split(",").filter { it.isNotBlank() }
 
-        val prepTime = when {
-            ingredients.size > 12 -> 45
-            ingredients.size > 7 -> 30
-            else -> 20
+        val prepTime = if (prepTimeMinutes > 0) {
+            prepTimeMinutes
+        } else {
+            when {
+                ingredients.size > 12 -> 45
+                ingredients.size > 7 -> 30
+                else -> 20
+            }
         }
-        val diff = when {
-            ingredients.size > 10 || strInstructions.length > 800 -> "Advanced"
-            ingredients.size > 5 -> "Intermediate"
-            else -> "Easy"
+        val diff = if (difficulty.isNotBlank()) {
+            difficulty
+        } else {
+            when {
+                ingredients.size > 10 || strInstructions.length > 800 -> "Advanced"
+                ingredients.size > 5 -> "Intermediate"
+                else -> "Easy"
+            }
         }
 
         val nutrition = if (calories > 0 || proteinG > 0 || carbsG > 0 || fatG > 0) {
@@ -72,11 +84,12 @@ data class SavedRecipeEntity(
             youtubeUrl = strYoutube,
             sourceUrl = strSource,
             ingredients = ingredients,
-            baseServings = 4,
+            baseServings = baseServings.coerceAtLeast(1),
             prepTimeMinutes = prepTime,
             difficulty = diff,
             userNotes = userNotes.ifBlank { null },
-            nutrition = nutrition
+            nutrition = nutrition,
+            isCustom = isCustom || Recipe.isCustomId(idMeal)
         )
     }
 
@@ -101,7 +114,11 @@ data class SavedRecipeEntity(
                 fatG = recipe.nutrition?.fatGrams ?: 0,
                 fiberG = recipe.nutrition?.fiberGrams ?: 0,
                 sodiumMg = recipe.nutrition?.sodiumMg ?: 0,
-                savedAt = System.currentTimeMillis()
+                savedAt = System.currentTimeMillis(),
+                isCustom = recipe.isCustom || Recipe.isCustomId(recipe.id),
+                baseServings = recipe.baseServings.coerceAtLeast(1),
+                prepTimeMinutes = recipe.prepTimeMinutes.coerceAtLeast(0),
+                difficulty = recipe.difficulty
             )
         }
     }

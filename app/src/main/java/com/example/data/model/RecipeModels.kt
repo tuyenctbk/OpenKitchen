@@ -150,13 +150,18 @@ data class Recipe(
     val prepTimeMinutes: Int = 30,
     val difficulty: String = "Medium",
     val userNotes: String? = null,
-    val nutrition: NutritionalBreakdown? = null
+    val nutrition: NutritionalBreakdown? = null,
+    val isCustom: Boolean = false
 ) {
     val steps: List<CookingStep> by lazy {
         parseInstructions(instructions)
     }
 
     companion object {
+        const val CUSTOM_ID_PREFIX = "custom_"
+
+        fun isCustomId(id: String): Boolean = id.startsWith(CUSTOM_ID_PREFIX)
+
         fun parseInstructions(raw: String): List<CookingStep> {
             if (raw.isBlank()) {
                 return listOf(CookingStep(1, ""))
