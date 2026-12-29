@@ -123,7 +123,7 @@ object RecipeImportParser {
             if (a == 169 && b == 254) return true
             if (a == 100 && b in 64..127) return true
         }
-        if (host.startsWith("fc") || host.startsWith("fd") || host.startsWith("fe80:")) return true
+        if (host.contains(":") && (host.startsWith("fc") || host.startsWith("fd") || host.startsWith("fe80:"))) return true
         return false
     }
 

@@ -2,3 +2,18 @@
 /build
 *.apk
 *.aab
+*.aar
+*.hprof
+.cxx/
+.externalNativeBuild/
+
+# Module signing & service secrets
+*.jks
+*.keystore
+google-services.json
+
+# Lint & screenshot diff outputs
+lint-results*.html
+lint-results*.xml
+*_compare.png
+*_actual.png

@@ -1135,6 +1135,7 @@ class RecipeViewModel(application: Application) : AndroidViewModel(application) 
 
     // Personal Recipe Creator & Editor Actions
     fun openNewRecipeEditor() {
+        pendingImportForEditor = null
         _uiState.update {
             it.copy(
                 isRecipeEditorOpen = true,
@@ -1145,6 +1146,7 @@ class RecipeViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun openEditRecipeEditor(recipe: Recipe) {
+        pendingImportForEditor = null
         val customizingCopy = !recipe.isCustom && !Recipe.isCustomId(recipe.id)
         _uiState.update {
             it.copy(
@@ -1156,6 +1158,7 @@ class RecipeViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun closeRecipeEditor() {
+        pendingImportForEditor = null
         _uiState.update {
             it.copy(
                 isRecipeEditorOpen = false,

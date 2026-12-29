@@ -35,7 +35,7 @@ import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.RestaurantMenu
 import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.TextSnippet
+import androidx.compose.material.icons.automirrored.filled.TextSnippet
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -230,7 +230,7 @@ fun RecipeImportSheet(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.TextSnippet,
+                                    imageVector = Icons.AutoMirrored.Filled.TextSnippet,
                                     contentDescription = null,
                                     tint = if (textSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(16.dp)
@@ -481,7 +481,7 @@ fun RecipeImportSheet(
                                     imageVector = if (RecipeImportSourceType.fromStored(entry.sourceType) == RecipeImportSourceType.URL) {
                                         Icons.Default.Link
                                     } else {
-                                        Icons.Default.TextSnippet
+                                        Icons.AutoMirrored.Filled.TextSnippet
                                     },
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.primary,

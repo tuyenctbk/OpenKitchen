@@ -62,6 +62,10 @@ class RecipeImportTest {
             "https://example.com/tacos",
             RecipeImportParser.normalizeAndValidateUrl("example.com/tacos")
         )
+        assertEquals(
+            "https://fda.gov/recipe",
+            RecipeImportParser.normalizeAndValidateUrl("https://fda.gov/recipe")
+        )
 
         assertNull(RecipeImportParser.normalizeAndValidateUrl(""))
         assertNull(RecipeImportParser.normalizeAndValidateUrl("file:///etc/passwd"))
@@ -71,6 +75,8 @@ class RecipeImportTest {
         assertNull(RecipeImportParser.normalizeAndValidateUrl("http://192.168.1.10/recipe"))
         assertNull(RecipeImportParser.normalizeAndValidateUrl("http://10.0.0.5/recipe"))
         assertNull(RecipeImportParser.normalizeAndValidateUrl("http://172.16.0.1/recipe"))
+        assertNull(RecipeImportParser.normalizeAndValidateUrl("http://[fc00::1]/recipe"))
+        assertNull(RecipeImportParser.normalizeAndValidateUrl("http://[fe80::1]/recipe"))
     }
 
     @Test

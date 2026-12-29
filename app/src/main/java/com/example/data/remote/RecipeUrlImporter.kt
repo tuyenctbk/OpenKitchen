@@ -91,6 +91,13 @@ class RecipeUrlImporter(
             .readTimeout(12, TimeUnit.SECONDS)
             .followRedirects(true)
             .followSslRedirects(true)
+            .addNetworkInterceptor { chain ->
+                val hopUrl = chain.request().url.toString()
+                if (RecipeImportParser.normalizeAndValidateUrl(hopUrl) == null) {
+                    throw IllegalArgumentException("Disallowed redirect host")
+                }
+                chain.proceed(chain.request())
+            }
             .build()
     }
 }

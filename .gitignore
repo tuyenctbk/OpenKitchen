@@ -7,9 +7,16 @@ build/
 # Built application files & packages
 *.apk
 *.aab
+*.aar
 *.ap_
 *.dex
 *.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+mapping.txt
+*.prof
+*.profm
+*.trace
 
 # Java / JVM crash logs & runtime logs
 *.log
@@ -18,6 +25,7 @@ replay_pid*
 
 # Scripts & Windows batch files / executables
 *.bat
+!gradlew.bat
 *.cmd
 *.ps1
 *.vbs
@@ -72,6 +80,7 @@ cmake-build-*/
 # Keystore & Signing secrets (CRITICAL: prevent credential leaks)
 *.jks
 *.keystore
+*.bks
 *.key
 *.p12
 *.pem
@@ -82,6 +91,10 @@ cmake-build-*/
 common_release_key.jks
 my-upload-key.jks
 debug.keystore
+keystore.properties
+signing.properties
+secrets.properties
+*.secret
 
 # Google Services / Firebase credentials
 google-services.json
@@ -110,3 +123,10 @@ __pycache__/
 .venv/
 env/
 venv/
+
+# Lint reports & Roborazzi screenshot test diffs
+lint-results*.html
+lint-results*.xml
+*_compare.png
+*_actual.png
+.navigation/
