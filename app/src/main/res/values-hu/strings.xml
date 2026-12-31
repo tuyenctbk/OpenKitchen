@@ -796,4 +796,16 @@
     <string name="snackbar_pantry_item_rescued">%1$s elhasználva jelölve</string>
     <string name="snackbar_pantry_rescue_logs_cleared">Mentési előzmények törölve</string>
     <string name="import_default_recipe_title">Importált recept</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Frissítés érhető el</string>
+    <string name="in_app_update_available_desc">Egy újabb verzió elérhető a Google Play Áruházban.</string>
+    <string name="in_app_update_btn_update">Frissítés most</string>
+    <string name="in_app_update_downloading">Frissítés letöltése…</string>
+    <string name="in_app_update_downloading_progress">Frissítés letöltése (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">A frissítés telepítésre kész</string>
+    <string name="in_app_update_ready_desc">Indítsa újra az alkalmazást a frissítés befejezéséhez.</string>
+    <string name="in_app_update_btn_restart">Újraindítás</string>
+    <string name="in_app_update_btn_dismiss">Bezárás</string>
+    <string name="in_app_update_installing">Frissítés telepítése…</string>
 </resources>

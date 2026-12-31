@@ -796,4 +796,16 @@
     <string name="snackbar_pantry_item_rescued">%1$s を消費済みにしました</string>
     <string name="snackbar_pantry_rescue_logs_cleared">レスキュー履歴を消去しました</string>
     <string name="import_default_recipe_title">取り込んだレシピ</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">アップデートがあります</string>
+    <string name="in_app_update_available_desc">新しいバージョンが Google Play で利用可能です。</string>
+    <string name="in_app_update_btn_update">今すぐ更新</string>
+    <string name="in_app_update_downloading">アップデートをダウンロード中…</string>
+    <string name="in_app_update_downloading_progress">アップデートをダウンロード中 (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">アップデートのインストール準備完了</string>
+    <string name="in_app_update_ready_desc">アプリを再起動して更新を完了してください。</string>
+    <string name="in_app_update_btn_restart">再起動</string>
+    <string name="in_app_update_btn_dismiss">閉じる</string>
+    <string name="in_app_update_installing">アップデートをインストール中…</string>
 </resources>

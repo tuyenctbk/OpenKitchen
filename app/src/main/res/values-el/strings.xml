@@ -796,4 +796,16 @@
     <string name="snackbar_pantry_item_rescued">Σημειώθηκε ως χρησιμοποιημένο: %1$s</string>
     <string name="snackbar_pantry_rescue_logs_cleared">Το ιστορικό διάσωσης εκκαθαρίστηκε</string>
     <string name="import_default_recipe_title">Εισαγόμενη συνταγή</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Διαθέσιμη ενημέρωση</string>
+    <string name="in_app_update_available_desc">Μια νεότερη έκδοση είναι έτοιμη στο Google Play.</string>
+    <string name="in_app_update_btn_update">Ενημέρωση τώρα</string>
+    <string name="in_app_update_downloading">Λήψη ενημέρωσης…</string>
+    <string name="in_app_update_downloading_progress">Λήψη ενημέρωσης (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Ενημέρωση έτοιμη για εγκατάσταση</string>
+    <string name="in_app_update_ready_desc">Επανεκκινήστε την εφαρμογή για να ολοκληρωθεί η ενημέρωση.</string>
+    <string name="in_app_update_btn_restart">Επανεκκίνηση</string>
+    <string name="in_app_update_btn_dismiss">Παράβλεψη</string>
+    <string name="in_app_update_installing">Εγκατάσταση ενημέρωσης…</string>
 </resources>

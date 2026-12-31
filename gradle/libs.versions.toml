@@ -1,4 +1,5 @@
 [versions]
+playAppUpdate = "2.1.0"
 agp = "9.1.1"
 coreKtx = "1.18.0"
 coreSplashScreen = "1.0.1"
@@ -45,6 +46,8 @@ googleid = "1.1.1"
 
 
 [libraries]
+play-app-update = { group = "com.google.android.play", name = "app-update", version.ref = "playAppUpdate" }
+play-app-update-ktx = { group = "com.google.android.play", name = "app-update-ktx", version.ref = "playAppUpdate" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "coreSplashScreen" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
